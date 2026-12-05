@@ -1,7 +1,7 @@
 {
- "name": "Entraînement attentionnel",
+ "name": "Attention Training",
  "short_name": "Attention",
- "lang": "fr",
+ "lang": "en",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

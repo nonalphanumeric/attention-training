@@ -1,11 +1,11 @@
-# Entraînement attentionnel
+# Attention Training
 
-Technique d'entraînement attentionnel (ATT) sous forme d'application web installable : 71 sons en 8 thèmes (dont L'Inconnu), 13 ambiances, des sons placés dans l'espace autour de vous, et une voix qui guide la séance.
+Attention training technique (ATT) as an installable web app: 71 sounds in 8 themes (including The Unknown), 13 presets, sounds placed in space around you, with spoken cues.
 
-**Application :** https://nonalphanumeric.github.io/attention-training/
+**App:** https://nonalphanumeric.github.io/attention-training/
 
-## Installer sur iPhone
-Ouvrir l'adresse dans Safari, toucher Partager, puis « Sur l'écran d'accueil ».
-Chaque son est enregistré sur le téléphone la première fois qu'il est joué : une ambiance déjà utilisée fonctionne ensuite hors ligne.
+## Install on iPhone
+Open the address in Safari, tap Share, then "Add to Home Screen".
+Each sound is stored on the phone the first time it plays, so a preset you have used once works offline.
 
-Les crédits des enregistrements sont dans l'application, onglet Réglages.
+Recording credits are in the app, under Options.

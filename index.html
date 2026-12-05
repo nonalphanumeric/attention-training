@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Attention">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0c0d">
-<title>Entraînement attentionnel</title>
+<title>Attention Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ input.sw:checked::after{transform:translateX(20px);background:var(--verd)}
 .top h1{font-family:var(--display);font-size:1rem;letter-spacing:.38em;text-transform:uppercase;white-space:nowrap}
 .nowpill{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--stone);border-radius:0;padding:6px 10px;min-width:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
 .nowpill .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:520px){.top h1{font-size:.8rem;letter-spacing:.14em}.nowpill{max-width:58%}.ph-name{letter-spacing:.1em;font-size:.58rem}.phases{gap:8px}.phases.live .ph:not(.cur) .ph-name .w,.phases:not(.live) .ph:not(:first-child) .ph-name .w{display:none}}
+@media (max-width:520px){.top h1{font-size:.84rem;letter-spacing:.2em}.nowpill{max-width:58%}.ph-name{letter-spacing:.1em;font-size:.58rem}.phases{gap:8px}.phases.live .ph:not(.cur) .ph-name .w,.phases:not(.live) .ph:not(:first-child) .ph-name .w{display:none}}
 .nowpill .c{font-variant-numeric:tabular-nums;color:var(--muted)}
 .nowpill .live{width:7px;height:7px;background:var(--verd);transform:rotate(45deg);flex:none;animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{opacity:.35}}
@@ -204,15 +204,15 @@ body.running #dial{animation:turn 360s linear infinite}
 </head>
 <body>
 <header class="top">
-  <h1>Entraînement attentionnel</h1>
-  <button class="nowpill" id="now" hidden aria-label="Retour à la séance"><span class="live"></span><span class="t" id="nowT"></span><span class="c" id="nowC"></span></button>
+  <h1>Attention Training</h1>
+  <button class="nowpill" id="now" hidden aria-label="Back to training"><span class="live"></span><span class="t" id="nowT"></span><span class="c" id="nowC"></span></button>
 </header>
 
-<nav class="tabbar" role="tablist" aria-label="Rubriques">
-  <button role="tab" id="tb-train" data-tab="train" aria-controls="p-train"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg>Séance</button>
-  <button role="tab" id="tb-sounds" data-tab="sounds" aria-controls="p-sounds"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg>Sons<span class="badge" id="badge"></span></button>
-  <button role="tab" id="tb-presets" data-tab="presets" aria-controls="p-presets"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M16.5 13l3.5 3.5-3.5 3.5-3.5-3.5z"/></svg>Ambiances</button>
-  <button role="tab" id="tb-setup" data-tab="setup" aria-controls="p-setup"><svg viewBox="0 0 24 24"><path d="M3 7h11M19 7h2M3 17h4M12 17h9"/><rect x="14" y="5" width="4" height="4"/><rect x="7" y="15" width="4" height="4"/></svg>Réglages</button>
+<nav class="tabbar" role="tablist" aria-label="Sections">
+  <button role="tab" id="tb-train" data-tab="train" aria-controls="p-train"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg>Train</button>
+  <button role="tab" id="tb-sounds" data-tab="sounds" aria-controls="p-sounds"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg>Sounds<span class="badge" id="badge"></span></button>
+  <button role="tab" id="tb-presets" data-tab="presets" aria-controls="p-presets"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M16.5 13l3.5 3.5-3.5 3.5-3.5-3.5z"/></svg>Presets</button>
+  <button role="tab" id="tb-setup" data-tab="setup" aria-controls="p-setup"><svg viewBox="0 0 24 24"><path d="M3 7h11M19 7h2M3 17h4M12 17h9"/><rect x="14" y="5" width="4" height="4"/><rect x="7" y="15" width="4" height="4"/></svg>Options</button>
 </nav>
 
 <main>
@@ -221,46 +221,46 @@ body.running #dial{animation:turn 360s linear infinite}
     <div class="train">
       <div class="stage" aria-live="polite">
         <div class="phases" id="phases">
-          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">I<span class="w"> · Sélective</span></span></div>
-          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">II<span class="w"> · Alternance</span></span></div>
-          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">III<span class="w"> · Partagée</span></span></div>
+          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">I<span class="w"> · Selective</span></span></div>
+          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">II<span class="w"> · Switching</span></span></div>
+          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">III<span class="w"> · Divided</span></span></div>
         </div>
         <div>
-          <p class="eyebrow" id="eyebrow">Prêt</p>
+          <p class="eyebrow" id="eyebrow">Ready</p>
           <p class="target" id="target">&nbsp;</p>
           <p class="hint" id="hint"></p>
         </div>
         <div class="actions">
-          <button class="btn primary" id="bStart">Commencer la séance</button>
-          <button class="btn quiet" id="bListen">Écouter librement</button>
+          <button class="btn primary" id="bStart">Start session</button>
+          <button class="btn quiet" id="bListen">Just listen</button>
           <button class="btn primary" id="bPause" hidden>Pause</button>
-          <button class="btn quiet" id="bStop" hidden>Arrêter</button>
+          <button class="btn quiet" id="bStop" hidden>Stop</button>
           <span class="clock" id="clock"></span>
         </div>
       </div>
 
       <div class="mapwrap">
-        <svg id="map" viewBox="-112 -112 224 224" role="group" aria-label="Position des sons autour de vous">
+        <svg id="map" viewBox="-112 -112 224 224" role="group" aria-label="Sound positions around you">
           <defs><radialGradient id="stoneGrad" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#1d2124"/><stop offset=".7" stop-color="#141618"/><stop offset="1" stop-color="#0f1112"/></radialGradient></defs>
           <circle class="disc" r="100"/>
           <g id="dial"></g>
           <circle class="ring inner" r="34"/><circle class="ring inner" r="67"/><circle class="ring" r="88"/><circle class="ring rim" r="100"/>
           <line class="axis" x1="-88" x2="88" y1="0" y2="0"/><line class="axis" y1="-88" y2="88" x1="0" x2="0"/>
-          <text class="maplabel" y="-104">Devant</text><text class="maplabel" y="108.5">Derrière</text>
-          <text class="maplabel" x="-106" y="1.5" transform="rotate(-90 -106 0)">Gauche</text>
-          <text class="maplabel" x="106" y="1.5" transform="rotate(90 106 0)">Droite</text>
+          <text class="maplabel" y="-104">Front</text><text class="maplabel" y="108.5">Behind</text>
+          <text class="maplabel" x="-106" y="1.5" transform="rotate(-90 -106 0)">Left</text>
+          <text class="maplabel" x="106" y="1.5" transform="rotate(90 106 0)">Right</text>
           <g class="head"><path d="M0-9.5 3-6h-6z"/><circle r="6.2"/><rect x="-7.6" y="-2.2" width="1.8" height="4.4" rx=".9"/><rect x="5.8" y="-2.2" width="1.8" height="4.4" rx=".9"/></g>
           <g id="dots"></g>
         </svg>
-        <p class="maphint">Faites glisser un son pour le déplacer. Le bord est loin, le centre est proche. Utilisez un casque.</p>
+        <p class="maphint">Drag a sound to move it. The edge is far away, the centre is close. Use headphones.</p>
       </div>
 
       <div class="mix">
-        <div class="sechead"><h2 id="mixTitle">Votre mélange</h2><span class="meta" id="mixMeta"></span></div>
+        <div class="sechead"><h2 id="mixTitle">Your mix</h2><span class="meta" id="mixMeta"></span></div>
         <ul class="rows" id="active"></ul>
         <div class="foot">
-          <button class="btn quiet small" data-go="sounds">Ajouter ou retirer des sons</button>
-          <button class="btn quiet small" data-go="presets">Choisir une ambiance</button>
+          <button class="btn quiet small" data-go="sounds">Add or remove sounds</button>
+          <button class="btn quiet small" data-go="presets">Choose a preset</button>
         </div>
       </div>
     </div>
@@ -269,27 +269,27 @@ body.running #dial{animation:turn 360s linear infinite}
   <!-- SOUNDS -->
   <section class="panel" id="p-sounds" role="tabpanel" aria-labelledby="tb-sounds" hidden>
     <div>
-      <div class="sechead"><h2>Bibliothèque de sons</h2><span class="meta" id="libMeta"></span></div>
-      <p class="lede">Activez des sons pour les ajouter à votre mélange. Touchez lecture pour en écouter un d’abord. Des sons bien différents rendent la séance plus facile.</p>
+      <div class="sechead"><h2>Sound library</h2><span class="meta" id="libMeta"></span></div>
+      <p class="lede">Switch sounds on to add them to your mix. Tap play to hear one first. Mix clearly different sounds for an easier session.</p>
     </div>
-    <div class="chips" id="chips" role="toolbar" aria-label="Filtrer par thème"></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by theme"></div>
     <div class="libgrid" id="lib"></div>
   </section>
 
   <!-- PRESETS -->
   <section class="panel" id="p-presets" role="tabpanel" aria-labelledby="tb-presets" hidden>
     <div>
-      <h2>Ambiances</h2>
-      <p class="lede">Chaque ambiance choisit les sons et leur place autour de vous. Les faciles utilisent des sons très différents ; les difficiles, des sons qui se confondent.</p>
+      <h2>Presets</h2>
+      <p class="lede">Each preset sets the sounds and where they sit around you. Easy mixes use very different sounds; hard ones use sounds that blend together.</p>
     </div>
     <div class="cards" id="cards"></div>
     <div>
-      <h2>Vos mélanges</h2>
-      <p class="lede">Enregistrez les sons, positions et volumes actuels pour les retrouver plus tard.</p>
+      <h2>Your mixes</h2>
+      <p class="lede">Save the sounds, positions and levels you have now, to come back to them later.</p>
     </div>
     <form class="savebox" id="saveForm">
-      <input id="mixName" type="text" maxlength="40" placeholder="Nommer ce mélange" aria-label="Nom du mélange" autocomplete="off">
-      <button class="btn primary" type="submit">Enregistrer ce mélange</button>
+      <input id="mixName" type="text" maxlength="40" placeholder="Name this mix" aria-label="Mix name" autocomplete="off">
+      <button class="btn primary" type="submit">Save current mix</button>
     </form>
     <div class="cards" id="mine"></div>
   </section>
@@ -298,44 +298,44 @@ body.running #dial{animation:turn 360s linear infinite}
   <section class="panel" id="p-setup" role="tabpanel" aria-labelledby="tb-setup" hidden>
     <div class="groups">
       <div>
-        <h2>Séance</h2>
+        <h2>Session</h2>
         <div class="set">
-          <div class="row"><label for="dur0">Attention sélective <output id="oDur0"></output></label><input type="range" id="dur0" min="0" max="10" step="1"></div>
-          <div class="row"><label for="dwell">Durée sur chaque son <output id="oDwell"></output></label><input type="range" id="dwell" min="10" max="60" step="5"></div>
-          <div class="row"><label for="dur1">Alternance rapide <output id="oDur1"></output></label><input type="range" id="dur1" min="0" max="10" step="1"></div>
-          <div class="row"><label for="fast">Alternance la plus rapide <output id="oFast"></output></label><input type="range" id="fast" min="2" max="8" step="1"></div>
-          <div class="row"><label for="dur2">Attention partagée <output id="oDur2"></output></label><input type="range" id="dur2" min="0" max="5" step="1"></div>
+          <div class="row"><label for="dur0">Selective attention <output id="oDur0"></output></label><input type="range" id="dur0" min="0" max="10" step="1"></div>
+          <div class="row"><label for="dwell">Time on each sound <output id="oDwell"></output></label><input type="range" id="dwell" min="10" max="60" step="5"></div>
+          <div class="row"><label for="dur1">Rapid switching <output id="oDur1"></output></label><input type="range" id="dur1" min="0" max="10" step="1"></div>
+          <div class="row"><label for="fast">Fastest switch <output id="oFast"></output></label><input type="range" id="fast" min="2" max="8" step="1"></div>
+          <div class="row"><label for="dur2">Divided attention <output id="oDur2"></output></label><input type="range" id="dur2" min="0" max="5" step="1"></div>
         </div>
       </div>
       <div>
-        <h2>Voix et son</h2>
+        <h2>Voice and sound</h2>
         <div class="set">
-          <div class="row tog"><label for="voice">Consignes vocales</label><input type="checkbox" class="sw" id="voice"></div>
-          <div class="row"><label for="voiceVol">Volume de la voix <output id="oVoiceVol"></output></label><input type="range" id="voiceVol" min="0" max="100" step="1"></div>
-          <div class="row"><label for="room">Écho de la pièce <output id="oRoom"></output></label><input type="range" id="room" min="0" max="100" step="5"></div>
-          <div class="row"><label for="master">Volume général <output id="oMaster"></output></label><input type="range" id="master" min="0" max="100" step="1"></div>
+          <div class="row tog"><label for="voice">Spoken cues</label><input type="checkbox" class="sw" id="voice"></div>
+          <div class="row"><label for="voiceVol">Voice volume <output id="oVoiceVol"></output></label><input type="range" id="voiceVol" min="0" max="100" step="1"></div>
+          <div class="row"><label for="room">Room echo <output id="oRoom"></output></label><input type="range" id="room" min="0" max="100" step="5"></div>
+          <div class="row"><label for="master">Overall volume <output id="oMaster"></output></label><input type="range" id="master" min="0" max="100" step="1"></div>
         </div>
         <div class="tools">
-          <button class="btn quiet small" id="bTest">Tester la voix</button>
-          <button class="btn quiet small" id="bScatter">Disperser les sons</button>
-          <button class="btn quiet small" id="bReset">Tout réinitialiser</button>
+          <button class="btn quiet small" id="bTest">Test the voice</button>
+          <button class="btn quiet small" id="bScatter">Scatter positions</button>
+          <button class="btn quiet small" id="bReset">Reset everything</button>
         </div>
       </div>
       <div class="credits">
-        <h2>Enregistrements</h2>
-        <p>De vrais enregistrements de terrain (sauf L’Inconnu), coupés à une minute, mixés en mono et égalisés en volume pour cette application. Pendant l’écoute, l’application choisit des passages au hasard et les enchaîne en fondu : rien ne se répète en boucle fixe.</p>
+        <h2>Recordings</h2>
+        <p>Real field recordings (except The Unknown), trimmed to a minute, mixed to mono and level-matched for this app. During play the app picks random stretches and crossfades them, so nothing repeats on a fixed loop.</p>
         <ul>
-          <li>Horloge : <a href="https://freesound.org/people/cmorris035/sounds/202932/">cmorris035</a>, CC0</li>
-          <li>Oiseaux : <a href="https://freesound.org/people/kvgarlic/sounds/156826/">kvgarlic</a>, CC0</li>
-          <li>Ruisseau : <a href="https://freesound.org/people/gluckose/sounds/333987/">gluckose</a>, CC0</li>
-          <li>Grillons : <a href="https://soundbible.com/2083-Crickets-Chirping-At-Night.html">Lisa Redfern</a>, domaine public</li>
-          <li>Pluie : <a href="https://freesound.org/people/alex36917/sounds/524605/">alex36917</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a></li>
-          <li>Vagues : <a href="https://freesound.org/people/Luftrum/sounds/48412/">Luftrum</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a></li>
-          <li>Bateau : <a href="https://freesound.org/people/Falcet/sounds/439365/">Falcet</a>, CC0</li>
-          <li>L’Inconnu : neuf sources synthétisées pour cette application</li>
-          <li>Tous les autres sons : la collection <a href="https://github.com/remvze/moodist">Moodist</a>, sous licence Pixabay Content License ou CC0</li>
+          <li>Clock: <a href="https://freesound.org/people/cmorris035/sounds/202932/">cmorris035</a>, CC0</li>
+          <li>Birds: <a href="https://freesound.org/people/kvgarlic/sounds/156826/">kvgarlic</a>, CC0</li>
+          <li>Stream: <a href="https://freesound.org/people/gluckose/sounds/333987/">gluckose</a>, CC0</li>
+          <li>Crickets: <a href="https://soundbible.com/2083-Crickets-Chirping-At-Night.html">Lisa Redfern</a>, public domain</li>
+          <li>Rain: <a href="https://freesound.org/people/alex36917/sounds/524605/">alex36917</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a></li>
+          <li>Waves: <a href="https://freesound.org/people/Luftrum/sounds/48412/">Luftrum</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a></li>
+          <li>Boat: <a href="https://freesound.org/people/Falcet/sounds/439365/">Falcet</a>, CC0</li>
+          <li>The Unknown: nine sources synthesized for this app</li>
+          <li>All other sounds: the <a href="https://github.com/remvze/moodist">Moodist</a> collection, under the Pixabay Content License or CC0</li>
         </ul>
-        <p>Rassemblés aussi grâce aux projets libres Blanket et GNOME Pomodoro. La voix est générée par ordinateur (Kokoro).</p>
+        <p>Also collected via the open-source projects Blanket and GNOME Pomodoro. The voice is computer-generated (Kokoro).</p>
       </div>
     </div>
   </section>
@@ -344,10 +344,10 @@ body.running #dial{animation:turn 360s linear infinite}
 
 <script>
 /* ===== data ===== */
-const CAT=[{"id": "birds", "name": "Oiseaux", "theme": "nature", "kind": "chant du matin", "norm": 0.813}, {"id": "forest", "name": "Forêt tropicale", "theme": "nature", "kind": "dense et vivante", "norm": 1.462}, {"id": "wind", "name": "Vent", "theme": "nature", "kind": "rafales au large", "norm": 1.084}, {"id": "trees", "name": "Vent dans les arbres", "theme": "nature", "kind": "feuillages qui bruissent", "norm": 1.259}, {"id": "crickets", "name": "Grillons", "theme": "nature", "kind": "nuit d’été", "norm": 0.933}, {"id": "frogs", "name": "Grenouilles", "theme": "nature", "kind": "chœur de l’étang", "norm": 2.018}, {"id": "crows", "name": "Corneilles", "theme": "nature", "kind": "appels dans le ciel", "norm": 0.933}, {"id": "bees", "name": "Ruche", "theme": "nature", "kind": "bourdonnement continu", "norm": 0.955}, {"id": "wolves", "name": "Loups", "theme": "nature", "kind": "hurlements lointains", "norm": 0.933}, {"id": "campfire", "name": "Feu de camp", "theme": "nature", "kind": "bois qui crépite", "norm": 1.78}, {"id": "gravel", "name": "Pas", "theme": "nature", "kind": "marche sur le gravier", "norm": 1.023}, {"id": "stream", "name": "Ruisseau", "theme": "water", "kind": "eau peu profonde", "norm": 1.148}, {"id": "river", "name": "Rivière", "theme": "water", "kind": "large et fluide", "norm": 0.989}, {"id": "waterfall", "name": "Cascade", "theme": "water", "kind": "grondement constant", "norm": 1.035}, {"id": "waves", "name": "Vagues", "theme": "water", "kind": "bord de mer", "norm": 0.989}, {"id": "rain", "name": "Pluie", "theme": "water", "kind": "averse régulière", "norm": 1.245}, {"id": "lightrain", "name": "Pluie fine", "theme": "water", "kind": "bruine douce", "norm": 1.23}, {"id": "window", "name": "Pluie sur la vitre", "theme": "water", "kind": "contre le verre", "norm": 1.047}, {"id": "tent", "name": "Pluie sur la tente", "theme": "water", "kind": "sur la toile", "norm": 1.189}, {"id": "umbrella", "name": "Pluie sur le parapluie", "theme": "water", "kind": "crépitement proche", "norm": 1.175}, {"id": "thunder", "name": "Tonnerre", "theme": "water", "kind": "orage qui gronde", "norm": 0.989}, {"id": "drops", "name": "Gouttes", "theme": "water", "kind": "gouttes isolées", "norm": 1.567}, {"id": "cows", "name": "Vaches", "theme": "animals", "kind": "troupeau au pré", "norm": 0.944}, {"id": "sheep", "name": "Moutons", "theme": "animals", "kind": "troupeau dans le champ", "norm": 0.966}, {"id": "chickens", "name": "Poules", "theme": "animals", "kind": "basse-cour", "norm": 1.567}, {"id": "seagulls", "name": "Mouettes", "theme": "animals", "kind": "cris du port", "norm": 0.944}, {"id": "cat", "name": "Chat qui ronronne", "theme": "animals", "kind": "proche et doux", "norm": 0.933}, {"id": "dog", "name": "Chien", "theme": "animals", "kind": "aboiements tout près", "norm": 0.955}, {"id": "whale", "name": "Chant de baleine", "theme": "animals", "kind": "appels lents et graves", "norm": 1.122}, {"id": "street", "name": "Rue", "theme": "city", "kind": "rue animée", "norm": 1.035}, {"id": "cars", "name": "Voitures", "theme": "city", "kind": "circulation routière", "norm": 1.0}, {"id": "highway", "name": "Autoroute", "theme": "city", "kind": "au loin", "norm": 0.977}, {"id": "crowd", "name": "Foule", "theme": "city", "kind": "voix en plein air", "norm": 0.944}, {"id": "subway", "name": "Station de métro", "theme": "city", "kind": "rames et annonces", "norm": 1.047}, {"id": "construction", "name": "Chantier", "theme": "city", "kind": "machines au travail", "norm": 0.966}, {"id": "village", "name": "Village la nuit", "theme": "city", "kind": "soirée calme", "norm": 1.514}, {"id": "clock", "name": "Horloge", "theme": "home", "kind": "tic-tac", "norm": 1.25, "loop": 1}, {"id": "keyboard", "name": "Clavier", "theme": "home", "kind": "frappe", "norm": 1.084}, {"id": "typewriter", "name": "Machine à écrire", "theme": "home", "kind": "touches et chariot", "norm": 1.059}, {"id": "paper", "name": "Papier", "theme": "home", "kind": "pages tournées", "norm": 1.072}, {"id": "fan", "name": "Ventilateur", "theme": "home", "kind": "souffle léger", "norm": 0.933}, {"id": "washer", "name": "Lave-linge", "theme": "home", "kind": "tambour qui tourne", "norm": 0.944}, {"id": "kettle", "name": "Eau qui bout", "theme": "home", "kind": "casserole sur le feu", "norm": 1.035}, {"id": "vinyl", "name": "Vinyle", "theme": "home", "kind": "craquements du disque", "norm": 1.496}, {"id": "projector", "name": "Projecteur de diapos", "theme": "home", "kind": "déclics et ronronnement", "norm": 1.679}, {"id": "chimes", "name": "Carillon à vent", "theme": "home", "kind": "notes douces", "norm": 1.109}, {"id": "bowl", "name": "Bol chantant", "theme": "home", "kind": "longue résonance", "norm": 0.944}, {"id": "cafe", "name": "Café", "theme": "places", "kind": "conversations et tasses", "norm": 0.933}, {"id": "restaurant", "name": "Restaurant", "theme": "places", "kind": "salle à manger", "norm": 1.012}, {"id": "bar", "name": "Bar bondé", "theme": "places", "kind": "voix animées", "norm": 1.047}, {"id": "library", "name": "Bibliothèque", "theme": "places", "kind": "salle feutrée", "norm": 1.023}, {"id": "office", "name": "Bureau", "theme": "places", "kind": "open space", "norm": 1.202}, {"id": "market", "name": "Supermarché", "theme": "places", "kind": "rayons et caisses", "norm": 1.047}, {"id": "airport", "name": "Aéroport", "theme": "places", "kind": "hall du terminal", "norm": 1.047}, {"id": "church", "name": "Église", "theme": "places", "kind": "écho de pierre", "norm": 0.933}, {"id": "temple", "name": "Temple", "theme": "places", "kind": "cloches et calme", "norm": 1.514}, {"id": "train", "name": "Voyage en train", "theme": "transport", "kind": "dans un wagon", "norm": 1.161}, {"id": "trainpass", "name": "Train qui passe", "theme": "transport", "kind": "sur les rails", "norm": 0.989}, {"id": "plane", "name": "Cabine d’avion", "theme": "transport", "kind": "bourdonnement des moteurs", "norm": 1.161}, {"id": "sailboat", "name": "Voilier", "theme": "transport", "kind": "craquements et eau", "norm": 1.161}, {"id": "rowing", "name": "Barque", "theme": "transport", "kind": "rames dans l’eau", "norm": 1.047}, {"id": "boat", "name": "Bateau", "theme": "transport", "kind": "coque au mouillage", "norm": 0.933}, {"id": "monolith", "name": "Monolithe", "theme": "unknown", "kind": "bourdon grave et résonant", "norm": 1.0, "loop": 1}, {"id": "astral", "name": "Vent astral", "theme": "unknown", "kind": "air d’un autre monde", "norm": 1.047}, {"id": "signal", "name": "Signal", "theme": "unknown", "kind": "impulsions lointaines", "norm": 1.047}, {"id": "resonance", "name": "Résonance", "theme": "unknown", "kind": "métal creux, longue extinction", "norm": 1.047}, {"id": "threshold", "name": "Seuil", "theme": "unknown", "kind": "énergie granulaire", "norm": 1.047}, {"id": "beacon", "name": "Balise", "theme": "unknown", "kind": "note cristalline", "norm": 1.047}, {"id": "gravity", "name": "Gravité", "theme": "unknown", "kind": "lente pulsation mécanique", "norm": 1.0, "loop": 1}, {"id": "particles", "name": "Particules", "theme": "unknown", "kind": "fins éclats aigus", "norm": 1.059}, {"id": "echo", "name": "Écho", "theme": "unknown", "kind": "note lointaine qui résonne", "norm": 1.047}];
-const THEMES=[["nature", "Nature"], ["water", "Eau et pluie"], ["animals", "Animaux"], ["city", "Ville"], ["home", "Maison"], ["places", "Lieux"], ["transport", "Transports"], ["unknown", "L\u2019Inconnu"]];
-const PRESETS=[{"id": "classic", "name": "ATT classique", "level": "Easy", "desc": "Le mélange d’entraînement de référence : six sons du quotidien bien distincts, répartis tout autour de vous.", "s": {"clock": [-46, -34], "birds": [58, -62], "stream": [74, 30], "cafe": [-70, 22], "street": [-22, 88], "crickets": [20, -28]}}, {"id": "unknown", "name": "L’Inconnu — Au-delà du réel", "level": "Medium", "desc": "Un espace extradimensionnel infini : un bourdon monolithique devant, un mécanisme endormi derrière, des signaux et des balises aux confins, des particules qui dérivent tout près. Neuf sources abstraites, chacune dans sa bande et son rythme.", "s": {"monolith": [0, -90, 72], "beacon": [-42, -86, 68], "signal": [80, -48, 66], "resonance": [-62, -30, 70], "particles": [26, -22, 58], "threshold": [40, 40, 64], "astral": [-80, 45, 60], "gravity": [-8, 74, 70], "echo": [72, 70, 70]}}, {"id": "forest", "name": "Matin en forêt", "level": "Easy", "desc": "Des chants dans la canopée, un ruisseau à droite, quelqu’un qui marche tout près.", "s": {"birds": [-40, -72], "trees": [62, -52], "stream": [76, 34], "crows": [-84, 8], "gravel": [22, -26], "bees": [-32, 52]}}, {"id": "seaside", "name": "Bord de mer", "level": "Medium", "desc": "Le ressac devant, les mouettes au-dessus, des bateaux à la jetée et une promenade derrière vous.", "s": {"waves": [0, -86], "seagulls": [64, -58], "wind": [-82, -20], "sailboat": [72, 40], "crowd": [-56, 62], "rowing": [26, 30]}}, {"id": "rainycafe", "name": "Café sous la pluie", "level": "Medium", "desc": "Dans un café un après-midi pluvieux : conversations, pluie sur la vitre, une bouilloire, un orage lointain.", "s": {"cafe": [-34, -34], "window": [72, -22], "clock": [-64, 12], "paper": [22, 26], "kettle": [-28, 62], "thunder": [10, -94]}}, {"id": "summernight", "name": "Nuit d’été", "level": "Easy", "desc": "Grillons et grenouilles, un feu de camp à vos pieds, un village et des loups au loin.", "s": {"crickets": [-30, -32], "frogs": [72, 20], "wolves": [-18, -95], "village": [-76, 40], "campfire": [22, 26], "trees": [52, -70]}}, {"id": "farm", "name": "Ferme", "level": "Easy", "desc": "Des animaux dans toutes les directions : vaches, moutons, poules et un chien dans la cour.", "s": {"cows": [-72, -40], "sheep": [62, -60], "chickens": [30, 36], "dog": [-46, 56], "birds": [82, 10], "trees": [-10, -90]}}, {"id": "storm", "name": "Orage à la maison", "level": "Medium", "desc": "Pluie et rafales dehors, le tonnerre qui roule, le feu et l’horloge à l’intérieur.", "s": {"rain": [0, -62], "thunder": [-60, -84], "wind": [82, -30], "window": [56, 26], "campfire": [-34, 30], "clock": [-76, 4]}}, {"id": "homeoffice", "name": "Télétravail", "level": "Medium", "desc": "La frappe devant vous, un ventilateur, le lave-linge à côté, la pluie dehors.", "s": {"keyboard": [0, -26], "clock": [-62, -42], "fan": [-22, 18], "washer": [70, 62], "window": [80, -30], "paper": [36, 22]}}, {"id": "calm", "name": "Calme et résonance", "level": "Easy", "desc": "Des sons doux et bien séparés, pour une première séance tranquille.", "s": {"bowl": [0, -72], "chimes": [70, -32], "stream": [-62, 30], "cat": [22, 26], "lightrain": [-72, -40], "temple": [40, 76]}}, {"id": "city", "name": "Promenade en ville", "level": "Hard", "desc": "Une rue animée, la circulation, une foule, le métro et des travaux. Beaucoup de recouvrements.", "s": {"street": [-20, -72], "cars": [76, -20], "crowd": [-72, 10], "subway": [40, 76], "construction": [-52, -84], "dog": [30, 30]}}, {"id": "travel", "name": "En mouvement", "level": "Hard", "desc": "Terminal, cabine, quai et voix de gare. Des textures proches, difficiles à séparer.", "s": {"airport": [-60, -52], "plane": [50, -70], "trainpass": [76, 26], "subway": [20, 86], "crowd": [-72, 32], "cafe": [-20, -26]}}, {"id": "busy", "name": "Salles bondées", "level": "Hard", "desc": "Six lieux pleins de monde. Le mélange le plus difficile : toutes les voix se disputent l’attention.", "s": {"restaurant": [-40, -60], "bar": [66, -44], "market": [76, 38], "office": [-20, 30], "library": [-80, 10], "crowd": [10, -90]}}];
-const VO={"p0": [0.3, 6.907], "p1": [7.507, 8.069], "p2": [15.877, 8.173], "done": [24.35, 3.035], "birds": [27.684, 2.872], "forest": [30.856, 3.316], "wind": [34.473, 2.825], "trees": [37.597, 2.727], "crickets": [40.624, 2.743], "frogs": [43.767, 2.605], "crows": [46.671, 2.824], "bees": [50.095, 2.677], "wolves": [53.072, 2.546], "campfire": [55.918, 3.208], "gravel": [59.427, 2.695], "stream": [62.841, 2.507], "river": [65.648, 2.63], "waterfall": [68.578, 2.732], "waves": [71.61, 2.84], "rain": [74.749, 2.513], "lightrain": [77.563, 2.61], "window": [80.473, 3.113], "tent": [83.886, 3.378], "umbrella": [87.564, 2.934], "thunder": [91.048, 2.89], "drops": [94.238, 2.517], "cows": [97.055, 2.832], "sheep": [100.187, 2.853], "chickens": [103.34, 2.647], "seagulls": [106.287, 2.593], "cat": [109.18, 2.684], "dog": [112.163, 2.433], "whale": [114.897, 2.686], "street": [117.883, 2.52], "cars": [120.743, 2.883], "highway": [123.925, 2.775], "crowd": [127.001, 2.491], "subway": [129.791, 2.873], "construction": [132.964, 2.57], "village": [135.834, 3.018], "clock": [139.152, 2.897], "keyboard": [142.348, 2.788], "typewriter": [145.606, 3.205], "paper": [149.112, 2.763], "fan": [152.175, 3.113], "washer": [155.588, 3.026], "kettle": [158.914, 2.795], "vinyl": [162.009, 2.861], "projector": [165.169, 3.171], "chimes": [168.64, 2.925], "bowl": [172.145, 2.907], "cafe": [175.351, 2.675], "restaurant": [178.627, 2.801], "bar": [181.728, 2.789], "library": [184.997, 3.027], "office": [188.604, 2.856], "market": [192.1, 3.194], "airport": [195.594, 2.663], "church": [198.557, 2.587], "temple": [201.444, 2.786], "train": [204.53, 2.558], "trainpass": [207.388, 3.304], "plane": [210.993, 2.56], "sailboat": [213.852, 2.808], "rowing": [216.961, 2.913], "boat": [220.174, 2.855], "monolith": [223.33, 3.036], "astral": [226.665, 3.178], "signal": [230.143, 2.64], "resonance": [233.083, 2.954], "threshold": [236.337, 2.329], "beacon": [238.966, 2.826], "gravity": [242.192, 2.848], "particles": [245.34, 2.847], "echo": [248.487, 2.649]};
+const CAT=[{"id": "birds", "name": "Birds", "theme": "nature", "kind": "morning birdsong", "norm": 0.813}, {"id": "forest", "name": "Rainforest", "theme": "nature", "kind": "dense, alive", "norm": 1.462}, {"id": "wind", "name": "Wind", "theme": "nature", "kind": "open gusts", "norm": 1.084}, {"id": "trees", "name": "Wind in trees", "theme": "nature", "kind": "rustling leaves", "norm": 1.259}, {"id": "crickets", "name": "Crickets", "theme": "nature", "kind": "summer night", "norm": 0.933}, {"id": "frogs", "name": "Frogs", "theme": "nature", "kind": "pond chorus", "norm": 2.018}, {"id": "crows", "name": "Crows", "theme": "nature", "kind": "calls overhead", "norm": 0.933}, {"id": "bees", "name": "Beehive", "theme": "nature", "kind": "steady hum", "norm": 0.955}, {"id": "wolves", "name": "Wolves", "theme": "nature", "kind": "distant howls", "norm": 0.933}, {"id": "campfire", "name": "Campfire", "theme": "nature", "kind": "crackling wood", "norm": 1.78}, {"id": "gravel", "name": "Footsteps", "theme": "nature", "kind": "walking on gravel", "norm": 1.023}, {"id": "stream", "name": "Stream", "theme": "water", "kind": "shallow brook", "norm": 1.148}, {"id": "river", "name": "River", "theme": "water", "kind": "wide, flowing", "norm": 0.989}, {"id": "waterfall", "name": "Waterfall", "theme": "water", "kind": "constant roar", "norm": 1.035}, {"id": "waves", "name": "Waves", "theme": "water", "kind": "sea shore", "norm": 0.989}, {"id": "rain", "name": "Rain", "theme": "water", "kind": "steady rainfall", "norm": 1.245}, {"id": "lightrain", "name": "Light rain", "theme": "water", "kind": "soft drizzle", "norm": 1.23}, {"id": "window", "name": "Rain on window", "theme": "water", "kind": "against the glass", "norm": 1.047}, {"id": "tent", "name": "Rain on tent", "theme": "water", "kind": "on canvas", "norm": 1.189}, {"id": "umbrella", "name": "Rain on umbrella", "theme": "water", "kind": "close patter", "norm": 1.175}, {"id": "thunder", "name": "Thunder", "theme": "water", "kind": "rolling storm", "norm": 0.989}, {"id": "drops", "name": "Droplets", "theme": "water", "kind": "single drips", "norm": 1.567}, {"id": "cows", "name": "Cows", "theme": "animals", "kind": "grazing herd", "norm": 0.944}, {"id": "sheep", "name": "Sheep", "theme": "animals", "kind": "field flock", "norm": 0.966}, {"id": "chickens", "name": "Chickens", "theme": "animals", "kind": "farmyard", "norm": 1.567}, {"id": "seagulls", "name": "Seagulls", "theme": "animals", "kind": "harbour calls", "norm": 0.944}, {"id": "cat", "name": "Cat purring", "theme": "animals", "kind": "close and soft", "norm": 0.933}, {"id": "dog", "name": "Dog", "theme": "animals", "kind": "barking nearby", "norm": 0.955}, {"id": "whale", "name": "Whale song", "theme": "animals", "kind": "deep, slow calls", "norm": 1.122}, {"id": "street", "name": "Street", "theme": "city", "kind": "busy street", "norm": 1.035}, {"id": "cars", "name": "Passing cars", "theme": "city", "kind": "road traffic", "norm": 1.0}, {"id": "highway", "name": "Highway", "theme": "city", "kind": "distant motorway", "norm": 0.977}, {"id": "crowd", "name": "Crowd", "theme": "city", "kind": "many voices outdoors", "norm": 0.944}, {"id": "subway", "name": "Subway station", "theme": "city", "kind": "trains and announcements", "norm": 1.047}, {"id": "construction", "name": "Construction", "theme": "city", "kind": "machines at work", "norm": 0.966}, {"id": "village", "name": "Night village", "theme": "city", "kind": "quiet evening", "norm": 1.514}, {"id": "clock", "name": "Clock", "theme": "home", "kind": "ticking", "norm": 1.25, "loop": 1}, {"id": "keyboard", "name": "Keyboard", "theme": "home", "kind": "typing", "norm": 1.084}, {"id": "typewriter", "name": "Typewriter", "theme": "home", "kind": "keys and carriage", "norm": 1.059}, {"id": "paper", "name": "Paper", "theme": "home", "kind": "pages turning", "norm": 1.072}, {"id": "fan", "name": "Ceiling fan", "theme": "home", "kind": "soft whirr", "norm": 0.933}, {"id": "washer", "name": "Washing machine", "theme": "home", "kind": "churning drum", "norm": 0.944}, {"id": "kettle", "name": "Boiling water", "theme": "home", "kind": "pot on the stove", "norm": 1.035}, {"id": "vinyl", "name": "Vinyl crackle", "theme": "home", "kind": "record surface", "norm": 1.496}, {"id": "projector", "name": "Slide projector", "theme": "home", "kind": "clicks and hum", "norm": 1.679}, {"id": "chimes", "name": "Wind chimes", "theme": "home", "kind": "gentle tones", "norm": 1.109}, {"id": "bowl", "name": "Singing bowl", "theme": "home", "kind": "long resonance", "norm": 0.944}, {"id": "cafe", "name": "Café", "theme": "places", "kind": "chatter and cups", "norm": 0.933}, {"id": "restaurant", "name": "Restaurant", "theme": "places", "kind": "dining room", "norm": 1.012}, {"id": "bar", "name": "Crowded bar", "theme": "places", "kind": "lively voices", "norm": 1.047}, {"id": "library", "name": "Library", "theme": "places", "kind": "hushed room", "norm": 1.023}, {"id": "office", "name": "Office", "theme": "places", "kind": "open-plan work", "norm": 1.202}, {"id": "market", "name": "Supermarket", "theme": "places", "kind": "aisles and tills", "norm": 1.047}, {"id": "airport", "name": "Airport", "theme": "places", "kind": "terminal hall", "norm": 1.047}, {"id": "church", "name": "Church", "theme": "places", "kind": "stone echo", "norm": 0.933}, {"id": "temple", "name": "Temple", "theme": "places", "kind": "bells and calm", "norm": 1.514}, {"id": "train", "name": "Train journey", "theme": "transport", "kind": "inside a carriage", "norm": 1.161}, {"id": "trainpass", "name": "Passing train", "theme": "transport", "kind": "on the tracks", "norm": 0.989}, {"id": "plane", "name": "Airplane cabin", "theme": "transport", "kind": "engine drone", "norm": 1.161}, {"id": "sailboat", "name": "Sailboat", "theme": "transport", "kind": "creaks and water", "norm": 1.161}, {"id": "rowing", "name": "Rowing boat", "theme": "transport", "kind": "oars in water", "norm": 1.047}, {"id": "boat", "name": "Boat", "theme": "transport", "kind": "moored hull", "norm": 0.933}, {"id": "monolith", "name": "Monolith", "theme": "unknown", "kind": "deep resonant drone", "norm": 1.0, "loop": 1}, {"id": "astral", "name": "Astral wind", "theme": "unknown", "kind": "otherworldly air", "norm": 1.047}, {"id": "signal", "name": "Signal", "theme": "unknown", "kind": "distant pulses", "norm": 1.047}, {"id": "resonance", "name": "Resonance", "theme": "unknown", "kind": "hollow metal, long decay", "norm": 1.047}, {"id": "threshold", "name": "Threshold", "theme": "unknown", "kind": "granular energy", "norm": 1.047}, {"id": "beacon", "name": "Beacon", "theme": "unknown", "kind": "crystalline tone", "norm": 1.047}, {"id": "gravity", "name": "Gravity", "theme": "unknown", "kind": "slow mechanical throb", "norm": 1.0, "loop": 1}, {"id": "particles", "name": "Particles", "theme": "unknown", "kind": "fine high fragments", "norm": 1.059}, {"id": "echo", "name": "Echo", "theme": "unknown", "kind": "distant reverberating tone", "norm": 1.047}];
+const THEMES=[["nature", "Nature"], ["water", "Water & rain"], ["animals", "Animals"], ["city", "City"], ["home", "Home"], ["places", "Places"], ["transport", "Transport"], ["unknown", "The Unknown"]];
+const PRESETS=[{"id": "classic", "name": "Classic ATT", "level": "Easy", "desc": "The standard training mix: six clearly different everyday sounds spread all around you.", "s": {"clock": [-46, -34], "birds": [58, -62], "stream": [74, 30], "cafe": [-70, 22], "street": [-22, 88], "crickets": [20, -28]}}, {"id": "unknown", "name": "The Unknown — Beyond Reality", "level": "Medium", "desc": "An infinite extradimensional space: a monolithic drone ahead, a dormant mechanism behind, signals and beacons at the edges, particles drifting close by. Nine abstract sources, each in its own band and rhythm.", "s": {"monolith": [0, -90, 72], "beacon": [-42, -86, 68], "signal": [80, -48, 66], "resonance": [-62, -30, 70], "particles": [26, -22, 58], "threshold": [40, 40, 64], "astral": [-80, 45, 60], "gravity": [-8, 74, 70], "echo": [72, 70, 70]}}, {"id": "forest", "name": "Forest morning", "level": "Easy", "desc": "Birdsong in the canopy, a brook to the right, someone walking close by.", "s": {"birds": [-40, -72], "trees": [62, -52], "stream": [76, 34], "crows": [-84, 8], "gravel": [22, -26], "bees": [-32, 52]}}, {"id": "seaside", "name": "Seaside", "level": "Medium", "desc": "Surf ahead, gulls overhead, boats at the jetty and a promenade behind you.", "s": {"waves": [0, -86], "seagulls": [64, -58], "wind": [-82, -20], "sailboat": [72, 40], "crowd": [-56, 62], "rowing": [26, 30]}}, {"id": "rainycafe", "name": "Rainy café", "level": "Medium", "desc": "Inside a café on a wet afternoon: chatter, rain on the glass, a kettle, distant thunder.", "s": {"cafe": [-34, -34], "window": [72, -22], "clock": [-64, 12], "paper": [22, 26], "kettle": [-28, 62], "thunder": [10, -94]}}, {"id": "summernight", "name": "Summer night", "level": "Easy", "desc": "Crickets and frogs, a campfire at your feet, a village and wolves far away.", "s": {"crickets": [-30, -32], "frogs": [72, 20], "wolves": [-18, -95], "village": [-76, 40], "campfire": [22, 26], "trees": [52, -70]}}, {"id": "farm", "name": "Farm", "level": "Easy", "desc": "Animals in every direction: cows, sheep, hens and a dog in the yard.", "s": {"cows": [-72, -40], "sheep": [62, -60], "chickens": [30, 36], "dog": [-46, 56], "birds": [82, 10], "trees": [-10, -90]}}, {"id": "storm", "name": "Storm at home", "level": "Medium", "desc": "Rain and gusts outside, thunder rolling past, the fire and the clock indoors.", "s": {"rain": [0, -62], "thunder": [-60, -84], "wind": [82, -30], "window": [56, 26], "campfire": [-34, 30], "clock": [-76, 4]}}, {"id": "homeoffice", "name": "Home office", "level": "Medium", "desc": "Typing in front of you, a fan, the washing machine next door, rain outside.", "s": {"keyboard": [0, -26], "clock": [-62, -42], "fan": [-22, 18], "washer": [70, 62], "window": [80, -30], "paper": [36, 22]}}, {"id": "calm", "name": "Calm & resonant", "level": "Easy", "desc": "Soft, well-separated sounds for a gentle first session.", "s": {"bowl": [0, -72], "chimes": [70, -32], "stream": [-62, 30], "cat": [22, 26], "lightrain": [-72, -40], "temple": [40, 76]}}, {"id": "city", "name": "City walk", "level": "Hard", "desc": "A busy street, traffic, a crowd, the metro and roadworks. Lots of overlap.", "s": {"street": [-20, -72], "cars": [76, -20], "crowd": [-72, 10], "subway": [40, 76], "construction": [-52, -84], "dog": [30, 30]}}, {"id": "travel", "name": "On the move", "level": "Hard", "desc": "Terminal, cabin, platform and station voices. Similar textures, hard to separate.", "s": {"airport": [-60, -52], "plane": [50, -70], "trainpass": [76, 26], "subway": [20, 86], "crowd": [-72, 32], "cafe": [-20, -26]}}, {"id": "busy", "name": "Busy rooms", "level": "Hard", "desc": "Six rooms full of people. The hardest mix: the voices all compete.", "s": {"restaurant": [-40, -60], "bar": [66, -44], "market": [76, 38], "office": [-20, 30], "library": [-80, 10], "crowd": [10, -90]}}];
+const VO={"p0": [0.3, 3.464], "p1": [4.164, 4.346], "p2": [8.909, 4.973], "done": [14.282, 1.171], "birds": [15.853, 0.853], "forest": [17.106, 1.119], "wind": [18.625, 0.766], "trees": [19.791, 0.91], "crickets": [21.101, 0.898], "frogs": [22.399, 0.886], "crows": [23.685, 0.832], "bees": [24.916, 0.835], "wolves": [26.152, 0.864], "campfire": [27.416, 0.947], "gravel": [28.762, 0.99], "stream": [30.152, 0.834], "river": [31.386, 0.753], "waterfall": [32.539, 0.992], "waves": [33.931, 0.864], "rain": [35.195, 0.774], "lightrain": [36.37, 1.01], "window": [37.78, 1.31], "tent": [39.49, 1.257], "umbrella": [41.147, 0.877], "thunder": [42.424, 0.806], "drops": [43.63, 1.011], "cows": [45.041, 0.871], "sheep": [46.312, 0.787], "chickens": [47.499, 0.907], "seagulls": [48.806, 0.935], "cat": [50.141, 0.768], "dog": [51.309, 0.797], "whale": [52.506, 0.75], "street": [53.656, 0.896], "cars": [54.951, 0.872], "highway": [56.224, 0.817], "crowd": [57.441, 0.819], "subway": [58.659, 0.837], "construction": [59.896, 1.329], "village": [61.626, 0.847], "clock": [62.873, 0.763], "keyboard": [64.036, 0.887], "typewriter": [65.323, 0.984], "paper": [66.707, 0.813], "fan": [67.92, 0.799], "washer": [69.119, 1.236], "kettle": [70.755, 1.15], "vinyl": [72.305, 0.779], "projector": [73.484, 0.959], "chimes": [74.843, 1.13], "bowl": [76.373, 1.054], "cafe": [77.827, 0.828], "restaurant": [79.055, 0.927], "bar": [80.382, 0.785], "library": [81.567, 0.909], "office": [82.876, 0.886], "market": [84.161, 1.184], "airport": [85.745, 0.871], "church": [87.016, 0.809], "temple": [88.226, 0.81], "train": [89.436, 0.771], "trainpass": [90.607, 1.164], "plane": [92.171, 0.922], "sailboat": [93.493, 0.933], "rowing": [94.826, 0.828], "boat": [96.054, 0.789], "monolith": [97.243, 0.938], "astral": [98.581, 1.133], "signal": [100.113, 0.818], "resonance": [101.331, 0.954], "threshold": [102.685, 0.957], "beacon": [104.042, 0.863], "gravity": [105.305, 0.774], "particles": [106.479, 0.985], "echo": [107.864, 0.786]};
 const MAXON=10;
 const BY={};CAT.forEach((s,i)=>{s.i=i;BY[s.id]=s;});
 const FILE=id=>'sounds/'+id+(BY[id]&&BY[id].loop?'.wav':'.mp3');
@@ -459,7 +459,7 @@ function evict(id){if(!isOn(id)&&!voices[id]&&prevId!==id)delete BUF[id];}
 async function startVoice(id){
   if(voices[id])return;
   let buf=BUF[id];
-  if(!buf){try{buf=await loadSound(id);delete failed[id];}catch(e){failed[id]=1;toast('Impossible de charger : '+BY[id].name+'. Vérifiez votre connexion.');renderActive();return;}}
+  if(!buf){try{buf=await loadSound(id);delete failed[id];}catch(e){failed[id]=1;toast(BY[id].name+' could not be loaded. Check your connection.');renderActive();return;}}
   if(voices[id]||!running()||!isOn(id))return;
   const c=chan(id),now=ctx.currentTime;
   c.inp.gain.cancelScheduledValues(now);c.inp.gain.setValueAtTime(0,now);
@@ -477,7 +477,7 @@ async function startAudio(){
   const my=mode;
   await Promise.all(st.on.map(id=>loadSound(id).catch(()=>{failed[id]=1;})).concat(loadSound('voice').catch(()=>{})));
   loading=false;if(mode!==my)return false;
-  const bad=st.on.filter(id=>failed[id]);if(bad.length)toast('Impossible de charger : '+bad.map(id=>BY[id].name).join(', ')+'.');
+  const bad=st.on.filter(id=>failed[id]);if(bad.length)toast(bad.map(id=>BY[id].name).join(', ')+' could not be loaded.');
   onIds().forEach(startVoice);
   master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(masterGain(),ctx.currentTime,.4);
   clearInterval(ticker);ticker=setInterval(tick,110);
@@ -505,7 +505,7 @@ async function preview(id){
   if(prevId===id){stopPreview();return;}
   stopPreview();initAudio();const r=ctx.resume();prevId=id;renderPreview();
   try{await r;}catch(e){}
-  let buf;try{buf=await loadSound(id);}catch(e){prevId=null;renderPreview();toast('Impossible de charger : '+BY[id].name+'. Vérifiez votre connexion.');return;}
+  let buf;try{buf=await loadSound(id);}catch(e){prevId=null;renderPreview();toast(BY[id].name+' could not be loaded. Check your connection.');return;}
   if(prevId!==id)return;
   const D=buf.duration,L=Math.min(9,D),off=R(0,D-L),now=ctx.currentTime+.03,s=ctx.createBufferSource(),g=gn(0);
   s.buffer=buf;s.connect(g);g.connect(prevOut);
@@ -528,9 +528,9 @@ function say(keys){
 /* ===== session ===== */
 let sess=null;
 const PH=[
-  {name:'Attention sélective',short:'Sélective',hint:'Gardez votre attention sur ce seul son. Les autres sont toujours là. Laissez-les être.'},
-  {name:'Alternance rapide',short:'Alternance',hint:'Portez votre attention sur chaque nouveau son dès qu’il est nommé.'},
-  {name:'Attention partagée',short:'Partagée',hint:'Élargissez votre attention. Accueillez tous les sons, de toutes les directions, en même temps.'}
+  {name:'Selective attention',short:'Selective',hint:'Keep your attention on this one sound. The others are still there. Let them be.'},
+  {name:'Rapid switching',short:'Switching',hint:'Move your attention to each new sound as soon as it is named.'},
+  {name:'Divided attention',short:'Divided',hint:'Widen your attention. Take in every sound, from every direction, at the same time.'}
 ];
 function tick(){
   if(!ctx||paused)return;const now=ctx.currentTime;
@@ -564,14 +564,14 @@ function cue(now,first){
   renderStage();renderTargets();
 }
 async function startSession(){
-  if(st.on.length<2){toast('Ajoutez d’abord au moins deux sons.');showTab('sounds');return;}
-  if(!st.dur[0]&&!st.dur[1]&&!st.dur[2]){toast('Donnez du temps à au moins une phase dans Réglages.');return;}
+  if(st.on.length<2){toast('Add at least two sounds first.');showTab('sounds');return;}
+  if(!st.dur[0]&&!st.dur[1]&&!st.dur[2]){toast('Give at least one phase some time in Options.');return;}
   stopPreview();mode='session';sess=null;
   if(!await startAudio())return;
-  if(onIds().length<2){toast('Trop peu de sons ont pu être chargés.');stopAll();return;}
+  if(onIds().length<2){toast('Not enough sounds could be loaded.');stopAll();return;}
   sess={phase:-1,target:null,bag:[]};nextPhase(ctx.currentTime+.8);renderAll();
 }
-async function startListen(){if(!st.on.length){toast('Ajoutez d’abord un son.');showTab('sounds');return;}stopPreview();mode='listen';sess=null;await startAudio();renderAll();}
+async function startListen(){if(!st.on.length){toast('Add a sound first.');showTab('sounds');return;}stopPreview();mode='listen';sess=null;await startAudio();renderAll();}
 function stopAll(){mode='idle';sess=null;loading=false;hush();stopAudio();renderAll();}
 function finish(){mode='done';sess=null;say(['done']);stopAudio(2600);renderAll();}
 function togglePause(){if(!ctx)return;paused=!paused;if(paused)ctx.suspend();else ctx.resume();renderAll();}
@@ -580,7 +580,7 @@ function togglePause(){if(!ctx)return;paused=!paused;if(paused)ctx.suspend();els
 function setOn(id,on){
   if(on===isOn(id))return true;
   if(on){
-    if(st.on.length>=MAXON){toast('Jusqu’à '+MAXON+' sons à la fois. Désactivez-en un d’abord.');return false;}
+    if(st.on.length>=MAXON){toast('Up to '+MAXON+' sounds at once. Switch one off first.');return false;}
     st.on.push(id);delete failed[id];loadSound(id).catch(()=>{});
     if(ctx&&running()&&!loading)startVoice(id);
   }else{
@@ -618,17 +618,17 @@ function renderStage(){
   const phs=[...$('phases').children],n=st.on.length,tot=st.dur[0]+st.dur[1]+st.dur[2];
   let eyebrow,target,hint,clock='',pill='';
   $('phases').classList.remove('live');phs.forEach((el,i)=>{el.style.flex=(st.dur[i]||.0001)+' 1 100px';el.hidden=!st.dur[i];el.classList.remove('cur');el.firstElementChild.firstElementChild.style.width='0%';});
-  if(loading){eyebrow='Un instant';target='Chargement des sons…';hint='Les enregistrements se préparent. Cela prend quelques secondes la première fois.';pill='Chargement…';}
+  if(loading){eyebrow='One moment';target='Loading sounds…';hint='The recordings are being prepared. This takes a few seconds the first time.';pill='Loading…';}
   else if(mode==='session'&&sess&&sess.phase>=0&&sess.phase<3){
     const now=ctx.currentTime,p=Math.min(1,Math.max(0,(now-sess.pStart)/(sess.pEnd-sess.pStart)));
     $('phases').classList.add('live');phs.forEach((el,i)=>{const w=i<sess.phase?100:i===sess.phase?p*100:0;el.firstElementChild.firstElementChild.style.width=w+'%';el.classList.toggle('cur',i===sess.phase);});
     let rem=Math.max(0,sess.pEnd-now);for(let i=sess.phase+1;i<3;i++)rem+=st.dur[i]*60;
-    clock=fmt(rem);eyebrow=(paused?'En pause · ':'')+['I','II','III'][sess.phase]+' · '+PH[sess.phase].name;
-    target=sess.target==='*'?'Tous les sons à la fois':sess.target?BY[sess.target].name:'…';hint=PH[sess.phase].hint;
-    pill=(paused?'En pause · ':'')+target;
-  }else if(mode==='listen'){eyebrow=paused?'En pause':'Écoute libre';target=n+' son'+(n===1?'':'s')+' en cours';hint='Déplacez les sons sur la carte et réglez leur volume jusqu’à bien distinguer chacun.';pill=paused?'En pause':'Écoute';}
-  else if(mode==='done'){eyebrow='Séance terminée';target='Bravo';hint='Recommencez quand vous voulez. Vos sons et leurs positions sont conservés.';}
-  else{eyebrow='Prêt · '+tot+' min';target=n+' son'+(n===1?'':'s')+' autour de vous';hint='Tenir un son, passer d’un son à l’autre, puis les accueillir tous ensemble. Une voix nomme chaque son.';}
+    clock=fmt(rem);eyebrow=(paused?'Paused · ':'')+['I','II','III'][sess.phase]+' · '+PH[sess.phase].name;
+    target=sess.target==='*'?'All sounds at once':sess.target?BY[sess.target].name:'…';hint=PH[sess.phase].hint;
+    pill=(paused?'Paused · ':'')+target;
+  }else if(mode==='listen'){eyebrow=paused?'Paused':'Listening freely';target=n+' sound'+(n===1?'':'s')+' playing';hint='Move sounds on the map and set their levels until each one is easy to tell apart.';pill=paused?'Paused':'Listening';}
+  else if(mode==='done'){eyebrow='Session complete';target='Well done';hint='Start again whenever you like. Your sounds and positions are kept.';}
+  else{eyebrow='Ready · '+tot+' min';target=n+' sound'+(n===1?'':'s')+' around you';hint='Hold one sound, switch between sounds, then take in all of them together. A voice names each sound.';}
   $('eyebrow').textContent=eyebrow;$('target').textContent=target;$('hint').textContent=hint;$('clock').textContent=clock;
   const showPill=(running()||loading)&&st.tab!=='train';$('now').hidden=!showPill;
   if(showPill){$('nowT').textContent=pill;$('nowC').textContent=clock;}
@@ -637,10 +637,10 @@ function renderStage(){
 function renderButtons(){
   const run=running();
   $('bStart').hidden=mode==='session';$('bListen').hidden=run;$('bPause').hidden=!run||loading;$('bStop').hidden=!run;
-  $('bPause').textContent=paused?'Reprendre':'Pause';
+  $('bPause').textContent=paused?'Resume':'Pause';
   document.body.classList.toggle('running',run&&!paused&&!loading);
   $('bStart').className='btn '+(mode==='listen'?'quiet':'primary');
-  $('bStart').textContent=mode==='done'?'Recommencer':'Commencer la séance';
+  $('bStart').textContent=mode==='done'?'Start again':'Start session';
 }
 function renderTargets(){
   document.querySelectorAll('.dotg').forEach(g=>{const on=mode==='session'&&sess&&(sess.target==='*'||sess.target===g.dataset.id);g.classList.toggle('on-target',!!on);});
@@ -650,7 +650,7 @@ function renderDots(){
   const host=$('dots');host.textContent='';
   st.on.forEach(id=>{const s=BY[id];
     const g=document.createElementNS(NS,'g');g.setAttribute('class','dotg');g.dataset.id=id;g.setAttribute('tabindex','0');g.setAttribute('role','button');
-    g.setAttribute('aria-label',s.name+'. Utilisez les flèches pour le déplacer.');
+    g.setAttribute('aria-label',s.name+'. Use arrow keys to move.');
     g.innerHTML='<circle r="15" fill="transparent"/><circle class="halo" r="11"/><rect class="core" x="-4.6" y="-4.6" width="9.2" height="9.2" transform="rotate(45)"/><text y="13"></text>';
     g.querySelector('text').textContent=s.name;host.appendChild(g);placeDot(g);
   });
@@ -663,13 +663,13 @@ function moveDot(g,x,y){const id=g.dataset.id;st.s[id].pos=clampPos(x,y);placeDo
 function renderActive(){
   const ul=$('active');ul.textContent='';
   const match=PRESETS.concat(st.mixes).find(p=>sameSet(st.on,Object.keys(p.s)));
-  $('mixTitle').textContent=match?match.name:'Votre mélange';
-  $('mixMeta').textContent=st.on.length+' sur '+MAXON+' sons';
-  if(!st.on.length){ul.innerHTML='<li><p class="empty">Aucun son pour l’instant. Ajoutez-en depuis la bibliothèque ou choisissez une ambiance.</p></li>';return;}
+  $('mixTitle').textContent=match?match.name:'Your mix';
+  $('mixMeta').textContent=st.on.length+' of '+MAXON+' sounds';
+  if(!st.on.length){ul.innerHTML='<li><p class="empty">No sounds yet. Add some from the library or pick a preset.</p></li>';return;}
   st.on.forEach(id=>{const s=BY[id],o=st.s[id],li=document.createElement('li');li.className='mixrow';
-    li.innerHTML='<label for="vol-'+id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+(failed[id]?'chargement impossible':esc(s.kind))+'</span></label>'+
-      '<input type="range" id="vol-'+id+'" min="0" max="100" step="1" value="'+o.vol+'" aria-label="Volume : '+esc(s.name)+'">'+
-      '<button class="x" aria-label="Retirer '+esc(s.name)+'">×</button>';
+    li.innerHTML='<label for="vol-'+id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+(failed[id]?'could not load':esc(s.kind))+'</span></label>'+
+      '<input type="range" id="vol-'+id+'" min="0" max="100" step="1" value="'+o.vol+'" aria-label="'+esc(s.name)+' volume">'+
+      '<button class="x" aria-label="Remove '+esc(s.name)+'">×</button>';
     li.querySelector('input').addEventListener('input',e=>{o.vol=+e.target.value;applyVol(id);save();});
     li.querySelector('.x').addEventListener('click',()=>setOn(id,false));
     ul.appendChild(li);});
@@ -677,25 +677,25 @@ function renderActive(){
 const PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',STOP='<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></svg>';
 function renderChips(){
   const host=$('chips');host.textContent='';
-  const items=[['all','Tous',CAT.length],['active','Dans votre mélange',st.on.length]].concat(THEMES.map(t=>[t[0],t[1],CAT.filter(c=>c.theme===t[0]).length]));
+  const items=[['all','All',CAT.length],['active','In your mix',st.on.length]].concat(THEMES.map(t=>[t[0],t[1],CAT.filter(c=>c.theme===t[0]).length]));
   items.forEach(([k,label,n])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',st.filter===k);
     b.innerHTML=esc(label)+'<span class="n">'+n+'</span>';b.addEventListener('click',()=>{st.filter=k;save();renderLibrary();});host.appendChild(b);});
 }
 function renderLibrary(){
   renderChips();
-  $('libMeta').textContent=st.on.length+' sur '+MAXON+' dans votre mélange';
+  $('libMeta').textContent=st.on.length+' of '+MAXON+' in your mix';
   const host=$('lib');host.textContent='';
   const f=st.filter;
-  const groups=f==='active'?[['active','Dans votre mélange',st.on.map(id=>BY[id])]]:
+  const groups=f==='active'?[['active','In your mix',st.on.map(id=>BY[id])]]:
     THEMES.filter(t=>f==='all'||f===t[0]).map(t=>[t[0],t[1],CAT.filter(c=>c.theme===t[0])]);
   groups.forEach(([k,label,list])=>{
     const sec=document.createElement('div');sec.className='theme';
     sec.innerHTML='<h3>'+esc(label)+'</h3>';const ul=document.createElement('ul');ul.className='rows';
-    if(!list.length)ul.innerHTML='<li><p class="empty">Rien ici pour l’instant.</p></li>';
+    if(!list.length)ul.innerHTML='<li><p class="empty">Nothing here yet.</p></li>';
     list.forEach(s=>{const li=document.createElement('li'),on=isOn(s.id);li.className='librow'+(on?'':' off');
       li.innerHTML='<input type="checkbox" class="sw" id="on-'+s.id+'" aria-label="'+esc(s.name)+'"'+(on?' checked':'')+'>'+
         '<label for="on-'+s.id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+esc(s.kind)+'</span></label>'+
-        '<button class="icon pv" data-id="'+s.id+'" aria-label="Écouter '+esc(s.name)+'">'+PLAY+'</button>';
+        '<button class="icon pv" data-id="'+s.id+'" aria-label="Preview '+esc(s.name)+'">'+PLAY+'</button>';
       li.querySelector('.sw').addEventListener('change',e=>{if(!setOn(s.id,e.target.checked))e.target.checked=false;});
       li.querySelector('.pv').addEventListener('click',()=>preview(s.id));
       ul.appendChild(li);});
@@ -704,7 +704,7 @@ function renderLibrary(){
   renderPreview();
 }
 function renderPreview(){document.querySelectorAll('.pv').forEach(b=>{const on=b.dataset.id===prevId;b.classList.toggle('playing',on);b.innerHTML=on?STOP:PLAY;
-  b.setAttribute('aria-label',(on?'Arrêter l’écoute de ':'Écouter ')+BY[b.dataset.id].name);});}
+  b.setAttribute('aria-label',(on?'Stop preview of ':'Preview ')+BY[b.dataset.id].name);});}
 function mini(map){
   let d='';for(const id in map){const p=Array.isArray(map[id])?map[id]:map[id].pos;d+='<rect class="mini-dot" x="-8" y="-8" width="16" height="16" transform="translate('+p[0].toFixed(0)+' '+p[1].toFixed(0)+') rotate(45)"/>';}
   return '<svg viewBox="-112 -112 224 224" aria-hidden="true"><circle class="mini-rim" r="106"/><circle class="mini-ring" r="92"/><circle class="mini-ring" r="46"/><circle class="mini-head" r="9"/>'+d+'</svg>';
@@ -712,27 +712,27 @@ function mini(map){
 function card(p,mine){
   const ids=Object.keys(p.s).filter(id=>BY[id]),inuse=sameSet(st.on,ids),el=document.createElement('article');
   el.className='card'+(inuse?' inuse':'');
-  el.innerHTML=mini(p.s)+'<span class="lvl '+(mine?'Yours':p.level)+'">'+(mine?'Votre mélange':({Easy:'Facile',Medium:'Moyen',Hard:'Difficile'})[p.level])+'</span><h4>'+esc(p.name)+'</h4>'+
-    (p.desc?'<p>'+esc(p.desc)+'</p>':'<p>'+ids.length+' sons</p>')+
+  el.innerHTML=mini(p.s)+'<span class="lvl '+(mine?'Yours':p.level)+'">'+(mine?'Your mix':p.level)+'</span><h4>'+esc(p.name)+'</h4>'+
+    (p.desc?'<p>'+esc(p.desc)+'</p>':'<p>'+ids.length+' sounds</p>')+
     '<p class="names">'+ids.map(id=>esc(BY[id].name)).join(' · ')+'</p>'+
-    '<div class="acts">'+(inuse?'<span class="state">En cours</span><button class="btn quiet small use">Réappliquer les positions</button>':'<button class="btn primary small use">Utiliser cette ambiance</button>')+
-    (mine?'<button class="btn quiet small del">Supprimer</button>':'')+'</div>';
-  el.querySelector('.use').addEventListener('click',()=>{applyMix(mine?p.s:presetMap(p));toast('Ambiance prête : '+p.name+'.');showTab('train');});
+    '<div class="acts">'+(inuse?'<span class="state">In use</span><button class="btn quiet small use">Reapply positions</button>':'<button class="btn primary small use">Use this mix</button>')+
+    (mine?'<button class="btn quiet small del">Delete</button>':'')+'</div>';
+  el.querySelector('.use').addEventListener('click',()=>{applyMix(mine?p.s:presetMap(p));toast(p.name+' is ready.');showTab('train');});
   if(mine)el.querySelector('.del').addEventListener('click',()=>{st.mixes=st.mixes.filter(m=>m!==p);save();renderCards();renderActive();});
   return el;
 }
 function renderCards(){
   const a=$('cards');a.textContent='';PRESETS.forEach(p=>a.appendChild(card(p,false)));
   const b=$('mine');b.textContent='';
-  if(!st.mixes.length)b.innerHTML='<p class="empty">Aucun mélange enregistré.</p>';
+  if(!st.mixes.length)b.innerHTML='<p class="empty">No saved mixes yet.</p>';
   st.mixes.forEach(m=>b.appendChild(card(m,true)));
 }
 function renderSettings(){
   const set=(id,v)=>{$(id).value=v;};
   set('dur0',st.dur[0]);set('dur1',st.dur[1]);set('dur2',st.dur[2]);set('dwell',st.dwell);set('fast',st.fast);set('room',st.room);set('master',st.master);set('voiceVol',st.voiceVol);$('voice').checked=!!st.voice;
-  const m=v=>v?v+' min':'aucune';
+  const m=v=>v?v+' min':'skip';
   $('oDur0').textContent=m(st.dur[0]);$('oDur1').textContent=m(st.dur[1]);$('oDur2').textContent=m(st.dur[2]);
-  $('oDwell').textContent=st.dwell+' s';$('oFast').textContent='toutes les '+st.fast+' s';$('oRoom').textContent=st.room+'%';$('oMaster').textContent=st.master+'%';$('oVoiceVol').textContent=st.voiceVol+'%';
+  $('oDwell').textContent=st.dwell+' s';$('oFast').textContent='every '+st.fast+' s';$('oRoom').textContent=st.room+'%';$('oMaster').textContent=st.master+'%';$('oVoiceVol').textContent=st.voiceVol+'%';
 }
 function renderAll(){renderStage();renderButtons();renderTargets();}
 
@@ -752,27 +752,27 @@ $('bPause').addEventListener('click',togglePause);
 $('voice').addEventListener('change',e=>{st.voice=e.target.checked;save();if(!st.voice)hush();});
 $('bTest').addEventListener('click',async()=>{
   initAudio();const res=ctx.resume();try{await res;}catch(e){}
-  try{await loadSound('voice');}catch(e){toast('L’enregistrement de la voix n’a pas pu être chargé.');return;}
+  try{await loadSound('voice');}catch(e){toast('The voice recording could not be loaded.');return;}
   const was=st.voice;st.voice=true;const d=say([st.on[0]||'clock']);st.voice=was;idleSuspend(d*1000+600);
 });
 $('bScatter').addEventListener('click',()=>{
   const ids=st.on.slice().sort(()=>Math.random()-.5),off=Math.random()*6.283;
   ids.forEach((id,i)=>{const a=off+i/ids.length*6.283+R(-.2,.2),r=[42,84,62][i%3]+R(-8,8);st.s[id].pos=clampPos(Math.cos(a)*r,Math.sin(a)*r);if(ctx)applyPos(id);});
-  save();renderDots();toast('Sons dispersés autour de vous.');
+  save();renderDots();toast('Sounds scattered around you.');
 });
 $('bReset').addEventListener('click',()=>{
   const d=defaults();d.mixes=st.mixes;d.tab='setup';d.filter=st.filter;d.on=st.on.slice();
   st=d;applyMix(presetMap(PRESETS[0]));renderSettings();
   if(ctx){setP(revOut.gain,st.room/100*.9,false,.1);applyVoiceVol();if(running()&&!loading)setP(master.gain,masterGain(),false,.1);}
-  toast('Réglages réinitialisés. Vos mélanges sont conservés.');
+  toast('Settings reset. Your saved mixes are kept.');
 });
 $('saveForm').addEventListener('submit',e=>{
   e.preventDefault();
-  if(!st.on.length){toast('Ajoutez des sons avant d’enregistrer un mélange.');return;}
-  const name=($('mixName').value.trim()||('Mon mélange '+(st.mixes.length+1))).slice(0,40);
+  if(!st.on.length){toast('Add some sounds before saving a mix.');return;}
+  const name=($('mixName').value.trim()||('My mix '+(st.mixes.length+1))).slice(0,40);
   const ex=st.mixes.find(m=>m.name.toLowerCase()===name.toLowerCase());
-  if(ex)ex.s=currentMap();else{if(st.mixes.length>=20){toast('Vous pouvez garder jusqu’à 20 mélanges. Supprimez-en un d’abord.');return;}st.mixes.push({name,s:currentMap()});}
-  $('mixName').value='';save();renderCards();renderActive();toast(ex?'« '+name+' » mis à jour.':'« '+name+' » enregistré.');
+  if(ex)ex.s=currentMap();else{if(st.mixes.length>=20){toast('You can keep up to 20 mixes. Delete one first.');return;}st.mixes.push({name,s:currentMap()});}
+  $('mixName').value='';save();renderCards();renderActive();toast(ex?'“'+name+'” updated.':'“'+name+'” saved.');
 });
 /* drag on the map */
 const svg=$('map');let drag=null;
