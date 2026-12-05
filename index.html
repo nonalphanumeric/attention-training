@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Attention">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0c0d">
+<title>Entraînement attentionnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Direction: an ancient instrument recovered intact. Basalt, carved bone-white capitals, verdigris bronze.
+   Layout idea: the Train view is an engraved astrolabe; everything else is cut from flat slabs and hairlines. Single dark world, by choice. */
+:root{
+  --basalt:#0b0c0d; --stone:#131517; --stone-2:#1a1d20; --line:#272b2f; --line-2:#3a3f44;
+  --bone:#e4ddcd; --muted:#8e897e; --faint:#5d5a53;
+  --verd:#7fa898; --verd-deep:#2c4640;
+  --easy:#8fb79f; --medium:#c7a35f; --hard:#c4735e;
+  --display:"Forum","Trajan Pro","Cormorant Garamond",Georgia,serif;
+  --body:"Jost","Futura","Avenir Next",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tabh:64px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--basalt);color:var(--bone);font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(120% 70% at 50% -10%,#1b1f22 0%,rgba(11,12,13,0) 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top,main,.tabbar,#toast{position:relative;z-index:1}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.2}
+h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--verd);font-weight:500}
+
+/* controls: cut slabs, no rounding */
+.btn{border:1px solid var(--line-2);background:transparent;border-radius:0;padding:11px 20px;min-height:46px;
+  font-family:var(--body);font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:border-color .2s,background .2s,color .2s}
+.btn:hover{border-color:var(--verd)}
+.btn.primary{background:var(--bone);border-color:var(--bone);color:var(--basalt)}
+.btn.primary:hover{background:#f2ecdf}
+.btn.quiet{color:var(--bone)}
+.btn.small{min-height:38px;padding:7px 14px;font-size:.7rem}
+.btn:focus-visible,.tabbar button:focus-visible,.chip:focus-visible,.dotg:focus-visible,input:focus-visible,.icon:focus-visible,.nowpill:focus-visible,.x:focus-visible{outline:1px solid var(--verd);outline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;margin-top:-10px;background:var(--bone);border:0;border-radius:0}
+input[type=range]::-moz-range-track{height:1px;background:var(--line-2)}
+input[type=range]::-moz-range-progress{height:1px;background:var(--verd)}
+input[type=range]::-moz-range-thumb{width:10px;height:20px;background:var(--bone);border:0;border-radius:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--verd)}
+input.sw{appearance:none;-webkit-appearance:none;width:44px;height:24px;border:1px solid var(--line-2);border-radius:0;background:transparent;position:relative;margin:0;cursor:pointer;flex:none;transition:border-color .2s}
+input.sw::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;background:var(--faint);transition:transform .2s,background .2s}
+input.sw:checked{border-color:var(--verd)}
+input.sw:checked::after{transform:translateX(20px);background:var(--verd)}
+.icon{width:40px;height:40px;border-radius:0;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;padding:0;flex:none;color:var(--bone)}
+.icon svg{width:13px;height:13px;fill:currentColor}
+.icon.playing{background:var(--verd);border-color:var(--verd);color:var(--basalt)}
+
+/* header */
+.top{max-width:1120px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 12px calc(18px + env(safe-area-inset-left));display:flex;align-items:center;gap:12px;min-height:58px}
+.top h1{font-family:var(--display);font-size:1rem;letter-spacing:.38em;text-transform:uppercase;white-space:nowrap}
+.nowpill{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--stone);border-radius:0;padding:6px 10px;min-width:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.nowpill .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:520px){.top h1{font-size:.8rem;letter-spacing:.14em}.nowpill{max-width:58%}.ph-name{letter-spacing:.1em;font-size:.58rem}.phases{gap:8px}.phases.live .ph:not(.cur) .ph-name .w,.phases:not(.live) .ph:not(:first-child) .ph-name .w{display:none}}
+.nowpill .c{font-variant-numeric:tabular-nums;color:var(--muted)}
+.nowpill .live{width:7px;height:7px;background:var(--verd);transform:rotate(45deg);flex:none;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+
+/* tabs */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(11,12,13,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.tabbar button{flex:1;display:grid;justify-items:center;align-content:center;gap:5px;height:var(--tabh);border:0;background:none;color:var(--faint);font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;position:relative;transition:color .2s}
+.tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:square}
+.tabbar button[aria-selected="true"]{color:var(--bone)}
+.tabbar button[aria-selected="true"]::before{content:"";position:absolute;top:-1px;left:32%;right:32%;height:1px;background:var(--verd);box-shadow:0 0 12px var(--verd)}
+.tabbar .badge{position:absolute;top:9px;left:calc(50% + 9px);min-width:17px;height:15px;background:var(--verd-deep);color:var(--bone);font-size:.6rem;letter-spacing:0;display:grid;place-items:center;padding:0 4px;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:0 auto;padding:10px calc(18px + env(safe-area-inset-right)) calc(var(--tabh) + 36px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+@media (min-width:880px){
+  .tabbar{position:sticky;top:0;bottom:auto;justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:0 18px;background:rgba(11,12,13,.5)}
+  .tabbar button{flex:0 0 auto;display:flex;gap:10px;height:50px;padding:0 22px;font-size:.68rem}
+  .tabbar svg{width:16px;height:16px}
+  .tabbar button[aria-selected="true"]::before{top:auto;bottom:-1px;left:18px;right:18px}
+  .tabbar .badge{position:static}
+  main{padding-top:34px;padding-bottom:64px}
+}
+.panel{display:grid;gap:26px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sechead .meta{font-family:var(--mono);color:var(--muted);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.lede{margin:8px 0 0;color:var(--muted);max-width:60ch;font-weight:300}
+
+/* train */
+.train{display:grid;gap:26px}
+@media (min-width:880px){.train{grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:start;gap:48px}.train .mapwrap{grid-column:2;grid-row:1 / span 2}}
+.stage{display:grid;gap:18px}
+.phases{display:flex;gap:10px}
+.ph{min-width:0;display:grid;gap:7px}
+.ph-bar{height:1px;background:var(--line-2);overflow:visible;position:relative}
+.ph-bar i{display:block;height:1px;width:0;background:var(--bone)}
+.ph.cur .ph-bar i{background:var(--verd);box-shadow:0 0 8px var(--verd)}
+.ph-name{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph.cur .ph-name{color:var(--bone)}
+.eyebrow{margin:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--verd)}
+.target{margin:10px 0 10px;font-family:var(--display);font-size:clamp(2.3rem,10.5vw,3.9rem);line-height:.98;letter-spacing:.07em;text-transform:uppercase;text-wrap:balance}
+.hint{margin:0;color:var(--muted);max-width:44ch;min-height:3em;font-weight:300}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.clock{margin-left:auto;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.25rem;letter-spacing:.06em;color:var(--bone)}
+.mapwrap{display:grid;gap:12px}
+#map{width:100%;max-width:540px;margin:0 auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible}
+.disc{fill:url(#stoneGrad)}
+.ring{fill:none;stroke:var(--line-2);stroke-width:.4}
+.ring.inner{stroke-dasharray:.6 2.2}
+.ring.rim{stroke:var(--faint);stroke-width:.6}
+.axis{stroke:var(--line-2);stroke-width:.3;stroke-dasharray:.6 3}
+.tick{stroke:var(--faint);stroke-width:.35}
+.tick.major{stroke:var(--muted);stroke-width:.6}
+.numeral{fill:var(--faint);font-family:var(--display);font-size:5px;text-anchor:middle;dominant-baseline:central;letter-spacing:.05em}
+.maplabel{fill:var(--muted);font-size:4.2px;font-family:var(--mono);text-anchor:middle;letter-spacing:.42em;text-transform:uppercase}
+#dial{transform-box:fill-box;transform-origin:center}
+body.running #dial{animation:turn 360s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.head{fill:var(--bone)}
+.dotg{cursor:grab;outline:none}
+.dotg .core{fill:var(--bone);stroke:var(--basalt);stroke-width:1.2}
+.dotg .halo{fill:none;stroke:var(--verd);stroke-width:.7;opacity:0}
+.dotg text{fill:var(--bone);font-size:4.4px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;text-anchor:middle;paint-order:stroke;stroke:var(--basalt);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}
+.dotg.on-target .core{fill:var(--verd)}
+.dotg.on-target text{fill:var(--verd)}
+.dotg.on-target .halo{opacity:1;animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dotg.dragging .core{fill:var(--verd)}
+@keyframes breathe{0%,100%{transform:scale(.75);opacity:.9}50%{transform:scale(1.35);opacity:.15}}
+.maphint{margin:0;color:var(--faint);font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.7}
+.mix{display:grid;gap:12px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mixrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,42%) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sname{display:block;font-weight:400;font-size:1rem;letter-spacing:.02em}
+.skind{display:block;color:var(--faint);font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
+.x{width:36px;height:36px;border:1px solid transparent;border-radius:0;background:transparent;color:var(--faint);font-size:1.2rem;line-height:1;display:grid;place-items:center}
+.x:hover{color:var(--bone);border-color:var(--line-2)}
+.mix .foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.empty{color:var(--faint);padding:16px 0;margin:0;font-weight:300}
+
+/* library */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line-2);background:transparent;border-radius:0;padding:8px 13px;min-height:38px;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--muted);transition:all .2s}
+.chip:hover{border-color:var(--verd);color:var(--bone)}
+.chip[aria-pressed="true"]{background:var(--bone);border-color:var(--bone);color:var(--basalt)}
+.chip .n{margin-left:7px;opacity:.6;font-variant-numeric:tabular-nums}
+.theme{display:grid;gap:8px}
+.librow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.librow.off .sname{color:var(--muted)}
+@media (min-width:880px){.libgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:30px;align-items:start}}
+
+/* presets: slabs */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:linear-gradient(180deg,var(--stone-2),var(--stone));border:1px solid var(--line);border-radius:0;padding:18px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 16px;align-content:start;position:relative}
+.card::after{content:"";position:absolute;inset:4px;border:1px solid rgba(228,221,205,.035);pointer-events:none}
+.card.inuse{border-color:var(--verd-deep);box-shadow:inset 0 1px 0 var(--verd)}
+.card svg{grid-row:1 / span 3;width:76px;height:76px}
+.card .mini-ring{fill:none;stroke:var(--line-2);stroke-width:3}
+.card .mini-rim{fill:none;stroke:var(--faint);stroke-width:4;stroke-dasharray:3 9}
+.card .mini-dot{fill:var(--bone)}
+.card.inuse .mini-dot{fill:var(--verd)}
+.card .mini-head{fill:var(--muted)}
+.card h4{font-family:var(--display);font-size:1.18rem;line-height:1.15;letter-spacing:.08em;text-transform:uppercase}
+.lvl{font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase}
+.lvl.Easy{color:var(--easy)}.lvl.Medium{color:var(--medium)}.lvl.Hard{color:var(--hard)}.lvl.Yours{color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:.9rem;font-weight:300;grid-column:2}
+.card .names{grid-column:1 / -1;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);line-height:1.9}
+.card .acts{grid-column:1 / -1;display:flex;gap:8px;margin-top:12px;align-items:center}
+.card .acts .state{font-family:var(--mono);color:var(--verd);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase}
+.savebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.savebox input{flex:1 1 220px;min-height:46px;border:1px solid var(--line-2);border-radius:0;padding:8px 14px;font:inherit;font-weight:300;background:var(--stone);color:var(--bone)}
+.savebox input::placeholder{color:var(--faint)}
+
+/* options */
+.groups{display:grid;gap:34px}
+@media (min-width:880px){.groups{grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}}
+.set{border-top:1px solid var(--line);margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,40%);gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:400}
+.row output{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.row.tog{grid-template-columns:minmax(0,1fr) auto}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
+.credits{color:var(--faint);font-size:.84rem;font-weight:300}
+.credits h2{color:var(--muted)}
+.credits p{margin:8px 0}
+.credits ul{margin:8px 0;padding-left:18px}
+.credits a{color:var(--muted)}
+
+/* toast */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));z-index:30;background:var(--bone);color:var(--basalt);padding:11px 18px;border-radius:0;font-weight:400;font-size:.9rem;width:max-content;max-width:min(420px,calc(100% - 36px));text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+@media (min-width:880px){#toast{bottom:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Entraînement attentionnel</h1>
+  <button class="nowpill" id="now" hidden aria-label="Retour à la séance"><span class="live"></span><span class="t" id="nowT"></span><span class="c" id="nowC"></span></button>
+</header>
+
+<nav class="tabbar" role="tablist" aria-label="Rubriques">
+  <button role="tab" id="tb-train" data-tab="train" aria-controls="p-train"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg>Séance</button>
+  <button role="tab" id="tb-sounds" data-tab="sounds" aria-controls="p-sounds"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg>Sons<span class="badge" id="badge"></span></button>
+  <button role="tab" id="tb-presets" data-tab="presets" aria-controls="p-presets"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M16.5 13l3.5 3.5-3.5 3.5-3.5-3.5z"/></svg>Ambiances</button>
+  <button role="tab" id="tb-setup" data-tab="setup" aria-controls="p-setup"><svg viewBox="0 0 24 24"><path d="M3 7h11M19 7h2M3 17h4M12 17h9"/><rect x="14" y="5" width="4" height="4"/><rect x="7" y="15" width="4" height="4"/></svg>Réglages</button>
+</nav>
+
+<main>
+  <!-- TRAIN -->
+  <section class="panel" id="p-train" role="tabpanel" aria-labelledby="tb-train">
+    <div class="train">
+      <div class="stage" aria-live="polite">
+        <div class="phases" id="phases">
+          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">I<span class="w"> · Sélective</span></span></div>
+          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">II<span class="w"> · Alternance</span></span></div>
+          <div class="ph"><div class="ph-bar"><i></i></div><span class="ph-name">III<span class="w"> · Partagée</span></span></div>
+        </div>
+        <div>
+          <p class="eyebrow" id="eyebrow">Prêt</p>
+          <p class="target" id="target">&nbsp;</p>
+          <p class="hint" id="hint"></p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="bStart">Commencer la séance</button>
+          <button class="btn quiet" id="bListen">Écouter librement</button>
+          <button class="btn primary" id="bPause" hidden>Pause</button>
+          <button class="btn quiet" id="bStop" hidden>Arrêter</button>
+          <span class="clock" id="clock"></span>
+        </div>
+      </div>
+
+      <div class="mapwrap">
+        <svg id="map" viewBox="-112 -112 224 224" role="group" aria-label="Position des sons autour de vous">
+          <defs><radialGradient id="stoneGrad" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#1d2124"/><stop offset=".7" stop-color="#141618"/><stop offset="1" stop-color="#0f1112"/></radialGradient></defs>
+          <circle class="disc" r="100"/>
+          <g id="dial"></g>
+          <circle class="ring inner" r="34"/><circle class="ring inner" r="67"/><circle class="ring" r="88"/><circle class="ring rim" r="100"/>
+          <line class="axis" x1="-88" x2="88" y1="0" y2="0"/><line class="axis" y1="-88" y2="88" x1="0" x2="0"/>
+          <text class="maplabel" y="-104">Devant</text><text class="maplabel" y="108.5">Derrière</text>
+          <text class="maplabel" x="-106" y="1.5" transform="rotate(-90 -106 0)">Gauche</text>
+          <text class="maplabel" x="106" y="1.5" transform="rotate(90 106 0)">Droite</text>
+          <g class="head"><path d="M0-9.5 3-6h-6z"/><circle r="6.2"/><rect x="-7.6" y="-2.2" width="1.8" height="4.4" rx=".9"/><rect x="5.8" y="-2.2" width="1.8" height="4.4" rx=".9"/></g>
+          <g id="dots"></g>
+        </svg>
+        <p class="maphint">Faites glisser un son pour le déplacer. Le bord est loin, le centre est proche. Utilisez un casque.</p>
+      </div>
+
+      <div class="mix">
+        <div class="sechead"><h2 id="mixTitle">Votre mélange</h2><span class="meta" id="mixMeta"></span></div>
+        <ul class="rows" id="active"></ul>
+        <div class="foot">
+          <button class="btn quiet small" data-go="sounds">Ajouter ou retirer des sons</button>
+          <button class="btn quiet small" data-go="presets">Choisir une ambiance</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOUNDS -->
+  <section class="panel" id="p-sounds" role="tabpanel" aria-labelledby="tb-sounds" hidden>
+    <div>
+      <div class="sechead"><h2>Bibliothèque de sons</h2><span class="meta" id="libMeta"></span></div>
+      <p class="lede">Activez des sons pour les ajouter à votre mélange. Touchez lecture pour en écouter un d’abord. Des sons bien différents rendent la séance plus facile.</p>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtrer par thème"></div>
+    <div class="libgrid" id="lib"></div>
+  </section>
+
+  <!-- PRESETS -->
+  <section class="panel" id="p-presets" role="tabpanel" aria-labelledby="tb-presets" hidden>
+    <div>
+      <h2>Ambiances</h2>
+      <p class="lede">Chaque ambiance choisit les sons et leur place autour de vous. Les faciles utilisent des sons très différents ; les difficiles, des sons qui se confondent.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div>
+      <h2>Vos mélanges</h2>
+      <p class="lede">Enregistrez les sons, positions et volumes actuels pour les retrouver plus tard.</p>
+    </div>
+    <form class="savebox" id="saveForm">
+      <input id="mixName" type="text" maxlength="40" placeholder="Nommer ce mélange" aria-label="Nom du mélange" autocomplete="off">
+      <button class="btn primary" type="submit">Enregistrer ce mélange</button>
+    </form>
+    <div class="cards" id="mine"></div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section class="panel" id="p-setup" role="tabpanel" aria-labelledby="tb-setup" hidden>
+    <div class="groups">
+      <div>
+        <h2>Séance</h2>
+        <div class="set">
+          <div class="row"><label for="dur0">Attention sélective <output id="oDur0"></output></label><input type="range" id="dur0" min="0" max="10" step="1"></div>
+          <div class="row"><label for="dwell">Durée sur chaque son <output id="oDwell"></output></label><input type="range" id="dwell" min="10" max="60" step="5"></div>
+          <div class="row"><label for="dur1">Alternance rapide <output id="oDur1"></output></label><input type="range" id="dur1" min="0" max="10" step="1"></div>
+          <div class="row"><label for="fast">Alternance la plus rapide <output id="oFast"></output></label><input type="range" id="fast" min="2" max="8" step="1"></div>
+          <div class="row"><label for="dur2">Attention partagée <output id="oDur2"></output></label><input type="range" id="dur2" min="0" max="5" step="1"></div>
+        </div>
+      </div>
+      <div>
+        <h2>Voix et son</h2>
+        <div class="set">
+          <div class="row tog"><label for="voice">Consignes vocales</label><input type="checkbox" class="sw" id="voice"></div>
+          <div class="row"><label for="voiceVol">Volume de la voix <output id="oVoiceVol"></output></label><input type="range" id="voiceVol" min="0" max="100" step="1"></div>
+          <div class="row"><label for="room">Écho de la pièce <output id="oRoom"></output></label><input type="range" id="room" min="0" max="100" step="5"></div>
+          <div class="row"><label for="master">Volume général <output id="oMaster"></output></label><input type="range" id="master" min="0" max="100" step="1"></div>
+        </div>
+        <div class="tools">
+          <button class="btn quiet small" id="bTest">Tester la voix</button>
+          <button class="btn quiet small" id="bScatter">Disperser les sons</button>
+          <button class="btn quiet small" id="bReset">Tout réinitialiser</button>
+        </div>
+      </div>
+      <div class="credits">
+        <h2>Enregistrements</h2>
+        <p>De vrais enregistrements de terrain (sauf L’Inconnu), coupés à une minute, mixés en mono et égalisés en volume pour cette application. Pendant l’écoute, l’application choisit des passages au hasard et les enchaîne en fondu : rien ne se répète en boucle fixe.</p>
+        <ul>
+          <li>Horloge : <a href="https://freesound.org/people/cmorris035/sounds/202932/">cmorris035</a>, CC0</li>
+          <li>Oiseaux : <a href="https://freesound.org/people/kvgarlic/sounds/156826/">kvgarlic</a>, CC0</li>
+          <li>Ruisseau : <a href="https://freesound.org/people/gluckose/sounds/333987/">gluckose</a>, CC0</li>
+          <li>Grillons : <a href="https://soundbible.com/2083-Crickets-Chirping-At-Night.html">Lisa Redfern</a>, domaine public</li>
+          <li>Pluie : <a href="https://freesound.org/people/alex36917/sounds/524605/">alex36917</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a></li>
+          <li>Vagues : <a href="https://freesound.org/people/Luftrum/sounds/48412/">Luftrum</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a></li>
+          <li>Bateau : <a href="https://freesound.org/people/Falcet/sounds/439365/">Falcet</a>, CC0</li>
+          <li>L’Inconnu : neuf sources synthétisées pour cette application</li>
+          <li>Tous les autres sons : la collection <a href="https://github.com/remvze/moodist">Moodist</a>, sous licence Pixabay Content License ou CC0</li>
+        </ul>
+        <p>Rassemblés aussi grâce aux projets libres Blanket et GNOME Pomodoro. La voix est générée par ordinateur (Kokoro).</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ===== data ===== */
+const CAT=[{"id": "birds", "name": "Oiseaux", "theme": "nature", "kind": "chant du matin", "norm": 0.813}, {"id": "forest", "name": "Forêt tropicale", "theme": "nature", "kind": "dense et vivante", "norm": 1.462}, {"id": "wind", "name": "Vent", "theme": "nature", "kind": "rafales au large", "norm": 1.084}, {"id": "trees", "name": "Vent dans les arbres", "theme": "nature", "kind": "feuillages qui bruissent", "norm": 1.259}, {"id": "crickets", "name": "Grillons", "theme": "nature", "kind": "nuit d’été", "norm": 0.933}, {"id": "frogs", "name": "Grenouilles", "theme": "nature", "kind": "chœur de l’étang", "norm": 2.018}, {"id": "crows", "name": "Corneilles", "theme": "nature", "kind": "appels dans le ciel", "norm": 0.933}, {"id": "bees", "name": "Ruche", "theme": "nature", "kind": "bourdonnement continu", "norm": 0.955}, {"id": "wolves", "name": "Loups", "theme": "nature", "kind": "hurlements lointains", "norm": 0.933}, {"id": "campfire", "name": "Feu de camp", "theme": "nature", "kind": "bois qui crépite", "norm": 1.78}, {"id": "gravel", "name": "Pas", "theme": "nature", "kind": "marche sur le gravier", "norm": 1.023}, {"id": "stream", "name": "Ruisseau", "theme": "water", "kind": "eau peu profonde", "norm": 1.148}, {"id": "river", "name": "Rivière", "theme": "water", "kind": "large et fluide", "norm": 0.989}, {"id": "waterfall", "name": "Cascade", "theme": "water", "kind": "grondement constant", "norm": 1.035}, {"id": "waves", "name": "Vagues", "theme": "water", "kind": "bord de mer", "norm": 0.989}, {"id": "rain", "name": "Pluie", "theme": "water", "kind": "averse régulière", "norm": 1.245}, {"id": "lightrain", "name": "Pluie fine", "theme": "water", "kind": "bruine douce", "norm": 1.23}, {"id": "window", "name": "Pluie sur la vitre", "theme": "water", "kind": "contre le verre", "norm": 1.047}, {"id": "tent", "name": "Pluie sur la tente", "theme": "water", "kind": "sur la toile", "norm": 1.189}, {"id": "umbrella", "name": "Pluie sur le parapluie", "theme": "water", "kind": "crépitement proche", "norm": 1.175}, {"id": "thunder", "name": "Tonnerre", "theme": "water", "kind": "orage qui gronde", "norm": 0.989}, {"id": "drops", "name": "Gouttes", "theme": "water", "kind": "gouttes isolées", "norm": 1.567}, {"id": "cows", "name": "Vaches", "theme": "animals", "kind": "troupeau au pré", "norm": 0.944}, {"id": "sheep", "name": "Moutons", "theme": "animals", "kind": "troupeau dans le champ", "norm": 0.966}, {"id": "chickens", "name": "Poules", "theme": "animals", "kind": "basse-cour", "norm": 1.567}, {"id": "seagulls", "name": "Mouettes", "theme": "animals", "kind": "cris du port", "norm": 0.944}, {"id": "cat", "name": "Chat qui ronronne", "theme": "animals", "kind": "proche et doux", "norm": 0.933}, {"id": "dog", "name": "Chien", "theme": "animals", "kind": "aboiements tout près", "norm": 0.955}, {"id": "whale", "name": "Chant de baleine", "theme": "animals", "kind": "appels lents et graves", "norm": 1.122}, {"id": "street", "name": "Rue", "theme": "city", "kind": "rue animée", "norm": 1.035}, {"id": "cars", "name": "Voitures", "theme": "city", "kind": "circulation routière", "norm": 1.0}, {"id": "highway", "name": "Autoroute", "theme": "city", "kind": "au loin", "norm": 0.977}, {"id": "crowd", "name": "Foule", "theme": "city", "kind": "voix en plein air", "norm": 0.944}, {"id": "subway", "name": "Station de métro", "theme": "city", "kind": "rames et annonces", "norm": 1.047}, {"id": "construction", "name": "Chantier", "theme": "city", "kind": "machines au travail", "norm": 0.966}, {"id": "village", "name": "Village la nuit", "theme": "city", "kind": "soirée calme", "norm": 1.514}, {"id": "clock", "name": "Horloge", "theme": "home", "kind": "tic-tac", "norm": 1.25, "loop": 1}, {"id": "keyboard", "name": "Clavier", "theme": "home", "kind": "frappe", "norm": 1.084}, {"id": "typewriter", "name": "Machine à écrire", "theme": "home", "kind": "touches et chariot", "norm": 1.059}, {"id": "paper", "name": "Papier", "theme": "home", "kind": "pages tournées", "norm": 1.072}, {"id": "fan", "name": "Ventilateur", "theme": "home", "kind": "souffle léger", "norm": 0.933}, {"id": "washer", "name": "Lave-linge", "theme": "home", "kind": "tambour qui tourne", "norm": 0.944}, {"id": "kettle", "name": "Eau qui bout", "theme": "home", "kind": "casserole sur le feu", "norm": 1.035}, {"id": "vinyl", "name": "Vinyle", "theme": "home", "kind": "craquements du disque", "norm": 1.496}, {"id": "projector", "name": "Projecteur de diapos", "theme": "home", "kind": "déclics et ronronnement", "norm": 1.679}, {"id": "chimes", "name": "Carillon à vent", "theme": "home", "kind": "notes douces", "norm": 1.109}, {"id": "bowl", "name": "Bol chantant", "theme": "home", "kind": "longue résonance", "norm": 0.944}, {"id": "cafe", "name": "Café", "theme": "places", "kind": "conversations et tasses", "norm": 0.933}, {"id": "restaurant", "name": "Restaurant", "theme": "places", "kind": "salle à manger", "norm": 1.012}, {"id": "bar", "name": "Bar bondé", "theme": "places", "kind": "voix animées", "norm": 1.047}, {"id": "library", "name": "Bibliothèque", "theme": "places", "kind": "salle feutrée", "norm": 1.023}, {"id": "office", "name": "Bureau", "theme": "places", "kind": "open space", "norm": 1.202}, {"id": "market", "name": "Supermarché", "theme": "places", "kind": "rayons et caisses", "norm": 1.047}, {"id": "airport", "name": "Aéroport", "theme": "places", "kind": "hall du terminal", "norm": 1.047}, {"id": "church", "name": "Église", "theme": "places", "kind": "écho de pierre", "norm": 0.933}, {"id": "temple", "name": "Temple", "theme": "places", "kind": "cloches et calme", "norm": 1.514}, {"id": "train", "name": "Voyage en train", "theme": "transport", "kind": "dans un wagon", "norm": 1.161}, {"id": "trainpass", "name": "Train qui passe", "theme": "transport", "kind": "sur les rails", "norm": 0.989}, {"id": "plane", "name": "Cabine d’avion", "theme": "transport", "kind": "bourdonnement des moteurs", "norm": 1.161}, {"id": "sailboat", "name": "Voilier", "theme": "transport", "kind": "craquements et eau", "norm": 1.161}, {"id": "rowing", "name": "Barque", "theme": "transport", "kind": "rames dans l’eau", "norm": 1.047}, {"id": "boat", "name": "Bateau", "theme": "transport", "kind": "coque au mouillage", "norm": 0.933}, {"id": "monolith", "name": "Monolithe", "theme": "unknown", "kind": "bourdon grave et résonant", "norm": 1.0, "loop": 1}, {"id": "astral", "name": "Vent astral", "theme": "unknown", "kind": "air d’un autre monde", "norm": 1.047}, {"id": "signal", "name": "Signal", "theme": "unknown", "kind": "impulsions lointaines", "norm": 1.047}, {"id": "resonance", "name": "Résonance", "theme": "unknown", "kind": "métal creux, longue extinction", "norm": 1.047}, {"id": "threshold", "name": "Seuil", "theme": "unknown", "kind": "énergie granulaire", "norm": 1.047}, {"id": "beacon", "name": "Balise", "theme": "unknown", "kind": "note cristalline", "norm": 1.047}, {"id": "gravity", "name": "Gravité", "theme": "unknown", "kind": "lente pulsation mécanique", "norm": 1.0, "loop": 1}, {"id": "particles", "name": "Particules", "theme": "unknown", "kind": "fins éclats aigus", "norm": 1.059}, {"id": "echo", "name": "Écho", "theme": "unknown", "kind": "note lointaine qui résonne", "norm": 1.047}];
+const THEMES=[["nature", "Nature"], ["water", "Eau et pluie"], ["animals", "Animaux"], ["city", "Ville"], ["home", "Maison"], ["places", "Lieux"], ["transport", "Transports"], ["unknown", "L\u2019Inconnu"]];
+const PRESETS=[{"id": "classic", "name": "ATT classique", "level": "Easy", "desc": "Le mélange d’entraînement de référence : six sons du quotidien bien distincts, répartis tout autour de vous.", "s": {"clock": [-46, -34], "birds": [58, -62], "stream": [74, 30], "cafe": [-70, 22], "street": [-22, 88], "crickets": [20, -28]}}, {"id": "unknown", "name": "L’Inconnu — Au-delà du réel", "level": "Medium", "desc": "Un espace extradimensionnel infini : un bourdon monolithique devant, un mécanisme endormi derrière, des signaux et des balises aux confins, des particules qui dérivent tout près. Neuf sources abstraites, chacune dans sa bande et son rythme.", "s": {"monolith": [0, -90, 72], "beacon": [-42, -86, 68], "signal": [80, -48, 66], "resonance": [-62, -30, 70], "particles": [26, -22, 58], "threshold": [40, 40, 64], "astral": [-80, 45, 60], "gravity": [-8, 74, 70], "echo": [72, 70, 70]}}, {"id": "forest", "name": "Matin en forêt", "level": "Easy", "desc": "Des chants dans la canopée, un ruisseau à droite, quelqu’un qui marche tout près.", "s": {"birds": [-40, -72], "trees": [62, -52], "stream": [76, 34], "crows": [-84, 8], "gravel": [22, -26], "bees": [-32, 52]}}, {"id": "seaside", "name": "Bord de mer", "level": "Medium", "desc": "Le ressac devant, les mouettes au-dessus, des bateaux à la jetée et une promenade derrière vous.", "s": {"waves": [0, -86], "seagulls": [64, -58], "wind": [-82, -20], "sailboat": [72, 40], "crowd": [-56, 62], "rowing": [26, 30]}}, {"id": "rainycafe", "name": "Café sous la pluie", "level": "Medium", "desc": "Dans un café un après-midi pluvieux : conversations, pluie sur la vitre, une bouilloire, un orage lointain.", "s": {"cafe": [-34, -34], "window": [72, -22], "clock": [-64, 12], "paper": [22, 26], "kettle": [-28, 62], "thunder": [10, -94]}}, {"id": "summernight", "name": "Nuit d’été", "level": "Easy", "desc": "Grillons et grenouilles, un feu de camp à vos pieds, un village et des loups au loin.", "s": {"crickets": [-30, -32], "frogs": [72, 20], "wolves": [-18, -95], "village": [-76, 40], "campfire": [22, 26], "trees": [52, -70]}}, {"id": "farm", "name": "Ferme", "level": "Easy", "desc": "Des animaux dans toutes les directions : vaches, moutons, poules et un chien dans la cour.", "s": {"cows": [-72, -40], "sheep": [62, -60], "chickens": [30, 36], "dog": [-46, 56], "birds": [82, 10], "trees": [-10, -90]}}, {"id": "storm", "name": "Orage à la maison", "level": "Medium", "desc": "Pluie et rafales dehors, le tonnerre qui roule, le feu et l’horloge à l’intérieur.", "s": {"rain": [0, -62], "thunder": [-60, -84], "wind": [82, -30], "window": [56, 26], "campfire": [-34, 30], "clock": [-76, 4]}}, {"id": "homeoffice", "name": "Télétravail", "level": "Medium", "desc": "La frappe devant vous, un ventilateur, le lave-linge à côté, la pluie dehors.", "s": {"keyboard": [0, -26], "clock": [-62, -42], "fan": [-22, 18], "washer": [70, 62], "window": [80, -30], "paper": [36, 22]}}, {"id": "calm", "name": "Calme et résonance", "level": "Easy", "desc": "Des sons doux et bien séparés, pour une première séance tranquille.", "s": {"bowl": [0, -72], "chimes": [70, -32], "stream": [-62, 30], "cat": [22, 26], "lightrain": [-72, -40], "temple": [40, 76]}}, {"id": "city", "name": "Promenade en ville", "level": "Hard", "desc": "Une rue animée, la circulation, une foule, le métro et des travaux. Beaucoup de recouvrements.", "s": {"street": [-20, -72], "cars": [76, -20], "crowd": [-72, 10], "subway": [40, 76], "construction": [-52, -84], "dog": [30, 30]}}, {"id": "travel", "name": "En mouvement", "level": "Hard", "desc": "Terminal, cabine, quai et voix de gare. Des textures proches, difficiles à séparer.", "s": {"airport": [-60, -52], "plane": [50, -70], "trainpass": [76, 26], "subway": [20, 86], "crowd": [-72, 32], "cafe": [-20, -26]}}, {"id": "busy", "name": "Salles bondées", "level": "Hard", "desc": "Six lieux pleins de monde. Le mélange le plus difficile : toutes les voix se disputent l’attention.", "s": {"restaurant": [-40, -60], "bar": [66, -44], "market": [76, 38], "office": [-20, 30], "library": [-80, 10], "crowd": [10, -90]}}];
+const VO={"p0": [0.3, 4.357], "p1": [5.057, 4.745], "p2": [10.202, 4.951], "done": [15.553, 1.225], "birds": [17.178, 0.98], "forest": [18.559, 1.461], "wind": [20.42, 0.817], "trees": [21.637, 1.031], "crickets": [23.068, 0.909], "frogs": [24.377, 1.053], "crows": [25.83, 1.065], "bees": [27.295, 0.889], "wolves": [28.584, 0.745], "campfire": [29.729, 1.15], "gravel": [31.279, 0.796], "stream": [32.476, 0.955], "river": [33.831, 1.008], "waterfall": [35.239, 1.132], "waves": [36.772, 0.866], "rain": [38.037, 0.912], "lightrain": [39.349, 1.205], "window": [40.955, 1.509], "tent": [42.864, 1.517], "umbrella": [44.78, 1.064], "thunder": [46.245, 1.042], "drops": [47.687, 0.93], "cows": [49.017, 0.892], "sheep": [50.309, 0.981], "chickens": [51.69, 0.939], "seagulls": [53.029, 0.931], "cat": [54.36, 0.808], "dog": [55.568, 0.89], "whale": [56.859, 0.981], "street": [58.24, 0.784], "cars": [59.424, 1.113], "highway": [60.936, 1.017], "crowd": [62.354, 0.93], "subway": [63.683, 0.931], "construction": [65.015, 1.013], "village": [66.428, 1.023], "clock": [67.851, 0.974], "keyboard": [69.225, 0.961], "typewriter": [70.586, 1.452], "paper": [72.438, 0.96], "fan": [73.798, 1.247], "washer": [75.445, 1.152], "kettle": [76.997, 0.973], "vinyl": [78.371, 0.98], "projector": [79.75, 1.226], "chimes": [81.377, 1.047], "bowl": [82.824, 1.227], "cafe": [84.45, 0.955], "restaurant": [85.806, 1.076], "bar": [87.281, 0.866], "library": [88.548, 1.277], "office": [90.225, 0.878], "market": [91.503, 1.214], "airport": [93.117, 1.046], "church": [94.563, 0.962], "temple": [95.925, 1.049], "train": [97.374, 0.861], "trainpass": [98.635, 1.264], "plane": [100.299, 0.862], "sailboat": [101.56, 0.931], "rowing": [102.892, 0.904], "boat": [104.196, 0.939], "monolith": [105.535, 1.558], "astral": [107.493, 1.217], "signal": [109.11, 1.033], "resonance": [110.544, 1.177], "threshold": [112.121, 0.92], "beacon": [113.441, 1.06], "gravity": [114.901, 1.08], "particles": [116.381, 1.224], "echo": [118.005, 0.786]};
+const MAXON=10;
+const BY={};CAT.forEach((s,i)=>{s.i=i;BY[s.id]=s;});
+const FILE=id=>'sounds/'+id+(BY[id]&&BY[id].loop?'.wav':'.mp3');
+
+/* ===== engine: real recordings, woven from random stretches ===== */
+let ctx=null;
+const R=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const bq=(type,f,q)=>{const n=ctx.createBiquadFilter();n.type=type;n.frequency.value=f;if(q!=null)n.Q.value=q;return n;};
+const gn=v=>{const g=ctx.createGain();g.gain.value=v;return g;};
+const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1]);return n[n.length-1];};
+const FADEIN=new Float32Array(64),FADEOUT=new Float32Array(64);
+for(let i=0;i<64;i++){FADEIN[i]=Math.sin(i/63*Math.PI/2);FADEOUT[i]=Math.cos(i/63*Math.PI/2);}
+function makeIR(sec){
+  const sr=ctx.sampleRate,N=Math.floor(sec*sr),b=ctx.createBuffer(2,N,sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;const pre=Math.floor((.012+.005*c)*sr);
+    for(let i=pre;i<N;i++){const t=i/sr,k=.55*Math.exp(-t*1.8)+.07;y+=k*((Math.random()*2-1)-y);d[i]=y*Math.exp(-6.9*t/sec);}}
+  return b;
+}
+const BUF={},pending={};let decoder=null;
+function decode(ab){
+  const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const c=ctx||decoder||(decoder=new OC(1,1,44100));
+  return new Promise((res,rej)=>{const p=c.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);});
+}
+function loadSound(id){
+  if(BUF[id])return Promise.resolve(BUF[id]);
+  if(pending[id])return pending[id];
+  const f=id==='voice'?'sounds/voice.mp3':FILE(id);
+  pending[id]=fetch(f).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(decode)
+    .then(b=>{BUF[id]=b;delete pending[id];return b;},e=>{delete pending[id];throw e;});
+  return pending[id];
+}
+class Voice{
+  constructor(dest,buf,loop){
+    this.buf=buf;this.loop=loop;this.bus=gn(1);this.bus.connect(dest);this.live=new Set();this.next=ctx.currentTime+.05;this.last=-99;
+    if(loop){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(this.bus);s.start(0,Math.random()*buf.duration);this.live.add(s);}
+  }
+  run(now,hz){
+    if(this.loop)return;
+    if(this.next<now-.05)this.next=now+.03;
+    const D=this.buf.duration;
+    while(this.next<hz){
+      const L=clamp(R(D*.35,D*.6),Math.min(5,D-.3),40),xf=Math.min(2.5,L*.25);
+      let off=R(0,D-L);
+      for(let k=0;k<4&&Math.abs(off-this.last)<L*.4;k++)off=R(0,D-L);
+      this.last=off;
+      const t=this.next,s=ctx.createBufferSource(),g=gn(0);s.buffer=this.buf;s.connect(g);g.connect(this.bus);
+      g.gain.setValueCurveAtTime(FADEIN,t,xf);g.gain.setValueCurveAtTime(FADEOUT,t+L-xf,xf);
+      s.start(t,off,L+.05);this.live.add(s);s.onended=()=>{this.live.delete(s);try{g.disconnect();}catch(e){}};
+      this.next=t+L-xf;
+    }
+  }
+  stop(){for(const n of this.live){try{n.stop();}catch(e){}}this.live.clear();try{this.bus.disconnect();}catch(e){}}
+}
+
+/* ===== state ===== */
+const KEY='att-settings-v3';
+function defPos(i){const a=i*2.39996+.4,r=36+((i*37)%56);return [Math.cos(a)*r,Math.sin(a)*r];}
+function presetMap(p){const m={};for(const id in p.s){const v=p.s[id];m[id]={pos:[v[0],v[1]],vol:v[2]!=null?v[2]:70};}return m;}
+function defaults(){
+  const s={};CAT.forEach(c=>s[c.id]={vol:70,pos:defPos(c.i)});
+  const p=PRESETS[0];for(const id in p.s)s[id].pos=p.s[id].slice();
+  return {on:Object.keys(p.s),s,dur:[5,5,2],dwell:20,fast:3,voice:true,voiceVol:80,room:20,master:80,mixes:[],tab:'train',filter:'all'};
+}
+let st=defaults();
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(j&&j.s){const d=defaults();st=Object.assign(d,j);st.s=Object.assign(d.s,j.s);st.on=(j.on||[]).filter(id=>BY[id]).slice(0,MAXON);st.mixes=Array.isArray(j.mixes)?j.mixes:[];}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+const failed={};
+const onIds=()=>st.on.filter(id=>!failed[id]);
+const isOn=id=>st.on.includes(id);
+
+/* ===== audio graph ===== */
+let mix,master,revIn,revOut,voiceOut,prevOut,chans={},voices={},ticker=null,mode='idle',paused=false,wake=null,loading=false,speech=[],prev=null,prevId=null;
+const running=()=>mode==='session'||mode==='listen';
+function initAudio(){
+  if(ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  ctx=new AC({latencyHint:'playback'});
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  mix=gn(1);master=gn(0);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=14;comp.ratio.value=3;comp.attack.value=.02;comp.release.value=.3;
+  chain(mix,comp,master,ctx.destination);
+  revIn=gn(1);revOut=gn(st.room/100*.9);const conv=ctx.createConvolver();conv.buffer=makeIR(2.2);chain(revIn,conv,revOut,mix);
+  voiceOut=gn(1);voiceOut.connect(ctx.destination);applyVoiceVol(true);
+  const pc=ctx.createDynamicsCompressor();pc.threshold.value=-10;pc.ratio.value=4;prevOut=gn(1);chain(prevOut,pc,ctx.destination);
+}
+function chan(id){
+  if(chans[id])return chans[id];
+  const inp=gn(0),lpf=bq('lowpass',12000,.5),pan=ctx.createPanner(),send=gn(.2);
+  pan.panningModel='HRTF';pan.distanceModel='inverse';pan.refDistance=1;pan.rolloffFactor=.7;pan.maxDistance=60;
+  chain(inp,lpf,pan,mix);chain(inp,send,revIn);
+  chans[id]={inp,lpf,pan,send};applyPos(id,true);return chans[id];
+}
+function setP(p,v,now,tc){if(now)p.value=v;else p.setTargetAtTime(v,ctx.currentTime,tc||.05);}
+function applyPos(id,now){
+  const c=chans[id];if(!c)return;const [x,y]=st.s[id].pos,r=Math.max(.01,Math.hypot(x,y)),d=r/100,m=.6+d*7,px=x/r*m,pz=y/r*m;
+  if(c.pan.positionX){setP(c.pan.positionX,px,now);setP(c.pan.positionZ,pz,now);setP(c.pan.positionY,0,true);}else c.pan.setPosition(px,0,pz);
+  setP(c.lpf.frequency,16000-d*d*10500,now);setP(c.send.gain,.05+.4*d,now);
+}
+function volGain(id){const v=st.s[id].vol/70;return BY[id].norm*v*v;}
+function applyVol(id){const c=chans[id];if(c&&voices[id])setP(c.inp.gain,volGain(id),false,.06);}
+function masterGain(){const m=st.master/100;return m*m*3.4;}
+function applyVoiceVol(now){if(!ctx)return;const v=st.voiceVol/100;setP(voiceOut.gain,v*v*1.9,now,.05);}
+function evict(id){if(!isOn(id)&&!voices[id]&&prevId!==id)delete BUF[id];}
+async function startVoice(id){
+  if(voices[id])return;
+  let buf=BUF[id];
+  if(!buf){try{buf=await loadSound(id);delete failed[id];}catch(e){failed[id]=1;toast('Impossible de charger : '+BY[id].name+'. Vérifiez votre connexion.');renderActive();return;}}
+  if(voices[id]||!running()||!isOn(id))return;
+  const c=chan(id),now=ctx.currentTime;
+  c.inp.gain.cancelScheduledValues(now);c.inp.gain.setValueAtTime(0,now);
+  const v=new Voice(c.inp,buf,!!BY[id].loop);v.run(now,now+1.2);voices[id]=v;
+  c.inp.gain.setTargetAtTime(volGain(id),now+.02,.5);
+}
+function stopVoice(id){
+  const v=voices[id];if(!v)return;delete voices[id];
+  chans[id].inp.gain.setTargetAtTime(0,ctx.currentTime,.12);setTimeout(()=>{v.stop();evict(id);},700);
+}
+async function startAudio(){
+  initAudio();const res=ctx.resume();
+  paused=false;loading=true;renderAll();
+  try{await res;}catch(e){}
+  const my=mode;
+  await Promise.all(st.on.map(id=>loadSound(id).catch(()=>{failed[id]=1;})).concat(loadSound('voice').catch(()=>{})));
+  loading=false;if(mode!==my)return false;
+  const bad=st.on.filter(id=>failed[id]);if(bad.length)toast('Impossible de charger : '+bad.map(id=>BY[id].name).join(', ')+'.');
+  onIds().forEach(startVoice);
+  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(masterGain(),ctx.currentTime,.4);
+  clearInterval(ticker);ticker=setInterval(tick,110);
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen');}catch(e){}
+  return true;
+}
+function idleSuspend(ms){setTimeout(()=>{if(ctx&&!running()&&!prev&&!speech.length){try{ctx.suspend();}catch(e){}}},ms);}
+function stopAudio(tail){
+  if(!ctx)return;clearInterval(ticker);ticker=null;
+  if(paused){try{ctx.resume();}catch(e){}paused=false;}
+  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,tail?.6:.15);
+  const vs=voices;voices={};
+  setTimeout(()=>{Object.entries(vs).forEach(([id,v])=>{v.stop();});},tail||900);
+  idleSuspend((tail||900)+200);
+  try{wake&&wake.release();}catch(e){}wake=null;
+}
+
+/* ===== preview ===== */
+function stopPreview(){
+  if(!prev)return;const p=prev;prev=null;const id=prevId;prevId=null;
+  try{p.g.gain.cancelScheduledValues(ctx.currentTime);p.g.gain.setTargetAtTime(0,ctx.currentTime,.08);p.s.stop(ctx.currentTime+.4);}catch(e){}
+  renderPreview();setTimeout(()=>evict(id),500);idleSuspend(800);
+}
+async function preview(id){
+  if(prevId===id){stopPreview();return;}
+  stopPreview();initAudio();const r=ctx.resume();prevId=id;renderPreview();
+  try{await r;}catch(e){}
+  let buf;try{buf=await loadSound(id);}catch(e){prevId=null;renderPreview();toast('Impossible de charger : '+BY[id].name+'. Vérifiez votre connexion.');return;}
+  if(prevId!==id)return;
+  const D=buf.duration,L=Math.min(9,D),off=R(0,D-L),now=ctx.currentTime+.03,s=ctx.createBufferSource(),g=gn(0);
+  s.buffer=buf;s.connect(g);g.connect(prevOut);
+  const peak=Math.min(2.2,BY[id].norm*masterGain()*(running()?.35:.55));
+  g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(peak,now+.5);g.gain.setValueAtTime(peak,now+L-1.2);g.gain.linearRampToValueAtTime(0,now+L);
+  s.start(now,off,L);prev={s,g};
+  s.onended=()=>{if(prev&&prev.s===s){prev=null;prevId=null;renderPreview();evict(id);idleSuspend(300);}};
+}
+
+/* ===== spoken cues ===== */
+function hush(){speech.forEach(s=>{try{s.stop();}catch(e){}});speech=[];}
+function say(keys){
+  hush();if(!st.voice||!ctx||!BUF.voice)return 0;
+  let t=ctx.currentTime+.08;const t0=t;
+  keys.forEach(k=>{const v=VO[k];if(!v)return;const s=ctx.createBufferSource();s.buffer=BUF.voice;s.connect(voiceOut);
+    s.start(t,Math.max(0,v[0]-.05),v[1]+.12);speech.push(s);s.onended=()=>{speech=speech.filter(x=>x!==s);};t+=v[1]+.3;});
+  return t-t0;
+}
+
+/* ===== session ===== */
+let sess=null;
+const PH=[
+  {name:'Attention sélective',short:'Sélective',hint:'Gardez votre attention sur ce seul son. Les autres sont toujours là. Laissez-les être.'},
+  {name:'Alternance rapide',short:'Alternance',hint:'Portez votre attention sur chaque nouveau son dès qu’il est nommé.'},
+  {name:'Attention partagée',short:'Partagée',hint:'Élargissez votre attention. Accueillez tous les sons, de toutes les directions, en même temps.'}
+];
+function tick(){
+  if(!ctx||paused)return;const now=ctx.currentTime;
+  for(const id in voices)voices[id].run(now,now+1.2);
+  if(mode==='session'&&sess){
+    if(now>=sess.pEnd)nextPhase(now);
+    else if(sess.phase<2&&(now>=sess.cueAt||(sess.target&&sess.target!=='*'&&!isOn(sess.target))))cue(now,false);
+    renderStage();
+  }
+}
+function nextPhase(now){
+  do{sess.phase++;}while(sess.phase<3&&!st.dur[sess.phase]);
+  if(sess.phase>2){finish();return;}
+  sess.pStart=now;sess.pEnd=now+st.dur[sess.phase]*60;sess.bag=[];
+  if(sess.phase===2){sess.target='*';say(['p2']);renderStage();renderTargets();}
+  else cue(now,true);
+}
+function cue(now,first){
+  const ids=onIds();let t;
+  if(ids.length<2){t=ids[0]||null;}
+  else if(sess.phase===0){
+    sess.bag=sess.bag.filter(isOn);
+    if(!sess.bag.length){sess.bag=ids.slice().sort(()=>Math.random()-.5);if(sess.bag[sess.bag.length-1]===sess.target)sess.bag.reverse();}
+    t=sess.bag.pop();
+  }else{do{t=pick(ids);}while(t===sess.target);}
+  sess.target=t;
+  const spoken=say(first?['p'+sess.phase,t]:[t]),lead=first?Math.max(0,spoken-1.2):0;
+  if(first)sess.pEnd+=lead;
+  if(sess.phase===0)sess.cueAt=now+lead+st.dwell;
+  else{const p=(now-sess.pStart)/(sess.pEnd-sess.pStart),slow=Math.max(8,st.fast);sess.cueAt=now+lead+slow+(st.fast-slow)*Math.min(1,p*1.15);}
+  renderStage();renderTargets();
+}
+async function startSession(){
+  if(st.on.length<2){toast('Ajoutez d’abord au moins deux sons.');showTab('sounds');return;}
+  if(!st.dur[0]&&!st.dur[1]&&!st.dur[2]){toast('Donnez du temps à au moins une phase dans Réglages.');return;}
+  stopPreview();mode='session';sess=null;
+  if(!await startAudio())return;
+  if(onIds().length<2){toast('Trop peu de sons ont pu être chargés.');stopAll();return;}
+  sess={phase:-1,target:null,bag:[]};nextPhase(ctx.currentTime+.8);renderAll();
+}
+async function startListen(){if(!st.on.length){toast('Ajoutez d’abord un son.');showTab('sounds');return;}stopPreview();mode='listen';sess=null;await startAudio();renderAll();}
+function stopAll(){mode='idle';sess=null;loading=false;hush();stopAudio();renderAll();}
+function finish(){mode='done';sess=null;say(['done']);stopAudio(2600);renderAll();}
+function togglePause(){if(!ctx)return;paused=!paused;if(paused)ctx.suspend();else ctx.resume();renderAll();}
+
+/* ===== mix changes ===== */
+function setOn(id,on){
+  if(on===isOn(id))return true;
+  if(on){
+    if(st.on.length>=MAXON){toast('Jusqu’à '+MAXON+' sons à la fois. Désactivez-en un d’abord.');return false;}
+    st.on.push(id);delete failed[id];loadSound(id).catch(()=>{});
+    if(ctx&&running()&&!loading)startVoice(id);
+  }else{
+    st.on=st.on.filter(x=>x!==id);
+    if(ctx&&voices[id])stopVoice(id);else evict(id);
+  }
+  save();afterMixChange();return true;
+}
+function applyMix(map){
+  const ids=Object.keys(map).filter(id=>BY[id]).slice(0,MAXON),old=st.on.slice();
+  ids.forEach(id=>{st.s[id]={vol:map[id].vol!=null?map[id].vol:70,pos:map[id].pos.slice()};});
+  st.on=ids;save();
+  ids.forEach(id=>{delete failed[id];loadSound(id).catch(()=>{});if(ctx)applyPos(id);});
+  if(ctx&&running()&&!loading){old.filter(id=>!isOn(id)).forEach(stopVoice);ids.forEach(id=>{if(voices[id])applyVol(id);else startVoice(id);});}
+  else old.filter(id=>!isOn(id)).forEach(evict);
+  afterMixChange();
+}
+function afterMixChange(){renderDots();renderActive();renderLibrary();renderCards();renderStage();}
+function currentMap(){const m={};st.on.forEach(id=>m[id]={pos:st.s[id].pos.slice(),vol:st.s[id].vol});return m;}
+const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+
+/* ===== rendering ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+let toastT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},3600);}
+function showTab(t){
+  if(!['train','sounds','presets','setup'].includes(t))t='train';
+  st.tab=t;save();
+  document.querySelectorAll('.tabbar button').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  ['train','sounds','presets','setup'].forEach(k=>$('p-'+k).hidden=k!==t);
+  window.scrollTo(0,0);renderStage();
+}
+function renderStage(){
+  const phs=[...$('phases').children],n=st.on.length,tot=st.dur[0]+st.dur[1]+st.dur[2];
+  let eyebrow,target,hint,clock='',pill='';
+  $('phases').classList.remove('live');phs.forEach((el,i)=>{el.style.flex=(st.dur[i]||.0001)+' 1 100px';el.hidden=!st.dur[i];el.classList.remove('cur');el.firstElementChild.firstElementChild.style.width='0%';});
+  if(loading){eyebrow='Un instant';target='Chargement des sons…';hint='Les enregistrements se préparent. Cela prend quelques secondes la première fois.';pill='Chargement…';}
+  else if(mode==='session'&&sess&&sess.phase>=0&&sess.phase<3){
+    const now=ctx.currentTime,p=Math.min(1,Math.max(0,(now-sess.pStart)/(sess.pEnd-sess.pStart)));
+    $('phases').classList.add('live');phs.forEach((el,i)=>{const w=i<sess.phase?100:i===sess.phase?p*100:0;el.firstElementChild.firstElementChild.style.width=w+'%';el.classList.toggle('cur',i===sess.phase);});
+    let rem=Math.max(0,sess.pEnd-now);for(let i=sess.phase+1;i<3;i++)rem+=st.dur[i]*60;
+    clock=fmt(rem);eyebrow=(paused?'En pause · ':'')+['I','II','III'][sess.phase]+' · '+PH[sess.phase].name;
+    target=sess.target==='*'?'Tous les sons à la fois':sess.target?BY[sess.target].name:'…';hint=PH[sess.phase].hint;
+    pill=(paused?'En pause · ':'')+target;
+  }else if(mode==='listen'){eyebrow=paused?'En pause':'Écoute libre';target=n+' son'+(n===1?'':'s')+' en cours';hint='Déplacez les sons sur la carte et réglez leur volume jusqu’à bien distinguer chacun.';pill=paused?'En pause':'Écoute';}
+  else if(mode==='done'){eyebrow='Séance terminée';target='Bravo';hint='Recommencez quand vous voulez. Vos sons et leurs positions sont conservés.';}
+  else{eyebrow='Prêt · '+tot+' min';target=n+' son'+(n===1?'':'s')+' autour de vous';hint='Tenir un son, passer d’un son à l’autre, puis les accueillir tous ensemble. Une voix nomme chaque son.';}
+  $('eyebrow').textContent=eyebrow;$('target').textContent=target;$('hint').textContent=hint;$('clock').textContent=clock;
+  const showPill=(running()||loading)&&st.tab!=='train';$('now').hidden=!showPill;
+  if(showPill){$('nowT').textContent=pill;$('nowC').textContent=clock;}
+  $('badge').textContent=n;
+}
+function renderButtons(){
+  const run=running();
+  $('bStart').hidden=mode==='session';$('bListen').hidden=run;$('bPause').hidden=!run||loading;$('bStop').hidden=!run;
+  $('bPause').textContent=paused?'Reprendre':'Pause';
+  document.body.classList.toggle('running',run&&!paused&&!loading);
+  $('bStart').className='btn '+(mode==='listen'?'quiet':'primary');
+  $('bStart').textContent=mode==='done'?'Recommencer':'Commencer la séance';
+}
+function renderTargets(){
+  document.querySelectorAll('.dotg').forEach(g=>{const on=mode==='session'&&sess&&(sess.target==='*'||sess.target===g.dataset.id);g.classList.toggle('on-target',!!on);});
+}
+const NS='http://www.w3.org/2000/svg';
+function renderDots(){
+  const host=$('dots');host.textContent='';
+  st.on.forEach(id=>{const s=BY[id];
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','dotg');g.dataset.id=id;g.setAttribute('tabindex','0');g.setAttribute('role','button');
+    g.setAttribute('aria-label',s.name+'. Utilisez les flèches pour le déplacer.');
+    g.innerHTML='<circle r="15" fill="transparent"/><circle class="halo" r="11"/><rect class="core" x="-4.6" y="-4.6" width="9.2" height="9.2" transform="rotate(45)"/><text y="13"></text>';
+    g.querySelector('text').textContent=s.name;host.appendChild(g);placeDot(g);
+  });
+  renderTargets();
+}
+function placeDot(g){const [x,y]=st.s[g.dataset.id].pos;g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
+  g.querySelector('text').setAttribute('y',y>78?-9:13);}
+function clampPos(x,y){const r=Math.hypot(x,y)||1,k=Math.min(96,Math.max(17,r))/r;return [x*k,y*k];}
+function moveDot(g,x,y){const id=g.dataset.id;st.s[id].pos=clampPos(x,y);placeDot(g);if(ctx)applyPos(id);}
+function renderActive(){
+  const ul=$('active');ul.textContent='';
+  const match=PRESETS.concat(st.mixes).find(p=>sameSet(st.on,Object.keys(p.s)));
+  $('mixTitle').textContent=match?match.name:'Votre mélange';
+  $('mixMeta').textContent=st.on.length+' sur '+MAXON+' sons';
+  if(!st.on.length){ul.innerHTML='<li><p class="empty">Aucun son pour l’instant. Ajoutez-en depuis la bibliothèque ou choisissez une ambiance.</p></li>';return;}
+  st.on.forEach(id=>{const s=BY[id],o=st.s[id],li=document.createElement('li');li.className='mixrow';
+    li.innerHTML='<label for="vol-'+id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+(failed[id]?'chargement impossible':esc(s.kind))+'</span></label>'+
+      '<input type="range" id="vol-'+id+'" min="0" max="100" step="1" value="'+o.vol+'" aria-label="Volume : '+esc(s.name)+'">'+
+      '<button class="x" aria-label="Retirer '+esc(s.name)+'">×</button>';
+    li.querySelector('input').addEventListener('input',e=>{o.vol=+e.target.value;applyVol(id);save();});
+    li.querySelector('.x').addEventListener('click',()=>setOn(id,false));
+    ul.appendChild(li);});
+}
+const PLAY='<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',STOP='<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></svg>';
+function renderChips(){
+  const host=$('chips');host.textContent='';
+  const items=[['all','Tous',CAT.length],['active','Dans votre mélange',st.on.length]].concat(THEMES.map(t=>[t[0],t[1],CAT.filter(c=>c.theme===t[0]).length]));
+  items.forEach(([k,label,n])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',st.filter===k);
+    b.innerHTML=esc(label)+'<span class="n">'+n+'</span>';b.addEventListener('click',()=>{st.filter=k;save();renderLibrary();});host.appendChild(b);});
+}
+function renderLibrary(){
+  renderChips();
+  $('libMeta').textContent=st.on.length+' sur '+MAXON+' dans votre mélange';
+  const host=$('lib');host.textContent='';
+  const f=st.filter;
+  const groups=f==='active'?[['active','Dans votre mélange',st.on.map(id=>BY[id])]]:
+    THEMES.filter(t=>f==='all'||f===t[0]).map(t=>[t[0],t[1],CAT.filter(c=>c.theme===t[0])]);
+  groups.forEach(([k,label,list])=>{
+    const sec=document.createElement('div');sec.className='theme';
+    sec.innerHTML='<h3>'+esc(label)+'</h3>';const ul=document.createElement('ul');ul.className='rows';
+    if(!list.length)ul.innerHTML='<li><p class="empty">Rien ici pour l’instant.</p></li>';
+    list.forEach(s=>{const li=document.createElement('li'),on=isOn(s.id);li.className='librow'+(on?'':' off');
+      li.innerHTML='<input type="checkbox" class="sw" id="on-'+s.id+'" aria-label="'+esc(s.name)+'"'+(on?' checked':'')+'>'+
+        '<label for="on-'+s.id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+esc(s.kind)+'</span></label>'+
+        '<button class="icon pv" data-id="'+s.id+'" aria-label="Écouter '+esc(s.name)+'">'+PLAY+'</button>';
+      li.querySelector('.sw').addEventListener('change',e=>{if(!setOn(s.id,e.target.checked))e.target.checked=false;});
+      li.querySelector('.pv').addEventListener('click',()=>preview(s.id));
+      ul.appendChild(li);});
+    sec.appendChild(ul);host.appendChild(sec);
+  });
+  renderPreview();
+}
+function renderPreview(){document.querySelectorAll('.pv').forEach(b=>{const on=b.dataset.id===prevId;b.classList.toggle('playing',on);b.innerHTML=on?STOP:PLAY;
+  b.setAttribute('aria-label',(on?'Arrêter l’écoute de ':'Écouter ')+BY[b.dataset.id].name);});}
+function mini(map){
+  let d='';for(const id in map){const p=Array.isArray(map[id])?map[id]:map[id].pos;d+='<rect class="mini-dot" x="-8" y="-8" width="16" height="16" transform="translate('+p[0].toFixed(0)+' '+p[1].toFixed(0)+') rotate(45)"/>';}
+  return '<svg viewBox="-112 -112 224 224" aria-hidden="true"><circle class="mini-rim" r="106"/><circle class="mini-ring" r="92"/><circle class="mini-ring" r="46"/><circle class="mini-head" r="9"/>'+d+'</svg>';
+}
+function card(p,mine){
+  const ids=Object.keys(p.s).filter(id=>BY[id]),inuse=sameSet(st.on,ids),el=document.createElement('article');
+  el.className='card'+(inuse?' inuse':'');
+  el.innerHTML=mini(p.s)+'<span class="lvl '+(mine?'Yours':p.level)+'">'+(mine?'Votre mélange':({Easy:'Facile',Medium:'Moyen',Hard:'Difficile'})[p.level])+'</span><h4>'+esc(p.name)+'</h4>'+
+    (p.desc?'<p>'+esc(p.desc)+'</p>':'<p>'+ids.length+' sons</p>')+
+    '<p class="names">'+ids.map(id=>esc(BY[id].name)).join(' · ')+'</p>'+
+    '<div class="acts">'+(inuse?'<span class="state">En cours</span><button class="btn quiet small use">Réappliquer les positions</button>':'<button class="btn primary small use">Utiliser cette ambiance</button>')+
+    (mine?'<button class="btn quiet small del">Supprimer</button>':'')+'</div>';
+  el.querySelector('.use').addEventListener('click',()=>{applyMix(mine?p.s:presetMap(p));toast('Ambiance prête : '+p.name+'.');showTab('train');});
+  if(mine)el.querySelector('.del').addEventListener('click',()=>{st.mixes=st.mixes.filter(m=>m!==p);save();renderCards();renderActive();});
+  return el;
+}
+function renderCards(){
+  const a=$('cards');a.textContent='';PRESETS.forEach(p=>a.appendChild(card(p,false)));
+  const b=$('mine');b.textContent='';
+  if(!st.mixes.length)b.innerHTML='<p class="empty">Aucun mélange enregistré.</p>';
+  st.mixes.forEach(m=>b.appendChild(card(m,true)));
+}
+function renderSettings(){
+  const set=(id,v)=>{$(id).value=v;};
+  set('dur0',st.dur[0]);set('dur1',st.dur[1]);set('dur2',st.dur[2]);set('dwell',st.dwell);set('fast',st.fast);set('room',st.room);set('master',st.master);set('voiceVol',st.voiceVol);$('voice').checked=!!st.voice;
+  const m=v=>v?v+' min':'aucune';
+  $('oDur0').textContent=m(st.dur[0]);$('oDur1').textContent=m(st.dur[1]);$('oDur2').textContent=m(st.dur[2]);
+  $('oDwell').textContent=st.dwell+' s';$('oFast').textContent='toutes les '+st.fast+' s';$('oRoom').textContent=st.room+'%';$('oMaster').textContent=st.master+'%';$('oVoiceVol').textContent=st.voiceVol+'%';
+}
+function renderAll(){renderStage();renderButtons();renderTargets();}
+
+/* ===== events ===== */
+document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('tb-train').parentNode.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('.tabbar button')],i=tabs.indexOf(document.activeElement);
+  if(i<0||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();showTab(n.dataset.tab);});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+$('now').addEventListener('click',()=>showTab('train'));
+$('bStart').addEventListener('click',startSession);
+$('bListen').addEventListener('click',startListen);
+$('bStop').addEventListener('click',stopAll);
+$('bPause').addEventListener('click',togglePause);
+[['dur0',v=>st.dur[0]=v],['dur1',v=>st.dur[1]=v],['dur2',v=>st.dur[2]=v],['dwell',v=>st.dwell=v],['fast',v=>st.fast=v],['room',v=>st.room=v],['master',v=>st.master=v],['voiceVol',v=>st.voiceVol=v]]
+  .forEach(([id,fn])=>$(id).addEventListener('input',e=>{fn(+e.target.value);save();renderSettings();renderStage();
+    if(ctx){setP(revOut.gain,st.room/100*.9,false,.1);applyVoiceVol();if(running()&&!loading)setP(master.gain,masterGain(),false,.1);}}));
+$('voice').addEventListener('change',e=>{st.voice=e.target.checked;save();if(!st.voice)hush();});
+$('bTest').addEventListener('click',async()=>{
+  initAudio();const res=ctx.resume();try{await res;}catch(e){}
+  try{await loadSound('voice');}catch(e){toast('L’enregistrement de la voix n’a pas pu être chargé.');return;}
+  const was=st.voice;st.voice=true;const d=say([st.on[0]||'clock']);st.voice=was;idleSuspend(d*1000+600);
+});
+$('bScatter').addEventListener('click',()=>{
+  const ids=st.on.slice().sort(()=>Math.random()-.5),off=Math.random()*6.283;
+  ids.forEach((id,i)=>{const a=off+i/ids.length*6.283+R(-.2,.2),r=[42,84,62][i%3]+R(-8,8);st.s[id].pos=clampPos(Math.cos(a)*r,Math.sin(a)*r);if(ctx)applyPos(id);});
+  save();renderDots();toast('Sons dispersés autour de vous.');
+});
+$('bReset').addEventListener('click',()=>{
+  const d=defaults();d.mixes=st.mixes;d.tab='setup';d.filter=st.filter;d.on=st.on.slice();
+  st=d;applyMix(presetMap(PRESETS[0]));renderSettings();
+  if(ctx){setP(revOut.gain,st.room/100*.9,false,.1);applyVoiceVol();if(running()&&!loading)setP(master.gain,masterGain(),false,.1);}
+  toast('Réglages réinitialisés. Vos mélanges sont conservés.');
+});
+$('saveForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!st.on.length){toast('Ajoutez des sons avant d’enregistrer un mélange.');return;}
+  const name=($('mixName').value.trim()||('Mon mélange '+(st.mixes.length+1))).slice(0,40);
+  const ex=st.mixes.find(m=>m.name.toLowerCase()===name.toLowerCase());
+  if(ex)ex.s=currentMap();else{if(st.mixes.length>=20){toast('Vous pouvez garder jusqu’à 20 mélanges. Supprimez-en un d’abord.');return;}st.mixes.push({name,s:currentMap()});}
+  $('mixName').value='';save();renderCards();renderActive();toast(ex?'« '+name+' » mis à jour.':'« '+name+' » enregistré.');
+});
+/* drag on the map */
+const svg=$('map');let drag=null;
+const pt=e=>{const m=svg.getScreenCTM();return [(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d];};
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.dotg');if(!g)return;e.preventDefault();
+  const [x,y]=pt(e),p=st.s[g.dataset.id].pos;drag={g,dx:p[0]-x,dy:p[1]-y};g.classList.add('dragging');g.parentNode.appendChild(g);try{svg.setPointerCapture(e.pointerId);}catch(x){}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e);moveDot(drag.g,x+drag.dx,y+drag.dy);});
+const endDrag=()=>{if(!drag)return;drag.g.classList.remove('dragging');drag=null;save();renderCards();};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.dotg');if(!g)return;
+  const d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!d)return;e.preventDefault();
+  const p=st.s[g.dataset.id].pos;moveDot(g,p[0]+d[0],p[1]+d[1]);save();});
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&wake===null&&running()){try{wake=await navigator.wakeLock.request('screen');}catch(e){}}});
+(function(){const g=$('dial');let h='';const R=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  for(let i=0;i<72;i++){const a=i*5*Math.PI/180,m=i%6===0,r1=100,r2=m?93:96.5,sx=Math.sin(a),cy=-Math.cos(a);
+    h+='<line class="tick'+(m?' major':'')+'" x1="'+(sx*r1).toFixed(2)+'" y1="'+(cy*r1).toFixed(2)+'" x2="'+(sx*r2).toFixed(2)+'" y2="'+(cy*r2).toFixed(2)+'"/>';}
+  for(let i=0;i<12;i++){if(i%3===0)continue;const a=i*30*Math.PI/180;h+='<text class="numeral" x="'+(Math.sin(a)*82).toFixed(2)+'" y="'+(-Math.cos(a)*82).toFixed(2)+'">'+R[i]+'</text>';}
+  g.innerHTML=h;})();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+renderDots();renderActive();renderLibrary();renderCards();renderSettings();showTab(st.tab);renderAll();
+st.on.forEach(id=>loadSound(id).catch(()=>{}));loadSound('voice').catch(()=>{});
+</script>
+</body>
+</html>
