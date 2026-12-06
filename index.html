@@ -61,6 +61,7 @@ input.sw{appearance:none;-webkit-appearance:none;width:44px;height:24px;border:1
 input.sw::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;background:var(--faint);transition:transform .2s,background .2s}
 input.sw:checked{border-color:var(--verd)}
 input.sw:checked::after{transform:translateX(20px);background:var(--verd)}
+input[type=range]:disabled{opacity:.35;cursor:default}
 .icon{width:40px;height:40px;border-radius:0;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;padding:0;flex:none;color:var(--bone)}
 .icon svg{width:13px;height:13px;fill:currentColor}
 .icon.playing{background:var(--verd);border-color:var(--verd);color:var(--basalt)}
@@ -300,6 +301,8 @@ body.running #dial{animation:turn 360s linear infinite}
       <div>
         <h2>Session</h2>
         <div class="set">
+          <div class="row tog"><label for="intro">Introduce each sound first</label><input type="checkbox" class="sw" id="intro"></div>
+          <div class="row"><label for="introSec">Introduction, per sound <output id="oIntroSec"></output></label><input type="range" id="introSec" min="2" max="8" step="1"></div>
           <div class="row"><label for="dur0">Selective attention <output id="oDur0"></output></label><input type="range" id="dur0" min="0" max="10" step="1"></div>
           <div class="row"><label for="dwell">Time on each sound <output id="oDwell"></output></label><input type="range" id="dwell" min="10" max="60" step="5"></div>
           <div class="row"><label for="dur1">Rapid switching <output id="oDur1"></output></label><input type="range" id="dur1" min="0" max="10" step="1"></div>
@@ -347,7 +350,7 @@ body.running #dial{animation:turn 360s linear infinite}
 const CAT=[{"id": "birds", "name": "Birds", "theme": "nature", "kind": "morning birdsong", "norm": 0.813}, {"id": "forest", "name": "Rainforest", "theme": "nature", "kind": "dense, alive", "norm": 1.462}, {"id": "wind", "name": "Wind", "theme": "nature", "kind": "open gusts", "norm": 1.084}, {"id": "trees", "name": "Wind in trees", "theme": "nature", "kind": "rustling leaves", "norm": 1.259}, {"id": "crickets", "name": "Crickets", "theme": "nature", "kind": "summer night", "norm": 0.933}, {"id": "frogs", "name": "Frogs", "theme": "nature", "kind": "pond chorus", "norm": 2.018}, {"id": "crows", "name": "Crows", "theme": "nature", "kind": "calls overhead", "norm": 0.933}, {"id": "bees", "name": "Beehive", "theme": "nature", "kind": "steady hum", "norm": 0.955}, {"id": "wolves", "name": "Wolves", "theme": "nature", "kind": "distant howls", "norm": 0.933}, {"id": "campfire", "name": "Campfire", "theme": "nature", "kind": "crackling wood", "norm": 1.78}, {"id": "gravel", "name": "Footsteps", "theme": "nature", "kind": "walking on gravel", "norm": 1.023}, {"id": "stream", "name": "Stream", "theme": "water", "kind": "shallow brook", "norm": 1.148}, {"id": "river", "name": "River", "theme": "water", "kind": "wide, flowing", "norm": 0.989}, {"id": "waterfall", "name": "Waterfall", "theme": "water", "kind": "constant roar", "norm": 1.035}, {"id": "waves", "name": "Waves", "theme": "water", "kind": "sea shore", "norm": 0.989}, {"id": "rain", "name": "Rain", "theme": "water", "kind": "steady rainfall", "norm": 1.245}, {"id": "lightrain", "name": "Light rain", "theme": "water", "kind": "soft drizzle", "norm": 1.23}, {"id": "window", "name": "Rain on window", "theme": "water", "kind": "against the glass", "norm": 1.047}, {"id": "tent", "name": "Rain on tent", "theme": "water", "kind": "on canvas", "norm": 1.189}, {"id": "umbrella", "name": "Rain on umbrella", "theme": "water", "kind": "close patter", "norm": 1.175}, {"id": "thunder", "name": "Thunder", "theme": "water", "kind": "rolling storm", "norm": 0.989}, {"id": "drops", "name": "Droplets", "theme": "water", "kind": "single drips", "norm": 1.567}, {"id": "cows", "name": "Cows", "theme": "animals", "kind": "grazing herd", "norm": 0.944}, {"id": "sheep", "name": "Sheep", "theme": "animals", "kind": "field flock", "norm": 0.966}, {"id": "chickens", "name": "Chickens", "theme": "animals", "kind": "farmyard", "norm": 1.567}, {"id": "seagulls", "name": "Seagulls", "theme": "animals", "kind": "harbour calls", "norm": 0.944}, {"id": "cat", "name": "Cat purring", "theme": "animals", "kind": "close and soft", "norm": 0.933}, {"id": "dog", "name": "Dog", "theme": "animals", "kind": "barking nearby", "norm": 0.955}, {"id": "whale", "name": "Whale song", "theme": "animals", "kind": "deep, slow calls", "norm": 1.122}, {"id": "street", "name": "Street", "theme": "city", "kind": "busy street", "norm": 1.035}, {"id": "cars", "name": "Passing cars", "theme": "city", "kind": "road traffic", "norm": 1.0}, {"id": "highway", "name": "Highway", "theme": "city", "kind": "distant motorway", "norm": 0.977}, {"id": "crowd", "name": "Crowd", "theme": "city", "kind": "many voices outdoors", "norm": 0.944}, {"id": "subway", "name": "Subway station", "theme": "city", "kind": "trains and announcements", "norm": 1.047}, {"id": "construction", "name": "Construction", "theme": "city", "kind": "machines at work", "norm": 0.966}, {"id": "village", "name": "Night village", "theme": "city", "kind": "quiet evening", "norm": 1.514}, {"id": "clock", "name": "Clock", "theme": "home", "kind": "ticking", "norm": 1.25, "loop": 1}, {"id": "keyboard", "name": "Keyboard", "theme": "home", "kind": "typing", "norm": 1.084}, {"id": "typewriter", "name": "Typewriter", "theme": "home", "kind": "keys and carriage", "norm": 1.059}, {"id": "paper", "name": "Paper", "theme": "home", "kind": "pages turning", "norm": 1.072}, {"id": "fan", "name": "Ceiling fan", "theme": "home", "kind": "soft whirr", "norm": 0.933}, {"id": "washer", "name": "Washing machine", "theme": "home", "kind": "churning drum", "norm": 0.944}, {"id": "kettle", "name": "Boiling water", "theme": "home", "kind": "pot on the stove", "norm": 1.035}, {"id": "vinyl", "name": "Vinyl crackle", "theme": "home", "kind": "record surface", "norm": 1.496}, {"id": "projector", "name": "Slide projector", "theme": "home", "kind": "clicks and hum", "norm": 1.679}, {"id": "chimes", "name": "Wind chimes", "theme": "home", "kind": "gentle tones", "norm": 1.109}, {"id": "bowl", "name": "Singing bowl", "theme": "home", "kind": "long resonance", "norm": 0.944}, {"id": "cafe", "name": "Café", "theme": "places", "kind": "chatter and cups", "norm": 0.933}, {"id": "restaurant", "name": "Restaurant", "theme": "places", "kind": "dining room", "norm": 1.012}, {"id": "bar", "name": "Crowded bar", "theme": "places", "kind": "lively voices", "norm": 1.047}, {"id": "library", "name": "Library", "theme": "places", "kind": "hushed room", "norm": 1.023}, {"id": "office", "name": "Office", "theme": "places", "kind": "open-plan work", "norm": 1.202}, {"id": "market", "name": "Supermarket", "theme": "places", "kind": "aisles and tills", "norm": 1.047}, {"id": "airport", "name": "Airport", "theme": "places", "kind": "terminal hall", "norm": 1.047}, {"id": "church", "name": "Church", "theme": "places", "kind": "stone echo", "norm": 0.933}, {"id": "temple", "name": "Temple", "theme": "places", "kind": "bells and calm", "norm": 1.514}, {"id": "train", "name": "Train journey", "theme": "transport", "kind": "inside a carriage", "norm": 1.161}, {"id": "trainpass", "name": "Passing train", "theme": "transport", "kind": "on the tracks", "norm": 0.989}, {"id": "plane", "name": "Airplane cabin", "theme": "transport", "kind": "engine drone", "norm": 1.161}, {"id": "sailboat", "name": "Sailboat", "theme": "transport", "kind": "creaks and water", "norm": 1.161}, {"id": "rowing", "name": "Rowing boat", "theme": "transport", "kind": "oars in water", "norm": 1.047}, {"id": "boat", "name": "Boat", "theme": "transport", "kind": "moored hull", "norm": 0.933}, {"id": "monolith", "name": "Monolith", "theme": "unknown", "kind": "deep resonant drone", "norm": 1.0, "loop": 1}, {"id": "astral", "name": "Astral wind", "theme": "unknown", "kind": "otherworldly air", "norm": 1.047}, {"id": "signal", "name": "Signal", "theme": "unknown", "kind": "distant pulses", "norm": 1.047}, {"id": "resonance", "name": "Resonance", "theme": "unknown", "kind": "hollow metal, long decay", "norm": 1.047}, {"id": "threshold", "name": "Threshold", "theme": "unknown", "kind": "granular energy", "norm": 1.047}, {"id": "beacon", "name": "Beacon", "theme": "unknown", "kind": "crystalline tone", "norm": 1.047}, {"id": "gravity", "name": "Gravity", "theme": "unknown", "kind": "slow mechanical throb", "norm": 1.0, "loop": 1}, {"id": "particles", "name": "Particles", "theme": "unknown", "kind": "fine high fragments", "norm": 1.059}, {"id": "echo", "name": "Echo", "theme": "unknown", "kind": "distant reverberating tone", "norm": 1.047}];
 const THEMES=[["nature", "Nature"], ["water", "Water & rain"], ["animals", "Animals"], ["city", "City"], ["home", "Home"], ["places", "Places"], ["transport", "Transport"], ["unknown", "The Unknown"]];
 const PRESETS=[{"id": "classic", "name": "Classic ATT", "level": "Easy", "desc": "The standard training mix: six clearly different everyday sounds spread all around you.", "s": {"clock": [-46, -34], "birds": [58, -62], "stream": [74, 30], "cafe": [-70, 22], "street": [-22, 88], "crickets": [20, -28]}}, {"id": "unknown", "name": "The Unknown — Beyond Reality", "level": "Medium", "desc": "An infinite extradimensional space: a monolithic drone ahead, a dormant mechanism behind, signals and beacons at the edges, particles drifting close by. Nine abstract sources, each in its own band and rhythm.", "s": {"monolith": [0, -90, 72], "beacon": [-42, -86, 68], "signal": [80, -48, 66], "resonance": [-62, -30, 70], "particles": [26, -22, 58], "threshold": [40, 40, 64], "astral": [-80, 45, 60], "gravity": [-8, 74, 70], "echo": [72, 70, 70]}}, {"id": "forest", "name": "Forest morning", "level": "Easy", "desc": "Birdsong in the canopy, a brook to the right, someone walking close by.", "s": {"birds": [-40, -72], "trees": [62, -52], "stream": [76, 34], "crows": [-84, 8], "gravel": [22, -26], "bees": [-32, 52]}}, {"id": "seaside", "name": "Seaside", "level": "Medium", "desc": "Surf ahead, gulls overhead, boats at the jetty and a promenade behind you.", "s": {"waves": [0, -86], "seagulls": [64, -58], "wind": [-82, -20], "sailboat": [72, 40], "crowd": [-56, 62], "rowing": [26, 30]}}, {"id": "rainycafe", "name": "Rainy café", "level": "Medium", "desc": "Inside a café on a wet afternoon: chatter, rain on the glass, a kettle, distant thunder.", "s": {"cafe": [-34, -34], "window": [72, -22], "clock": [-64, 12], "paper": [22, 26], "kettle": [-28, 62], "thunder": [10, -94]}}, {"id": "summernight", "name": "Summer night", "level": "Easy", "desc": "Crickets and frogs, a campfire at your feet, a village and wolves far away.", "s": {"crickets": [-30, -32], "frogs": [72, 20], "wolves": [-18, -95], "village": [-76, 40], "campfire": [22, 26], "trees": [52, -70]}}, {"id": "farm", "name": "Farm", "level": "Easy", "desc": "Animals in every direction: cows, sheep, hens and a dog in the yard.", "s": {"cows": [-72, -40], "sheep": [62, -60], "chickens": [30, 36], "dog": [-46, 56], "birds": [82, 10], "trees": [-10, -90]}}, {"id": "storm", "name": "Storm at home", "level": "Medium", "desc": "Rain and gusts outside, thunder rolling past, the fire and the clock indoors.", "s": {"rain": [0, -62], "thunder": [-60, -84], "wind": [82, -30], "window": [56, 26], "campfire": [-34, 30], "clock": [-76, 4]}}, {"id": "homeoffice", "name": "Home office", "level": "Medium", "desc": "Typing in front of you, a fan, the washing machine next door, rain outside.", "s": {"keyboard": [0, -26], "clock": [-62, -42], "fan": [-22, 18], "washer": [70, 62], "window": [80, -30], "paper": [36, 22]}}, {"id": "calm", "name": "Calm & resonant", "level": "Easy", "desc": "Soft, well-separated sounds for a gentle first session.", "s": {"bowl": [0, -72], "chimes": [70, -32], "stream": [-62, 30], "cat": [22, 26], "lightrain": [-72, -40], "temple": [40, 76]}}, {"id": "city", "name": "City walk", "level": "Hard", "desc": "A busy street, traffic, a crowd, the metro and roadworks. Lots of overlap.", "s": {"street": [-20, -72], "cars": [76, -20], "crowd": [-72, 10], "subway": [40, 76], "construction": [-52, -84], "dog": [30, 30]}}, {"id": "travel", "name": "On the move", "level": "Hard", "desc": "Terminal, cabin, platform and station voices. Similar textures, hard to separate.", "s": {"airport": [-60, -52], "plane": [50, -70], "trainpass": [76, 26], "subway": [20, 86], "crowd": [-72, 32], "cafe": [-20, -26]}}, {"id": "busy", "name": "Busy rooms", "level": "Hard", "desc": "Six rooms full of people. The hardest mix: the voices all compete.", "s": {"restaurant": [-40, -60], "bar": [66, -44], "market": [76, 38], "office": [-20, 30], "library": [-80, 10], "crowd": [10, -90]}}];
-const VO={"p0": [0.3, 3.464], "p1": [4.164, 4.346], "p2": [8.909, 4.973], "done": [14.282, 1.171], "birds": [15.853, 0.853], "forest": [17.106, 1.119], "wind": [18.625, 0.766], "trees": [19.791, 0.91], "crickets": [21.101, 0.898], "frogs": [22.399, 0.886], "crows": [23.685, 0.832], "bees": [24.916, 0.835], "wolves": [26.152, 0.864], "campfire": [27.416, 0.947], "gravel": [28.762, 0.99], "stream": [30.152, 0.834], "river": [31.386, 0.753], "waterfall": [32.539, 0.992], "waves": [33.931, 0.864], "rain": [35.195, 0.774], "lightrain": [36.37, 1.01], "window": [37.78, 1.31], "tent": [39.49, 1.257], "umbrella": [41.147, 0.877], "thunder": [42.424, 0.806], "drops": [43.63, 1.011], "cows": [45.041, 0.871], "sheep": [46.312, 0.787], "chickens": [47.499, 0.907], "seagulls": [48.806, 0.935], "cat": [50.141, 0.768], "dog": [51.309, 0.797], "whale": [52.506, 0.75], "street": [53.656, 0.896], "cars": [54.951, 0.872], "highway": [56.224, 0.817], "crowd": [57.441, 0.819], "subway": [58.659, 0.837], "construction": [59.896, 1.329], "village": [61.626, 0.847], "clock": [62.873, 0.763], "keyboard": [64.036, 0.887], "typewriter": [65.323, 0.984], "paper": [66.707, 0.813], "fan": [67.92, 0.799], "washer": [69.119, 1.236], "kettle": [70.755, 1.15], "vinyl": [72.305, 0.779], "projector": [73.484, 0.959], "chimes": [74.843, 1.13], "bowl": [76.373, 1.054], "cafe": [77.827, 0.828], "restaurant": [79.055, 0.927], "bar": [80.382, 0.785], "library": [81.567, 0.909], "office": [82.876, 0.886], "market": [84.161, 1.184], "airport": [85.745, 0.871], "church": [87.016, 0.809], "temple": [88.226, 0.81], "train": [89.436, 0.771], "trainpass": [90.607, 1.164], "plane": [92.171, 0.922], "sailboat": [93.493, 0.933], "rowing": [94.826, 0.828], "boat": [96.054, 0.789], "monolith": [97.243, 0.938], "astral": [98.581, 1.133], "signal": [100.113, 0.818], "resonance": [101.331, 0.954], "threshold": [102.685, 0.957], "beacon": [104.042, 0.863], "gravity": [105.305, 0.774], "particles": [106.479, 0.985], "echo": [107.864, 0.786]};
+const VO={"p0": [0.3, 3.464], "p1": [4.164, 4.346], "p2": [8.909, 4.973], "done": [14.282, 1.171], "birds": [15.853, 0.853], "forest": [17.106, 1.119], "wind": [18.625, 0.766], "trees": [19.791, 0.91], "crickets": [21.101, 0.898], "frogs": [22.399, 0.886], "crows": [23.685, 0.832], "bees": [24.916, 0.835], "wolves": [26.152, 0.864], "campfire": [27.416, 0.947], "gravel": [28.762, 0.99], "stream": [30.152, 0.834], "river": [31.386, 0.753], "waterfall": [32.539, 0.992], "waves": [33.931, 0.864], "rain": [35.195, 0.774], "lightrain": [36.37, 1.01], "window": [37.78, 1.31], "tent": [39.49, 1.257], "umbrella": [41.147, 0.877], "thunder": [42.424, 0.806], "drops": [43.63, 1.011], "cows": [45.041, 0.871], "sheep": [46.312, 0.787], "chickens": [47.499, 0.907], "seagulls": [48.806, 0.935], "cat": [50.141, 0.768], "dog": [51.309, 0.797], "whale": [52.506, 0.75], "street": [53.656, 0.896], "cars": [54.951, 0.872], "highway": [56.224, 0.817], "crowd": [57.441, 0.819], "subway": [58.659, 0.837], "construction": [59.896, 1.329], "village": [61.626, 0.847], "clock": [62.873, 0.763], "keyboard": [64.036, 0.887], "typewriter": [65.323, 0.984], "paper": [66.707, 0.813], "fan": [67.92, 0.799], "washer": [69.119, 1.236], "kettle": [70.755, 1.15], "vinyl": [72.305, 0.779], "projector": [73.484, 0.959], "chimes": [74.843, 1.13], "bowl": [76.373, 1.054], "cafe": [77.827, 0.828], "restaurant": [79.055, 0.927], "bar": [80.382, 0.785], "library": [81.567, 0.909], "office": [82.876, 0.886], "market": [84.161, 1.184], "airport": [85.745, 0.871], "church": [87.016, 0.809], "temple": [88.226, 0.81], "train": [89.436, 0.771], "trainpass": [90.607, 1.164], "plane": [92.171, 0.922], "sailboat": [93.493, 0.933], "rowing": [94.826, 0.828], "boat": [96.054, 0.789], "monolith": [97.243, 0.938], "astral": [98.581, 1.133], "signal": [100.113, 0.818], "resonance": [101.331, 0.954], "threshold": [102.685, 0.957], "beacon": [104.042, 0.863], "gravity": [105.305, 0.774], "particles": [106.479, 0.985], "echo": [107.864, 0.786], "intro": [109.051, 2.808], "i_all": [112.259, 1.612], "i_birds": [114.271, 1.172], "i_forest": [115.843, 1.541], "i_wind": [117.783, 1.134], "i_trees": [119.317, 1.659], "i_crickets": [121.376, 1.32], "i_frogs": [123.095, 1.221], "i_crows": [124.716, 1.186], "i_bees": [126.302, 1.151], "i_wolves": [127.854, 1.226], "i_campfire": [129.479, 1.375], "i_gravel": [131.255, 1.829], "i_stream": [133.483, 1.193], "i_river": [135.076, 1.214], "i_waterfall": [136.69, 1.479], "i_waves": [138.569, 1.181], "i_rain": [140.15, 1.057], "i_lightrain": [141.607, 1.45], "i_window": [143.457, 1.795], "i_tent": [145.651, 1.684], "i_umbrella": [147.735, 1.907], "i_thunder": [150.043, 1.208], "i_drops": [151.651, 1.482], "i_cows": [153.533, 1.207], "i_sheep": [155.14, 1.099], "i_chickens": [156.639, 1.269], "i_seagulls": [158.308, 1.327], "i_cat": [160.035, 1.127], "i_dog": [161.562, 1.119], "i_whale": [163.081, 1.071], "i_street": [164.552, 1.209], "i_cars": [166.161, 1.56], "i_highway": [168.121, 1.183], "i_crowd": [169.704, 1.137], "i_subway": [171.241, 1.298], "i_construction": [172.939, 1.754], "i_village": [175.093, 1.273], "i_clock": [176.766, 1.118], "i_keyboard": [178.284, 1.316], "i_typewriter": [180.0, 1.421], "i_paper": [181.821, 1.236], "i_fan": [183.457, 1.079], "i_washer": [184.936, 1.724], "i_kettle": [187.06, 1.561], "i_vinyl": [189.021, 1.231], "i_projector": [190.651, 1.865], "i_chimes": [192.916, 1.47], "i_bowl": [194.786, 1.465], "i_cafe": [196.651, 1.234], "i_restaurant": [198.285, 1.367], "i_bar": [200.051, 1.059], "i_library": [201.51, 1.427], "i_office": [203.337, 1.3], "i_market": [205.037, 1.733], "i_airport": [207.169, 1.241], "i_church": [208.81, 1.183], "i_temple": [210.393, 1.295], "i_train": [212.088, 1.186], "i_trainpass": [213.674, 1.581], "i_plane": [215.656, 1.375], "i_sailboat": [217.431, 1.357], "i_rowing": [219.187, 1.551], "i_boat": [221.139, 1.094], "i_monolith": [222.633, 1.451], "i_astral": [224.484, 1.552], "i_signal": [226.436, 1.249], "i_resonance": [228.085, 1.446], "i_threshold": [229.931, 1.383], "i_beacon": [231.714, 1.272], "i_gravity": [233.387, 1.152], "i_particles": [234.939, 1.539], "i_echo": [236.878, 1.142]};
 const MAXON=10;
 const BY={};CAT.forEach((s,i)=>{s.i=i;BY[s.id]=s;});
 const FILE=id=>'sounds/'+id+(BY[id]&&BY[id].loop?'.wav':'.mp3');
@@ -412,7 +415,7 @@ function presetMap(p){const m={};for(const id in p.s){const v=p.s[id];m[id]={pos
 function defaults(){
   const s={};CAT.forEach(c=>s[c.id]={vol:70,pos:defPos(c.i)});
   const p=PRESETS[0];for(const id in p.s)s[id].pos=p.s[id].slice();
-  return {on:Object.keys(p.s),s,dur:[5,5,2],dwell:20,fast:3,voice:true,voiceVol:80,room:20,master:80,mixes:[],tab:'train',filter:'all'};
+  return {on:Object.keys(p.s),s,dur:[5,5,2],dwell:20,fast:3,intro:true,introSec:3,voice:true,voiceVol:80,room:20,master:80,mixes:[],tab:'train',filter:'all'};
 }
 let st=defaults();
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -452,7 +455,8 @@ function applyPos(id,now){
   setP(c.lpf.frequency,16000-d*d*10500,now);setP(c.send.gain,.05+.4*d,now);
 }
 function volGain(id){const v=st.s[id].vol/70;return BY[id].norm*v*v;}
-function applyVol(id){const c=chans[id];if(c&&voices[id])setP(c.inp.gain,volGain(id),false,.06);}
+function chanTarget(id){return sess&&sess.solo&&sess.solo!==id?0:volGain(id);}
+function applyVol(id){const c=chans[id];if(c&&voices[id])setP(c.inp.gain,chanTarget(id),false,.06);}
 function masterGain(){const m=st.master/100;return m*m*3.4;}
 function applyVoiceVol(now){if(!ctx)return;const v=st.voiceVol/100;setP(voiceOut.gain,v*v*1.9,now,.05);}
 function evict(id){if(!isOn(id)&&!voices[id]&&prevId!==id)delete BUF[id];}
@@ -464,7 +468,7 @@ async function startVoice(id){
   const c=chan(id),now=ctx.currentTime;
   c.inp.gain.cancelScheduledValues(now);c.inp.gain.setValueAtTime(0,now);
   const v=new Voice(c.inp,buf,!!BY[id].loop);v.run(now,now+1.2);voices[id]=v;
-  c.inp.gain.setTargetAtTime(volGain(id),now+.02,.5);
+  c.inp.gain.setTargetAtTime(chanTarget(id),now+.02,.5);
 }
 function stopVoice(id){
   const v=voices[id];if(!v)return;delete voices[id];
@@ -535,11 +539,26 @@ const PH=[
 function tick(){
   if(!ctx||paused)return;const now=ctx.currentTime;
   for(const id in voices)voices[id].run(now,now+1.2);
+  if(mode==='session'&&sess&&sess.stage==='intro'){if(now>=sess.inext)introStep(now);renderStage();return;}
   if(mode==='session'&&sess){
     if(now>=sess.pEnd)nextPhase(now);
     else if(sess.phase<2&&(now>=sess.cueAt||(sess.target&&sess.target!=='*'&&!isOn(sess.target))))cue(now,false);
     renderStage();
   }
+}
+/* introduction: each sound alone, from its place, named by the voice; then all together */
+function applySolo(at,tc){for(const id in voices)if(chans[id])chans[id].inp.gain.setTargetAtTime(chanTarget(id),at,tc||.25);}
+function introStep(now){
+  const L=sess.ilist,n=L.length;sess.ik++;const k=sess.ik;
+  if(k===0){const d=say(['intro']);sess.target=null;sess.inext=now+d+.4;}
+  else if(k<=n){
+    const id=L[k-1];if(!isOn(id)||!voices[id]){introStep(now);return;}
+    const d=say(['i_'+id]);sess.solo=id;sess.target=id;applySolo(now+Math.min(.5,d*.4));
+    sess.inext=now+d+st.introSec;
+  }else if(k===n+1){
+    const d=say(['i_all']);sess.solo=null;sess.target='*';applySolo(now+d*.5,.7);sess.inext=now+d+2.5;
+  }else{sess.stage=null;sess.solo=null;sess.target=null;nextPhase(now);return;}
+  renderStage();renderTargets();
 }
 function nextPhase(now){
   do{sess.phase++;}while(sess.phase<3&&!st.dur[sess.phase]);
@@ -566,10 +585,13 @@ function cue(now,first){
 async function startSession(){
   if(st.on.length<2){toast('Add at least two sounds first.');showTab('sounds');return;}
   if(!st.dur[0]&&!st.dur[1]&&!st.dur[2]){toast('Give at least one phase some time in Options.');return;}
-  stopPreview();mode='session';sess=null;
-  if(!await startAudio())return;
+  stopPreview();mode='session';
+  sess={phase:-1,target:null,bag:[],solo:st.intro?'-':null,stage:st.intro?'intro':null,ik:-1,ilist:[],inext:0};
+  if(!await startAudio()){return;}
   if(onIds().length<2){toast('Not enough sounds could be loaded.');stopAll();return;}
-  sess={phase:-1,target:null,bag:[]};nextPhase(ctx.currentTime+.8);renderAll();
+  if(st.intro){sess.ilist=onIds();sess.inext=ctx.currentTime+.8;}
+  else nextPhase(ctx.currentTime+.8);
+  renderAll();
 }
 async function startListen(){if(!st.on.length){toast('Add a sound first.');showTab('sounds');return;}stopPreview();mode='listen';sess=null;await startAudio();renderAll();}
 function stopAll(){mode='idle';sess=null;loading=false;hush();stopAudio();renderAll();}
@@ -618,7 +640,14 @@ function renderStage(){
   const phs=[...$('phases').children],n=st.on.length,tot=st.dur[0]+st.dur[1]+st.dur[2];
   let eyebrow,target,hint,clock='',pill='';
   $('phases').classList.remove('live');phs.forEach((el,i)=>{el.style.flex=(st.dur[i]||.0001)+' 1 100px';el.hidden=!st.dur[i];el.classList.remove('cur');el.firstElementChild.firstElementChild.style.width='0%';});
-  if(loading){eyebrow='One moment';target='Loading sounds…';hint='The recordings are being prepared. This takes a few seconds the first time.';pill='Loading…';}
+  if(!loading&&mode==='session'&&sess&&sess.stage==='intro'){
+    const n=sess.ilist.length,k=sess.ik;
+    eyebrow=(paused?'Paused · ':'')+'Introduction'+(k>=1&&k<=n?' · '+k+' of '+n:'');
+    target=sess.target==='*'?'All together':sess.target?BY[sess.target].name:'Meet your sounds';
+    hint=sess.target==='*'?'Notice how each sound keeps its own place in the mix.':'Listen to each sound on its own, and notice where it sits around you.';
+    clock=fmt(tot*60);pill=(paused?'Paused · ':'')+target;
+  }
+  else if(loading){eyebrow='One moment';target='Loading sounds…';hint='The recordings are being prepared. This takes a few seconds the first time.';pill='Loading…';}
   else if(mode==='session'&&sess&&sess.phase>=0&&sess.phase<3){
     const now=ctx.currentTime,p=Math.min(1,Math.max(0,(now-sess.pStart)/(sess.pEnd-sess.pStart)));
     $('phases').classList.add('live');phs.forEach((el,i)=>{const w=i<sess.phase?100:i===sess.phase?p*100:0;el.firstElementChild.firstElementChild.style.width=w+'%';el.classList.toggle('cur',i===sess.phase);});
@@ -628,7 +657,7 @@ function renderStage(){
     pill=(paused?'Paused · ':'')+target;
   }else if(mode==='listen'){eyebrow=paused?'Paused':'Listening freely';target=n+' sound'+(n===1?'':'s')+' playing';hint='Move sounds on the map and set their levels until each one is easy to tell apart.';pill=paused?'Paused':'Listening';}
   else if(mode==='done'){eyebrow='Session complete';target='Well done';hint='Start again whenever you like. Your sounds and positions are kept.';}
-  else{eyebrow='Ready · '+tot+' min';target=n+' sound'+(n===1?'':'s')+' around you';hint='Hold one sound, switch between sounds, then take in all of them together. A voice names each sound.';}
+  else{eyebrow='Ready · '+tot+' min';target=n+' sound'+(n===1?'':'s')+' around you';hint=(st.intro?'Meet each sound, then hold one, switch between them, and take in all of them together.':'Hold one sound, switch between sounds, then take in all of them together.')+' A voice names each sound.';}
   $('eyebrow').textContent=eyebrow;$('target').textContent=target;$('hint').textContent=hint;$('clock').textContent=clock;
   const showPill=(running()||loading)&&st.tab!=='train';$('now').hidden=!showPill;
   if(showPill){$('nowT').textContent=pill;$('nowC').textContent=clock;}
@@ -729,10 +758,10 @@ function renderCards(){
 }
 function renderSettings(){
   const set=(id,v)=>{$(id).value=v;};
-  set('dur0',st.dur[0]);set('dur1',st.dur[1]);set('dur2',st.dur[2]);set('dwell',st.dwell);set('fast',st.fast);set('room',st.room);set('master',st.master);set('voiceVol',st.voiceVol);$('voice').checked=!!st.voice;
+  set('dur0',st.dur[0]);set('dur1',st.dur[1]);set('dur2',st.dur[2]);set('dwell',st.dwell);set('fast',st.fast);set('room',st.room);set('master',st.master);set('voiceVol',st.voiceVol);$('voice').checked=!!st.voice;set('introSec',st.introSec);$('intro').checked=!!st.intro;$('introSec').disabled=!st.intro;
   const m=v=>v?v+' min':'skip';
   $('oDur0').textContent=m(st.dur[0]);$('oDur1').textContent=m(st.dur[1]);$('oDur2').textContent=m(st.dur[2]);
-  $('oDwell').textContent=st.dwell+' s';$('oFast').textContent='every '+st.fast+' s';$('oRoom').textContent=st.room+'%';$('oMaster').textContent=st.master+'%';$('oVoiceVol').textContent=st.voiceVol+'%';
+  $('oDwell').textContent=st.dwell+' s';$('oFast').textContent='every '+st.fast+' s';$('oRoom').textContent=st.room+'%';$('oMaster').textContent=st.master+'%';$('oVoiceVol').textContent=st.voiceVol+'%';$('oIntroSec').textContent=st.introSec+' s';
 }
 function renderAll(){renderStage();renderButtons();renderTargets();}
 
@@ -746,10 +775,11 @@ $('bStart').addEventListener('click',startSession);
 $('bListen').addEventListener('click',startListen);
 $('bStop').addEventListener('click',stopAll);
 $('bPause').addEventListener('click',togglePause);
-[['dur0',v=>st.dur[0]=v],['dur1',v=>st.dur[1]=v],['dur2',v=>st.dur[2]=v],['dwell',v=>st.dwell=v],['fast',v=>st.fast=v],['room',v=>st.room=v],['master',v=>st.master=v],['voiceVol',v=>st.voiceVol=v]]
+[['dur0',v=>st.dur[0]=v],['dur1',v=>st.dur[1]=v],['dur2',v=>st.dur[2]=v],['dwell',v=>st.dwell=v],['fast',v=>st.fast=v],['room',v=>st.room=v],['master',v=>st.master=v],['voiceVol',v=>st.voiceVol=v],['introSec',v=>st.introSec=v]]
   .forEach(([id,fn])=>$(id).addEventListener('input',e=>{fn(+e.target.value);save();renderSettings();renderStage();
     if(ctx){setP(revOut.gain,st.room/100*.9,false,.1);applyVoiceVol();if(running()&&!loading)setP(master.gain,masterGain(),false,.1);}}));
 $('voice').addEventListener('change',e=>{st.voice=e.target.checked;save();if(!st.voice)hush();});
+$('intro').addEventListener('change',e=>{st.intro=e.target.checked;save();renderSettings();renderStage();});
 $('bTest').addEventListener('click',async()=>{
   initAudio();const res=ctx.resume();try{await res;}catch(e){}
   try{await loadSound('voice');}catch(e){toast('The voice recording could not be loaded.');return;}
