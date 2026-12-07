@@ -1,6 +1,6 @@
 # Attention Training
 
-Attention training technique (ATT) as an installable web app: 88 sounds in 10 themes, 17 presets (including The Unknown, Zen garden, Primitive forest, Dark spaceship and Zone X), sounds placed in space around you, with spoken cues.
+Attention training technique (ATT) as an installable web app: 96 sounds in 11 themes, 19 presets (including The Unknown, Zen garden, Primitive forest, Dark spaceship and Zone X), sounds placed in space around you, with spoken cues.
 
 **App:** https://nonalphanumeric.github.io/attention-training/
 
