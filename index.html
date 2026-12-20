@@ -8,197 +8,211 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Attention">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b0c0d">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f1e7d0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120d" media="(prefers-color-scheme: dark)">
+
 <title>Attention Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
-/* Direction: an ancient instrument recovered intact. Basalt, carved bone-white capitals, verdigris bronze.
-   Layout idea: the Train view is an engraved astrolabe; everything else is cut from flat slabs and hairlines. Single dark world, by choice. */
+/* Direction: an inscribed instrument from a forgotten order. Iron-gall ink on parchment, asemic script hanging like roots,
+   a broken ring for a gate. Night variant: pale ink on dark paper. Layout: Train is the dial; the rest are ruled pages. */
 :root{
-  --basalt:#0b0c0d; --stone:#131517; --stone-2:#1a1d20; --line:#272b2f; --line-2:#3a3f44;
-  --bone:#e4ddcd; --muted:#8e897e; --faint:#5d5a53;
-  --verd:#7fa898; --verd-deep:#2c4640;
-  --easy:#8fb79f; --medium:#c7a35f; --hard:#c4735e;
-  --display:"Forum","Trajan Pro","Cormorant Garamond",Georgia,serif;
-  --body:"Jost","Futura","Avenir Next",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --tabh:64px;
-  color-scheme:dark;
+  --paper:#f1e7d0; --paper-2:#e8dbbd; --ink:#1d1812; --ink-2:#4b4034; --faded:#857761; --rule:#d2c19f; --rule-2:#b9a57f;
+  --blood:#7b2a1b; --blood-soft:rgba(123,42,27,.10);
+  --display:"IM Fell English","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --caps:"IM Fell English SC","IM Fell English","Iowan Old Style",Georgia,serif;
+  --body:"Spectral","Iowan Old Style",Georgia,serif;
+  --tabh:64px; --grain-blend:multiply; --grain-op:.38; --vignette:rgba(96,64,24,.16);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15120d; --paper-2:#1d1913; --ink:#e7dcc3; --ink-2:#c3b598; --faded:#8a7e68; --rule:#352d22; --rule-2:#4d4231;
+    --blood:#c9684f; --blood-soft:rgba(201,104,79,.12); --grain-blend:screen; --grain-op:.07; --vignette:rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15120d; --paper-2:#1d1913; --ink:#e7dcc3; --ink-2:#c3b598; --faded:#8a7e68; --rule:#352d22; --rule-2:#4d4231;
+  --blood:#c9684f; --blood-soft:rgba(201,104,79,.12); --grain-blend:screen; --grain-op:.07; --vignette:rgba(0,0,0,.45); color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--basalt);color:var(--bone);font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
-  background-image:radial-gradient(120% 70% at 50% -10%,#1b1f22 0%,rgba(11,12,13,0) 60%);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;mix-blend-mode:screen;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.top,main,.tabbar,#toast{position:relative;z-index:1}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:400;font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain-op);mix-blend-mode:var(--grain-blend);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(130% 95% at 50% 40%,transparent 55%,var(--vignette) 100%)}
+.top,.ornament,main,.tabbar,#toast{position:relative;z-index:1}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
-h2{font-family:var(--display);font-size:1.3rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.2}
-h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--verd);font-weight:500}
+h2{font-family:var(--display);font-size:1.55rem;line-height:1.15;letter-spacing:.01em}
+h3{font-family:var(--caps);font-size:.95rem;letter-spacing:.12em;color:var(--faded)}
 
-/* controls: cut slabs, no rounding */
-.btn{border:1px solid var(--line-2);background:transparent;border-radius:0;padding:11px 20px;min-height:46px;
-  font-family:var(--body);font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:border-color .2s,background .2s,color .2s}
-.btn:hover{border-color:var(--verd)}
-.btn.primary{background:var(--bone);border-color:var(--bone);color:var(--basalt)}
-.btn.primary:hover{background:#f2ecdf}
-.btn.quiet{color:var(--bone)}
-.btn.small{min-height:38px;padding:7px 14px;font-size:.7rem}
-.btn:focus-visible,.tabbar button:focus-visible,.chip:focus-visible,.dotg:focus-visible,input:focus-visible,.icon:focus-visible,.nowpill:focus-visible,.x:focus-visible{outline:1px solid var(--verd);outline-offset:3px}
+/* controls */
+.btn{border:1px solid var(--ink);background:transparent;border-radius:0;padding:10px 20px;min-height:46px;color:var(--ink);
+  font-family:var(--caps);font-size:1rem;letter-spacing:.08em;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--blood-soft)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--ink-2)}
+.btn.quiet{border-color:var(--rule-2)}
+.btn.quiet:hover{border-color:var(--ink)}
+.btn.small{min-height:38px;padding:6px 14px;font-size:.92rem}
+.btn:focus-visible,.tabbar button:focus-visible,.chip:focus-visible,.dotg:focus-visible,input:focus-visible,.icon:focus-visible,.nowpill:focus-visible,.x:focus-visible{outline:1.5px solid var(--blood);outline-offset:3px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line-2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;margin-top:-10px;background:var(--bone);border:0;border-radius:0}
-input[type=range]::-moz-range-track{height:1px;background:var(--line-2)}
-input[type=range]::-moz-range-progress{height:1px;background:var(--verd)}
-input[type=range]::-moz-range-thumb{width:10px;height:20px;background:var(--bone);border:0;border-radius:0}
-input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--verd)}
-input.sw{appearance:none;-webkit-appearance:none;width:44px;height:24px;border:1px solid var(--line-2);border-radius:0;background:transparent;position:relative;margin:0;cursor:pointer;flex:none;transition:border-color .2s}
-input.sw::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;background:var(--faint);transition:transform .2s,background .2s}
-input.sw:checked{border-color:var(--verd)}
-input.sw:checked::after{transform:translateX(20px);background:var(--verd)}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--ink-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:20px;margin-top:-10px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-moz-range-track{height:1px;background:var(--ink-2)}
+input[type=range]::-moz-range-thumb{width:8px;height:20px;background:var(--ink);border:0;border-radius:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--blood)}
 input[type=range]:disabled{opacity:.35;cursor:default}
-.icon{width:40px;height:40px;border-radius:0;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;padding:0;flex:none;color:var(--bone)}
+input.sw{appearance:none;-webkit-appearance:none;width:44px;height:24px;border:1px solid var(--rule-2);border-radius:0;background:transparent;position:relative;margin:0;cursor:pointer;flex:none;transition:border-color .2s}
+input.sw::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;background:var(--rule-2);transition:transform .2s,background .2s}
+input.sw:checked{border-color:var(--ink)}
+input.sw:checked::after{transform:translateX(20px);background:var(--ink)}
+.icon{width:40px;height:40px;border-radius:0;border:1px solid var(--rule-2);background:transparent;display:grid;place-items:center;padding:0;flex:none;color:var(--ink)}
 .icon svg{width:13px;height:13px;fill:currentColor}
-.icon.playing{background:var(--verd);border-color:var(--verd);color:var(--basalt)}
+.icon.playing{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sig{width:15px;height:21px;flex:none;fill:var(--ink);display:block}
+.off .sig{fill:var(--faded)}
 
-/* header */
-.top{max-width:1120px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 12px calc(18px + env(safe-area-inset-left));display:flex;align-items:center;gap:12px;min-height:58px}
-.top h1{font-family:var(--display);font-size:1rem;letter-spacing:.38em;text-transform:uppercase;white-space:nowrap}
-.nowpill{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--stone);border-radius:0;padding:6px 10px;min-width:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+/* header and hanging script */
+.top{max-width:1120px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 0 calc(18px + env(safe-area-inset-left));display:flex;align-items:flex-end;gap:12px;min-height:50px}
+.top h1{font-family:var(--display);font-size:1.4rem;letter-spacing:.02em;white-space:nowrap;line-height:1}
+.ornament{max-width:1120px;margin:0 auto;padding:0 calc(18px + env(safe-area-inset-right)) 0 calc(18px + env(safe-area-inset-left));height:58px;overflow:hidden}
+.ornament svg{display:block;width:100%;height:58px;fill:var(--ink);overflow:visible}
+.ornament .faint{opacity:.55}
+.nowpill{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--ink);background:var(--paper);border-radius:0;padding:5px 10px;min-width:0;font-family:var(--caps);font-size:.9rem;letter-spacing:.06em}
 .nowpill .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:520px){.top h1{font-size:.84rem;letter-spacing:.2em}.nowpill{max-width:58%}.ph-name{letter-spacing:.1em;font-size:.58rem}.phases{gap:8px}.phases.live .ph:not(.cur) .ph-name .w,.phases:not(.live) .ph:not(:first-child) .ph-name .w{display:none}}
-.nowpill .c{font-variant-numeric:tabular-nums;color:var(--muted)}
-.nowpill .live{width:7px;height:7px;background:var(--verd);transform:rotate(45deg);flex:none;animation:glow 3s ease-in-out infinite}
-@keyframes glow{50%{opacity:.35}}
+.nowpill .c{font-family:var(--body);font-variant-numeric:tabular-nums;color:var(--faded)}
+.nowpill .live{width:9px;height:9px;border:1.5px solid var(--blood);border-radius:50%;flex:none;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.3}}
+@media (max-width:520px){.top h1{font-size:1.15rem}.nowpill{max-width:58%;font-size:.82rem}.ornament,.ornament svg{height:46px}}
 
 /* tabs */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(11,12,13,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.tabbar button{flex:1;display:grid;justify-items:center;align-content:center;gap:5px;height:var(--tabh);border:0;background:none;color:var(--faint);font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;position:relative;transition:color .2s}
-.tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:square}
-.tabbar button[aria-selected="true"]{color:var(--bone)}
-.tabbar button[aria-selected="true"]::before{content:"";position:absolute;top:-1px;left:32%;right:32%;height:1px;background:var(--verd);box-shadow:0 0 12px var(--verd)}
-.tabbar .badge{position:absolute;top:9px;left:calc(50% + 9px);min-width:17px;height:15px;background:var(--verd-deep);color:var(--bone);font-size:.6rem;letter-spacing:0;display:grid;place-items:center;padding:0 4px;font-variant-numeric:tabular-nums}
-main{max-width:1120px;margin:0 auto;padding:10px calc(18px + env(safe-area-inset-right)) calc(var(--tabh) + 36px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--rule-2);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.tabbar button{flex:1;display:grid;justify-items:center;align-content:center;gap:4px;height:var(--tabh);border:0;background:none;color:var(--faded);font-family:var(--caps);font-size:.82rem;letter-spacing:.08em;position:relative;transition:color .2s}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tabbar svg .f{fill:currentColor;stroke:none}
+.tabbar button[aria-selected="true"]{color:var(--ink)}
+.tabbar button[aria-selected="true"]::before{content:"";position:absolute;top:-1px;left:34%;right:34%;height:2px;background:var(--ink)}
+.tabbar .badge{position:absolute;top:8px;left:calc(50% + 10px);min-width:17px;height:16px;border:1px solid var(--ink-2);color:var(--ink);background:var(--paper);font-family:var(--body);font-size:.66rem;display:grid;place-items:center;padding:0 4px;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:0 auto;padding:6px calc(18px + env(safe-area-inset-right)) calc(var(--tabh) + 36px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
 @media (min-width:880px){
-  .tabbar{position:sticky;top:0;bottom:auto;justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:0 18px;background:rgba(11,12,13,.5)}
-  .tabbar button{flex:0 0 auto;display:flex;gap:10px;height:50px;padding:0 22px;font-size:.68rem}
-  .tabbar svg{width:16px;height:16px}
+  .tabbar{position:sticky;top:0;bottom:auto;justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--rule-2);padding:0 18px}
+  .tabbar button{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:50px;padding:0 22px;font-size:.95rem}
+  .tabbar svg{width:18px;height:18px}
   .tabbar button[aria-selected="true"]::before{top:auto;bottom:-1px;left:18px;right:18px}
   .tabbar .badge{position:static}
-  main{padding-top:34px;padding-bottom:64px}
+  main{padding-top:30px;padding-bottom:64px}
 }
 .panel{display:grid;gap:26px}
 .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sechead .meta{font-family:var(--mono);color:var(--muted);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
-.lede{margin:8px 0 0;color:var(--muted);max-width:60ch;font-weight:300}
+.sechead .meta{font-family:var(--caps);color:var(--faded);font-size:.9rem;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.lede{margin:8px 0 0;color:var(--ink-2);max-width:60ch;font-weight:300}
 
 /* train */
-.train{display:grid;gap:26px}
-@media (min-width:880px){.train{grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:start;gap:48px}.train .mapwrap{grid-column:2;grid-row:1 / span 2}}
-.stage{display:grid;gap:18px}
+.train{display:grid;gap:24px}
+@media (min-width:880px){.train{grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:start;gap:48px}.train .mapwrap{grid-column:2;grid-row:1 / span 2}}
+.stage{display:grid;gap:16px}
 .phases{display:flex;gap:10px}
-.ph{min-width:0;display:grid;gap:7px}
-.ph-bar{height:1px;background:var(--line-2);overflow:visible;position:relative}
-.ph-bar i{display:block;height:1px;width:0;background:var(--bone)}
-.ph.cur .ph-bar i{background:var(--verd);box-shadow:0 0 8px var(--verd)}
-.ph-name{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph.cur .ph-name{color:var(--bone)}
-.eyebrow{margin:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--verd)}
-.target{margin:10px 0 10px;font-family:var(--display);font-size:clamp(2.3rem,10.5vw,3.9rem);line-height:.98;letter-spacing:.07em;text-transform:uppercase;text-wrap:balance}
-.hint{margin:0;color:var(--muted);max-width:44ch;min-height:3em;font-weight:300}
+.ph{min-width:0;display:grid;gap:6px}
+.ph-bar{height:1px;background:var(--rule-2);overflow:visible;position:relative}
+.ph-bar i{display:block;height:2px;margin-top:-.5px;width:0;background:var(--ink)}
+.ph.cur .ph-bar i{background:var(--blood)}
+.ph-name{font-family:var(--caps);font-size:.82rem;letter-spacing:.08em;color:var(--faded);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph.cur .ph-name{color:var(--ink)}
+@media (max-width:520px){.phases.live .ph:not(.cur) .ph-name .w,.phases:not(.live) .ph:not(:first-child) .ph-name .w{display:none}}
+.eyebrow{margin:0;font-family:var(--caps);font-size:.95rem;letter-spacing:.1em;color:var(--blood)}
+.target{margin:6px 0 10px;font-family:var(--display);font-size:clamp(2.5rem,11.5vw,4.1rem);line-height:.98;letter-spacing:.005em;text-wrap:balance}
+.hint{margin:0;color:var(--ink-2);max-width:44ch;min-height:3em;font-weight:300;font-style:italic}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.clock{margin-left:auto;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.25rem;letter-spacing:.06em;color:var(--bone)}
-.mapwrap{display:grid;gap:12px}
+.clock{margin-left:auto;font-family:var(--body);font-variant-numeric:tabular-nums;font-size:1.35rem;letter-spacing:.02em}
+.mapwrap{display:grid;gap:10px}
 #map{width:100%;max-width:540px;margin:0 auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible}
-.disc{fill:url(#stoneGrad)}
-.ring{fill:none;stroke:var(--line-2);stroke-width:.4}
-.ring.inner{stroke-dasharray:.6 2.2}
-.ring.rim{stroke:var(--faint);stroke-width:.6}
-.axis{stroke:var(--line-2);stroke-width:.3;stroke-dasharray:.6 3}
-.tick{stroke:var(--faint);stroke-width:.35}
-.tick.major{stroke:var(--muted);stroke-width:.6}
-.numeral{fill:var(--faint);font-family:var(--display);font-size:5px;text-anchor:middle;dominant-baseline:central;letter-spacing:.05em}
-.maplabel{fill:var(--muted);font-size:4.2px;font-family:var(--mono);text-anchor:middle;letter-spacing:.42em;text-transform:uppercase}
-#dial{transform-box:fill-box;transform-origin:center}
-body.running #dial{animation:turn 360s linear infinite}
+.gate{fill:var(--ink)}
+.ring{fill:none;stroke:var(--rule-2);stroke-width:.45}
+.ring.inner{stroke-dasharray:.5 2.4}
+.axis{stroke:var(--rule-2);stroke-width:.35;stroke-dasharray:.5 3.2}
+#dial{transform-box:fill-box;transform-origin:center;fill:var(--ink)}
+#dial .ins{fill:var(--faded)}
+body.running #dial{animation:turn 420s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
-.head{fill:var(--bone)}
+.maplabel{fill:var(--faded);font-size:5.2px;font-family:var(--caps);text-anchor:middle;letter-spacing:.14em}
+.head{fill:var(--ink)}
 .dotg{cursor:grab;outline:none}
-.dotg .core{fill:var(--bone);stroke:var(--basalt);stroke-width:1.2}
-.dotg .halo{fill:none;stroke:var(--verd);stroke-width:.7;opacity:0}
-.dotg text{fill:var(--bone);font-size:4.4px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;text-anchor:middle;paint-order:stroke;stroke:var(--basalt);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}
-.dotg.on-target .core{fill:var(--verd)}
-.dotg.on-target text{fill:var(--verd)}
-.dotg.on-target .halo{opacity:1;animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.dotg.dragging .core{fill:var(--verd)}
-@keyframes breathe{0%,100%{transform:scale(.75);opacity:.9}50%{transform:scale(1.35);opacity:.15}}
-.maphint{margin:0;color:var(--faint);font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.7}
+.dotg .core{fill:var(--ink)}
+.dotg .halo{fill:none;stroke:var(--blood);stroke-width:.7;opacity:0}
+.dotg text{fill:var(--ink-2);font-size:4.8px;font-family:var(--caps);letter-spacing:.06em;text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:2.4px;stroke-linejoin:round;pointer-events:none}
+.dotg.on-target .core{fill:var(--blood)}
+.dotg.on-target text{fill:var(--blood)}
+.dotg.on-target .halo{opacity:1;animation:breathe 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dotg.dragging .core{fill:var(--blood)}
+@keyframes breathe{0%,100%{transform:scale(.8);opacity:.9}50%{transform:scale(1.35);opacity:.12}}
+.maphint{margin:0;color:var(--faded);font-size:.86rem;font-style:italic;text-align:center;font-weight:300}
 .mix{display:grid;gap:12px}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.mixrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,42%) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.sname{display:block;font-weight:400;font-size:1rem;letter-spacing:.02em}
-.skind{display:block;color:var(--faint);font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
-.x{width:36px;height:36px;border:1px solid transparent;border-radius:0;background:transparent;color:var(--faint);font-size:1.2rem;line-height:1;display:grid;place-items:center}
-.x:hover{color:var(--bone);border-color:var(--line-2)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.mixrow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(90px,40%) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.sname{display:block;font-family:var(--display);font-size:1.1rem;line-height:1.2}
+.skind{display:block;color:var(--faded);font-size:.84rem;font-style:italic;font-weight:300}
+.x{width:36px;height:36px;border:1px solid transparent;border-radius:0;background:transparent;color:var(--faded);font-size:1.3rem;line-height:1;display:grid;place-items:center}
+.x:hover{color:var(--blood);border-color:var(--rule-2)}
 .mix .foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.empty{color:var(--faint);padding:16px 0;margin:0;font-weight:300}
+.empty{color:var(--faded);padding:16px 0;margin:0;font-style:italic;font-weight:300}
 
 /* library */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line-2);background:transparent;border-radius:0;padding:8px 13px;min-height:38px;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--muted);transition:all .2s}
-.chip:hover{border-color:var(--verd);color:var(--bone)}
-.chip[aria-pressed="true"]{background:var(--bone);border-color:var(--bone);color:var(--basalt)}
-.chip .n{margin-left:7px;opacity:.6;font-variant-numeric:tabular-nums}
+.chip{flex:none;border:1px solid var(--rule-2);background:transparent;border-radius:0;padding:7px 13px;min-height:38px;font-family:var(--caps);font-size:.92rem;letter-spacing:.05em;white-space:nowrap;color:var(--ink-2);transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip .n{margin-left:7px;opacity:.6;font-family:var(--body);font-size:.8rem;font-variant-numeric:tabular-nums}
 .theme{display:grid;gap:8px}
-.librow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.librow.off .sname{color:var(--muted)}
+.librow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.librow.off .sname{color:var(--ink-2)}
 @media (min-width:880px){.libgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:30px;align-items:start}}
 
-/* presets: slabs */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.card{background:linear-gradient(180deg,var(--stone-2),var(--stone));border:1px solid var(--line);border-radius:0;padding:18px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 16px;align-content:start;position:relative}
-.card::after{content:"";position:absolute;inset:4px;border:1px solid rgba(228,221,205,.035);pointer-events:none}
-.card.inuse{border-color:var(--verd-deep);box-shadow:inset 0 1px 0 var(--verd)}
-.card svg{grid-row:1 / span 3;width:76px;height:76px}
-.card .mini-ring{fill:none;stroke:var(--line-2);stroke-width:3}
-.card .mini-rim{fill:none;stroke:var(--faint);stroke-width:4;stroke-dasharray:3 9}
-.card .mini-dot{fill:var(--bone)}
-.card.inuse .mini-dot{fill:var(--verd)}
-.card .mini-head{fill:var(--muted)}
-.card h4{font-family:var(--display);font-size:1.18rem;line-height:1.15;letter-spacing:.08em;text-transform:uppercase}
-.lvl{font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase}
-.lvl.Easy{color:var(--easy)}.lvl.Medium{color:var(--medium)}.lvl.Hard{color:var(--hard)}.lvl.Yours{color:var(--muted)}
-.card p{margin:0;color:var(--muted);font-size:.9rem;font-weight:300;grid-column:2}
-.card .names{grid-column:1 / -1;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);line-height:1.9}
+/* presets: ruled leaves */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.card{background:transparent;border:1px solid var(--rule-2);border-radius:0;padding:18px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:6px 16px;align-content:start;position:relative}
+.card.inuse{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--blood)}
+.card > svg.mini{grid-row:1 / span 3;width:80px;height:80px}
+.mini .mini-ring{fill:none;stroke:var(--rule-2);stroke-width:2.2;stroke-dasharray:2 7}
+.mini .mini-gate{fill:var(--ink-2)}
+.mini .mini-dot{fill:var(--ink)}
+.card.inuse .mini .mini-dot{fill:var(--blood)}
+.mini .mini-head{fill:var(--faded)}
+.card h4{font-family:var(--display);font-size:1.35rem;line-height:1.1}
+.lvl{display:flex;align-items:center;gap:7px;font-family:var(--caps);font-size:.88rem;letter-spacing:.08em;color:var(--ink-2)}
+.lvl svg{width:auto;height:13px;fill:var(--ink)}
+.lvl.Hard svg{fill:var(--blood)}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem;font-weight:300;grid-column:2}
+.card .names{grid-column:1 / -1;margin:12px 0 0;padding-top:11px;border-top:1px solid var(--rule);font-family:var(--caps);font-size:.86rem;letter-spacing:.04em;color:var(--ink);line-height:1.7}
 .card .acts{grid-column:1 / -1;display:flex;gap:8px;margin-top:12px;align-items:center}
-.card .acts .state{font-family:var(--mono);color:var(--verd);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase}
+.card .acts .state{font-family:var(--caps);color:var(--blood);font-size:.92rem;letter-spacing:.08em}
 .savebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.savebox input{flex:1 1 220px;min-height:46px;border:1px solid var(--line-2);border-radius:0;padding:8px 14px;font:inherit;font-weight:300;background:var(--stone);color:var(--bone)}
-.savebox input::placeholder{color:var(--faint)}
+.savebox input{flex:1 1 220px;min-height:46px;border:1px solid var(--rule-2);border-radius:0;padding:8px 14px;font:inherit;font-weight:300;background:transparent;color:var(--ink)}
+.savebox input::placeholder{color:var(--faded);font-style:italic}
 
 /* options */
 .groups{display:grid;gap:34px}
 @media (min-width:880px){.groups{grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}}
-.set{border-top:1px solid var(--line);margin-top:12px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,40%);gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.row label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:400}
-.row output{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.set{border-top:1px solid var(--rule);margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,40%);gap:6px 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.row label{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row output{font-family:var(--body);color:var(--faded);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.86rem;font-style:italic}
 .row.tog{grid-template-columns:minmax(0,1fr) auto}
 .tools{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
-.credits{color:var(--faint);font-size:.84rem;font-weight:300}
-.credits h2{color:var(--muted)}
+.credits{color:var(--faded);font-size:.86rem;font-weight:300}
+.credits h2{color:var(--ink-2)}
 .credits p{margin:8px 0}
 .credits ul{margin:8px 0;padding-left:18px}
-.credits a{color:var(--muted)}
+.credits a{color:var(--ink-2)}
 
 /* toast */
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));z-index:30;background:var(--bone);color:var(--basalt);padding:11px 18px;border-radius:0;font-weight:400;font-size:.9rem;width:max-content;max-width:min(420px,calc(100% - 36px));text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:0;font-size:.95rem;width:max-content;max-width:min(420px,calc(100% - 36px));text-align:center;box-shadow:0 10px 40px rgba(40,25,10,.25)}
 @media (min-width:880px){#toast{bottom:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -208,12 +222,13 @@ body.running #dial{animation:turn 360s linear infinite}
   <h1>Attention Training</h1>
   <button class="nowpill" id="now" hidden aria-label="Back to training"><span class="live"></span><span class="t" id="nowT"></span><span class="c" id="nowC"></span></button>
 </header>
+<div class="ornament" aria-hidden="true"><svg id="orn"></svg></div>
 
 <nav class="tabbar" role="tablist" aria-label="Sections">
-  <button role="tab" id="tb-train" data-tab="train" aria-controls="p-train"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg>Train</button>
-  <button role="tab" id="tb-sounds" data-tab="sounds" aria-controls="p-sounds"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg>Sounds<span class="badge" id="badge"></span></button>
-  <button role="tab" id="tb-presets" data-tab="presets" aria-controls="p-presets"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M16.5 13l3.5 3.5-3.5 3.5-3.5-3.5z"/></svg>Presets</button>
-  <button role="tab" id="tb-setup" data-tab="setup" aria-controls="p-setup"><svg viewBox="0 0 24 24"><path d="M3 7h11M19 7h2M3 17h4M12 17h9"/><rect x="14" y="5" width="4" height="4"/><rect x="7" y="15" width="4" height="4"/></svg>Options</button>
+  <button role="tab" id="tb-train" data-tab="train" aria-controls="p-train"><svg viewBox="0 0 24 24"><path d="M6.2 18.6A8.6 8.6 0 1 1 19.4 7.6"/><path class="f" d="M15.6 2.6c3.9 1.6 6.4 5 6.4 9.2 0 2.6-1 5-2.8 6.8 1-1.8 1.4-3.9 1.2-6-.3-4-2.2-7.3-4.8-10z"/><circle cx="12" cy="12" r="1.6"/></svg>Train</button>
+  <button role="tab" id="tb-sounds" data-tab="sounds" aria-controls="p-sounds"><svg viewBox="0 0 24 24"><path d="M10 2.5c1.6-.6 2.6.3 2.2 1.6M12 3.6v5.2"/><path d="M9 11h6M12 11v4.6"/><circle cx="14.6" cy="15.4" r="1.4"/><path d="M12 18.6v3"/></svg>Sounds<span class="badge" id="badge"></span></button>
+  <button role="tab" id="tb-presets" data-tab="presets" aria-controls="p-presets"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.6"/><path d="M15.5 3.5v6M14 5.5h4"/><path d="M4.5 15h4v5"/><circle cx="17.5" cy="17.5" r="1.3" class="f"/><path d="M15 21c1.6-1 3.6-1 5 0"/></svg>Presets</button>
+  <button role="tab" id="tb-setup" data-tab="setup" aria-controls="p-setup"><svg viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/><circle cx="15" cy="6.5" r="1.9" class="f"/><circle cx="8" cy="12" r="1.9" class="f"/><circle cx="17" cy="17.5" r="1.9" class="f"/></svg>Options</button>
 </nav>
 
 <main>
@@ -241,15 +256,14 @@ body.running #dial{animation:turn 360s linear infinite}
       </div>
 
       <div class="mapwrap">
-        <svg id="map" viewBox="-112 -112 224 224" role="group" aria-label="Sound positions around you">
-          <defs><radialGradient id="stoneGrad" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#1d2124"/><stop offset=".7" stop-color="#141618"/><stop offset="1" stop-color="#0f1112"/></radialGradient></defs>
-          <circle class="disc" r="100"/>
+        <svg id="map" viewBox="-116 -116 232 232" role="group" aria-label="Sound positions around you">
           <g id="dial"></g>
-          <circle class="ring inner" r="34"/><circle class="ring inner" r="67"/><circle class="ring" r="88"/><circle class="ring rim" r="100"/>
-          <line class="axis" x1="-88" x2="88" y1="0" y2="0"/><line class="axis" y1="-88" y2="88" x1="0" x2="0"/>
-          <text class="maplabel" y="-104">Front</text><text class="maplabel" y="108.5">Behind</text>
-          <text class="maplabel" x="-106" y="1.5" transform="rotate(-90 -106 0)">Left</text>
-          <text class="maplabel" x="106" y="1.5" transform="rotate(90 106 0)">Right</text>
+          <path class="gate" id="gate"/>
+          <circle class="ring inner" r="34"/><circle class="ring inner" r="67"/>
+          <line class="axis" x1="-86" x2="86" y1="0" y2="0"/><line class="axis" y1="-86" y2="86" x1="0" x2="0"/>
+          <text class="maplabel" y="-108">Ahead</text><text class="maplabel" y="112.5">Behind</text>
+          <text class="maplabel" x="-110" y="1.5" transform="rotate(-90 -110 0)">Left</text>
+          <text class="maplabel" x="110" y="1.5" transform="rotate(90 110 0)">Right</text>
           <g class="head"><path d="M0-9.5 3-6h-6z"/><circle r="6.2"/><rect x="-7.6" y="-2.2" width="1.8" height="4.4" rx=".9"/><rect x="5.8" y="-2.2" width="1.8" height="4.4" rx=".9"/></g>
           <g id="dots"></g>
         </svg>
@@ -338,7 +352,7 @@ body.running #dial{animation:turn 360s linear infinite}
           <li>Underwater rumble (Monolith): Tim Verberne; leaves rustling: Stek59; cave drips: SFX Producer. CC0, via <a href="https://github.com/mateusfg7/Noisekun">Noisekun</a></li>
           <li>Rain on a roof (Threshold): RobinDavidsen; night insects (The shimmer): sengjinn. CC0, via <a href="https://github.com/Gary06868/QuietField">QuietField</a></li>
           <li>Bell (Beacon) and chime (Crystal trees): from the <a href="https://github.com/jenius-apps/ambie">Ambie</a> app, MIT</li>
-          <li>Frame drum, log drum, congas, bongos, shakers, claps, didgeridoo, ocarina, balafon, grand piano, bass drum, ocean drum and tubular bells: real instruments from the <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a>, CC0, played as rhythms and calls</li>
+          <li>Frame drum, log drum, congas, bongos, shakers, claps, didgeridoo, ocarina, balafon, grand piano, bass drum, ocean drum, tubular bells, gong, bell tree, Nepalese hand bells, pipe organ and timpani: real instruments from the <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a>, CC0, played as rhythms and calls</li>
           <li>Voice fragments: a singer from the <a href="https://github.com/interactiveaudiolab/vocalset_demo">VocalSet</a> dataset (J. Wilkins et al.), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
           <li>Breathing, creaking wood, clicks, helicopter, footsteps, insect wings and pouring water: the <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> dataset by K. J. Piczak, <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC</a></li>
           <li>Zone X bends three of these recordings (birds, insects, wind) with pitch and phasing effects</li>
@@ -352,11 +366,105 @@ body.running #dial{animation:turn 360s linear infinite}
 <div id="toast" role="status" hidden></div>
 
 <script>
+/* Asemic glyph engine: deterministic brush-stroke glyphs, columns of script, broken rings.
+   Every glyph is built from tapered strokes (filled outlines), so it reads like ink, not like a font. */
+const Glyph=(function(){
+  function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function rng(seed){let a=seed>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  // Catmull-Rom densify
+  function dens(p,k){if(p.length<3){const o=[];for(let i=0;i<=k;i++){const t=i/k;o.push([p[0][0]+(p[1][0]-p[0][0])*t,p[0][1]+(p[1][1]-p[0][1])*t]);}return o;}
+    const o=[];for(let i=0;i<p.length-1;i++){const p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(p.length-1,i+2)];
+      for(let j=0;j<k;j++){const t=j/k,t2=t*t,t3=t2*t;o.push([0,1].map(d=>.5*((2*p1[d])+(-p0[d]+p2[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3)));}}
+    o.push(p[p.length-1]);return o;}
+  const f=v=>v.toFixed(2);
+  // a brush stroke: pressed start, swelling body, thin tail
+  function stroke(pts,w,r,prof){
+    const P=dens(pts,7),n=P.length,L=[],R=[];
+    for(let i=0;i<n;i++){
+      const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+      const t=i/(n-1);let k;
+      if(prof==='even')k=.55+.45*Math.sin(Math.PI*Math.min(1,t*1.1+.05));
+      else if(prof==='swell')k=Math.pow(Math.sin(Math.PI*t),.8)*.95+.05;
+      else k=(t<.1?.55+4.5*t:1)*(1-.8*Math.pow(t,1.7));
+      const ww=w*k*(.92+.16*r())/2;L.push([P[i][0]-ty*ww,P[i][1]+tx*ww]);R.push([P[i][0]+ty*ww,P[i][1]-tx*ww]);}
+    let d='M'+f(L[0][0])+' '+f(L[0][1]);for(let i=1;i<n;i++)d+='L'+f(L[i][0])+' '+f(L[i][1]);
+    for(let i=n-1;i>=0;i--)d+='L'+f(R[i][0])+' '+f(R[i][1]);return d+'Z';}
+  function blot(x,y,s,r){let d='';const n=9;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,rr=s*(.8+.35*r());d+=(i?'L':'M')+f(x+Math.cos(a)*rr)+' '+f(y+Math.sin(a)*rr*.9);}return d+'Z';}
+  function arcPts(cx,cy,rx,ry,a0,a1,n){const o=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}return o;}
+  // primitives inside a cell 10 wide x 14 tall
+  const P={
+    stem(r,x,y0,y1,w){const h=r()<.6?(r()<.5?-1:1):0,p=[];if(h)p.push([x+h*2.2,y0+.3],[x+h*.7,y0-.6]);p.push([x,y0+.4],[x+(r()-.5)*1.2,(y0+y1)/2],[x+(r()-.5)*.8,y1]);return [stroke(p,w,r)];},
+    ring(r,x,y,s,w){const a0=r()*6.28,gap=.5+r()*.9;return [stroke(arcPts(x,y,s,s*(.85+r()*.3),a0,a0+6.28-gap,10),w*.8,r,'even')];},
+    bar(r,x0,x1,y,w){return [stroke([[x0,y+(r()-.5)*.6],[(x0+x1)/2,y+(r()-.5)*.9],[x1,y+(r()-.5)*.6]],w*.9,r)];},
+    corner(r,x,y,d,w){return [stroke([[x,y],[x+d*1.8,y-.2],[x+d*3.2,y+.1],[x+d*3.1,y+2],[x+d*3.3,y+3.6]],w,r)];},
+    hook(r,x,y,d,w){return [stroke(arcPts(x+d*1.4,y,1.5,1.4,Math.PI,Math.PI*(d>0?2.15:-.15),7).concat([[x+d*2.9,y+2.6],[x+d*2.6,y+4]]),w,r)];},
+    wave(r,x,y,len,w){const p=[];for(let i=0;i<=6;i++)p.push([x+len*i/6,y+Math.sin(i/6*Math.PI*2.2+r())*.9]);return [stroke(p,w*.8,r,'even')];},
+    claw(r,x,y,w){return [stroke([[x,y],[x+1.6,y+2.2]],w,r),stroke([[x+1.9,y-.3],[x+3.5,y+1.9]],w,r)];},
+    dot(r,x,y,w){return [blot(x,y,w*.55,r)];},
+    tick(r,x,y,w){return [stroke([[x,y],[x+.4,y+1.6]],w*.9,r)];},
+    ringstem(r,x,y0,y1,w){const s=1.5+r()*.6,a0=-1.2+r()*.6;return [stroke(arcPts(x,y0+s,s,s,a0,a0+5.6,10),w*.85,r,'even'),stroke([[x+(r()-.5)*.6,y0+2*s+.2],[x+(r()-.5)*.8,(y0+y1)/2+1],[x,y1]],w*1.1,r)];},
+    twin(r,x,y0,y1,w){const g=2.4+r()*.8,yb=y0+1+r()*2;return [stroke([[x,y0],[x+(r()-.5)*.6,y1]],w,r),stroke([[x+g,y0+.6],[x+g+(r()-.5)*.6,y1-1.5*r()]],w,r),stroke([[x-.6,yb],[x+g+.7,yb+(r()-.5)*.8]],w*.85,r)];}
+  };
+  // one glyph from a seed: a spine (usually) and one to three attachments
+  function glyph(seed,w){
+    w=w||1.7;const r=rng(typeof seed==='string'?hash(seed):seed),out=[],mir=r()<.5;
+    const sx=[3,4.5,6.5][Math.floor(r()*3)],kindS=r();let spine=true,top=1.2,bot=12.8,strokes=0;
+    if(kindS<.18){out.push(...P.ringstem(r,sx,.6,12.8,w));strokes=2;}
+    else if(kindS<.3){out.push(...P.twin(r,sx-1.2,1.2,12.6,w));strokes=3;}
+    else if(kindS<.88){const y0=r()<.3?4:1.2,y1=r()<.25?9:12.8;out.push(...P.stem(r,sx,y0,y1,w*1.2));top=y0;bot=y1;strokes=1;}
+    else spine=false;
+    const n=(strokes>=2?1:2)+Math.floor(r()*2),used={};
+    for(let k=0;k<n;k++){
+      const kind=['ring','bar','corner','hook','wave','claw','dot','ring','corner','tick'][Math.floor(r()*10)];
+      const slot=Math.floor(r()*3);if(used[slot]&&kind!=='dot'&&kind!=='tick')continue;used[slot]=1;
+      const y=[2.8,7,11][slot],side=sx<5?1:-1,x=spine?sx+side*(1.2+r()*1.2):2+r()*4;
+      if(kind==='ring')out.push(...P.ring(r,x+side*.8,y,1.3+r()*.9,w));
+      else if(kind==='bar')out.push(...P.bar(r,Math.min(x,sx)-.5,Math.max(x,sx)+2.5*r(),y,w));
+      else if(kind==='corner')out.push(...P.corner(r,spine?sx:x-1.5,y-1,side,w));
+      else if(kind==='hook')out.push(...P.hook(r,spine?sx:x-1.4,y-1.6,side,w));
+      else if(kind==='wave')out.push(...P.wave(r,1.5+r()*1.5,y,5+r()*2,w));
+      else if(kind==='claw')out.push(...P.claw(r,x-1,y-1,w));
+      else if(kind==='dot')out.push(...P.dot(r,x+side*.6,y+(r()-.5)*2,w));
+      else out.push(...P.tick(r,x,y-.8,w));
+    }
+    if(out.length<3){const y=[2.8,7,11].find((v,i)=>!used[i])||7;out.push(...P.corner(r,spine?sx:3,y-1,sx<5?1:-1,w));}
+    let d=out.join('');
+    if(mir)d=d.replace(/([ML])(-?[\d.]+) /g,(m,c,x)=>c+f(10-parseFloat(x))+' ');
+    return {d,w:10,h:14};
+  }
+  // a hanging column of script, ending in a drip
+  function column(seed,n,opts){
+    opts=opts||{};const r=rng(typeof seed==='string'?hash(seed):seed);let d='',y=0;const s=opts.scale||1;
+    for(let i=0;i<n;i++){
+      if(r()<.12&&i>0){d+=[0,1,2].map(k=>blot(5,y+2+k*2.2,.45,r)).join('');y+=8;continue;}
+      const g=glyph(Math.floor(r()*1e9),opts.w);const dx=(r()-.5)*1.6;
+      d+=g.d.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g,(m,c,x,yy)=>c+f(parseFloat(x)+dx)+' '+f(parseFloat(yy)+y));y+=14+r()*3;
+    }
+    if(opts.drip!==false){const L=4+r()*7;d+=stroke([[5,y],[5+(r()-.5)*1.2,y+L*.6],[5.3,y+L]],1.3,r);if(r()<.5){d+=blot(5.3,y+L+2.2,.55,r);y+=3;}y+=L+2;}
+    return {d,w:10,h:y};
+  }
+  // a broken ring: a thin circle with a gap, and a heavy crescent on one side (the eclipse gate)
+  function brokenRing(r0,opt){
+    opt=opt||{};const r=rng(hash(opt.seed||'gate'));const gap0=opt.gapAt!=null?opt.gapAt:2.35,gap=opt.gap||.55;
+    let d=stroke(arcPts(0,0,r0,r0,gap0+gap/2,gap0+6.283-gap/2,90),opt.thin||1.6,r,'even');
+    const c0=opt.cresAt!=null?opt.cresAt:-1.9,cl=opt.cresLen||2.4;
+    d+=stroke(arcPts(0,0,r0+(opt.off||3.2),r0+(opt.off||3.2),c0,c0+cl,60),opt.heavy||9,r,'swell');
+    return d;
+  }
+  return {hash,rng,glyph,column,stroke,blot,brokenRing,arcPts};
+})();
+
+const SIG={};function sig(id){return SIG[id]||(SIG[id]=Glyph.glyph('snd:'+id));}
+function sigSvg(id){return '<svg class="sig" viewBox="-.5 -.8 11 15.6" aria-hidden="true"><path d="'+sig(id).d+'"/></svg>';}
+function marks(level){const n={Easy:1,Medium:2,Hard:3}[level]||0,R=Glyph.rng(Glyph.hash(level));let d='';for(let i=0;i<n;i++)d+=Glyph.stroke([[2+i*4.2,1],[1.4+i*4.2,12]],1.9,R);return '<svg viewBox="0 0 '+(n*4.2+1.5)+' 13" aria-hidden="true"><path d="'+d+'"/></svg>';}
+const MINIGATE=Glyph.brokenRing(100,{seed:'gate',gapAt:2.3,gap:.6,cresAt:-1.95,cresLen:2.35,heavy:12,thin:3.2,off:5});
+</script>
+<script>
 /* ===== data ===== */
-const CAT=[{"id": "birds", "name": "Birds", "theme": "nature", "kind": "morning birdsong", "norm": 0.813}, {"id": "forest", "name": "Rainforest", "theme": "nature", "kind": "dense, alive", "norm": 1.462}, {"id": "wind", "name": "Wind", "theme": "nature", "kind": "open gusts", "norm": 1.084}, {"id": "trees", "name": "Wind in trees", "theme": "nature", "kind": "rustling leaves", "norm": 1.259}, {"id": "crickets", "name": "Crickets", "theme": "nature", "kind": "summer night", "norm": 0.933}, {"id": "frogs", "name": "Frogs", "theme": "nature", "kind": "pond chorus", "norm": 2.018}, {"id": "crows", "name": "Crows", "theme": "nature", "kind": "calls overhead", "norm": 0.933}, {"id": "bees", "name": "Beehive", "theme": "nature", "kind": "steady hum", "norm": 0.955}, {"id": "wolves", "name": "Wolves", "theme": "nature", "kind": "distant howls", "norm": 0.933}, {"id": "campfire", "name": "Campfire", "theme": "nature", "kind": "crackling wood", "norm": 1.78}, {"id": "gravel", "name": "Footsteps", "theme": "nature", "kind": "walking on gravel", "norm": 1.023}, {"id": "stream", "name": "Stream", "theme": "water", "kind": "shallow brook", "norm": 1.148}, {"id": "river", "name": "River", "theme": "water", "kind": "wide, flowing", "norm": 0.989}, {"id": "waterfall", "name": "Waterfall", "theme": "water", "kind": "constant roar", "norm": 1.035}, {"id": "waves", "name": "Waves", "theme": "water", "kind": "sea shore", "norm": 0.989}, {"id": "rain", "name": "Rain", "theme": "water", "kind": "steady rainfall", "norm": 1.245}, {"id": "lightrain", "name": "Light rain", "theme": "water", "kind": "soft drizzle", "norm": 1.23}, {"id": "window", "name": "Rain on window", "theme": "water", "kind": "against the glass", "norm": 1.047}, {"id": "tent", "name": "Rain on tent", "theme": "water", "kind": "on canvas", "norm": 1.189}, {"id": "umbrella", "name": "Rain on umbrella", "theme": "water", "kind": "close patter", "norm": 1.175}, {"id": "thunder", "name": "Thunder", "theme": "water", "kind": "rolling storm", "norm": 0.989}, {"id": "drops", "name": "Droplets", "theme": "water", "kind": "single drips", "norm": 1.567}, {"id": "cows", "name": "Cows", "theme": "animals", "kind": "grazing herd", "norm": 0.944}, {"id": "sheep", "name": "Sheep", "theme": "animals", "kind": "field flock", "norm": 0.966}, {"id": "chickens", "name": "Chickens", "theme": "animals", "kind": "farmyard", "norm": 1.567}, {"id": "seagulls", "name": "Seagulls", "theme": "animals", "kind": "harbour calls", "norm": 0.944}, {"id": "cat", "name": "Cat purring", "theme": "animals", "kind": "close and soft", "norm": 0.933}, {"id": "dog", "name": "Dog", "theme": "animals", "kind": "barking nearby", "norm": 0.955}, {"id": "whale", "name": "Whale song", "theme": "animals", "kind": "deep, slow calls", "norm": 1.122}, {"id": "street", "name": "Street", "theme": "city", "kind": "busy street", "norm": 1.035}, {"id": "cars", "name": "Passing cars", "theme": "city", "kind": "road traffic", "norm": 1.0}, {"id": "highway", "name": "Highway", "theme": "city", "kind": "distant motorway", "norm": 0.977}, {"id": "crowd", "name": "Crowd", "theme": "city", "kind": "many voices outdoors", "norm": 0.944}, {"id": "subway", "name": "Subway station", "theme": "city", "kind": "trains and announcements", "norm": 1.047}, {"id": "construction", "name": "Construction", "theme": "city", "kind": "machines at work", "norm": 0.966}, {"id": "village", "name": "Night village", "theme": "city", "kind": "quiet evening", "norm": 1.514}, {"id": "clock", "name": "Clock", "theme": "home", "kind": "ticking", "norm": 1.25, "loop": 1}, {"id": "keyboard", "name": "Keyboard", "theme": "home", "kind": "typing", "norm": 1.084}, {"id": "typewriter", "name": "Typewriter", "theme": "home", "kind": "keys and carriage", "norm": 1.059}, {"id": "paper", "name": "Paper", "theme": "home", "kind": "pages turning", "norm": 1.072}, {"id": "fan", "name": "Ceiling fan", "theme": "home", "kind": "soft whirr", "norm": 0.933}, {"id": "washer", "name": "Washing machine", "theme": "home", "kind": "churning drum", "norm": 0.944}, {"id": "kettle", "name": "Boiling water", "theme": "home", "kind": "pot on the stove", "norm": 1.035}, {"id": "vinyl", "name": "Vinyl crackle", "theme": "home", "kind": "record surface", "norm": 1.496}, {"id": "projector", "name": "Slide projector", "theme": "home", "kind": "clicks and hum", "norm": 1.679}, {"id": "chimes", "name": "Wind chimes", "theme": "home", "kind": "gentle tones", "norm": 1.109}, {"id": "bowl", "name": "Singing bowl", "theme": "home", "kind": "long resonance", "norm": 0.944}, {"id": "cafe", "name": "Café", "theme": "places", "kind": "chatter and cups", "norm": 0.933}, {"id": "restaurant", "name": "Restaurant", "theme": "places", "kind": "dining room", "norm": 1.012}, {"id": "bar", "name": "Crowded bar", "theme": "places", "kind": "lively voices", "norm": 1.047}, {"id": "library", "name": "Library", "theme": "places", "kind": "hushed room", "norm": 1.023}, {"id": "office", "name": "Office", "theme": "places", "kind": "open-plan work", "norm": 1.202}, {"id": "market", "name": "Supermarket", "theme": "places", "kind": "aisles and tills", "norm": 1.047}, {"id": "airport", "name": "Airport", "theme": "places", "kind": "terminal hall", "norm": 1.047}, {"id": "church", "name": "Church", "theme": "places", "kind": "stone echo", "norm": 0.933}, {"id": "temple", "name": "Temple", "theme": "places", "kind": "bells and calm", "norm": 1.514}, {"id": "train", "name": "Train journey", "theme": "transport", "kind": "inside a carriage", "norm": 1.161}, {"id": "trainpass", "name": "Passing train", "theme": "transport", "kind": "on the tracks", "norm": 0.989}, {"id": "plane", "name": "Airplane cabin", "theme": "transport", "kind": "engine drone", "norm": 1.161}, {"id": "sailboat", "name": "Sailboat", "theme": "transport", "kind": "creaks and water", "norm": 1.161}, {"id": "rowing", "name": "Rowing boat", "theme": "transport", "kind": "oars in water", "norm": 1.047}, {"id": "boat", "name": "Boat", "theme": "transport", "kind": "moored hull", "norm": 0.933}, {"id": "monolith", "name": "Monolith", "theme": "unknown", "kind": "deep underwater rumble", "norm": 1.059}, {"id": "astral", "name": "Astral wind", "theme": "unknown", "kind": "howling wind", "norm": 1.318}, {"id": "signal", "name": "Signal", "theme": "unknown", "kind": "morse code, far off", "norm": 1.047}, {"id": "resonance", "name": "Resonance", "theme": "unknown", "kind": "singing bowl", "norm": 1.047}, {"id": "threshold", "name": "Threshold", "theme": "unknown", "kind": "rain drumming on a roof", "norm": 0.861}, {"id": "beacon", "name": "Beacon", "theme": "unknown", "kind": "a single bell, now and then", "norm": 1.047}, {"id": "gravity", "name": "Gravity", "theme": "unknown", "kind": "a tumbling drum", "norm": 1.059}, {"id": "particles", "name": "Particles", "theme": "unknown", "kind": "water dripping in a cave", "norm": 0.891}, {"id": "echo", "name": "Echo", "theme": "unknown", "kind": "whale song", "norm": 1.059}, {"id": "twigs", "name": "Steps in the leaves", "theme": "nature", "kind": "something walking", "norm": 1.189}, {"id": "undergrowth", "name": "Undergrowth", "theme": "nature", "kind": "leaves rustling", "norm": 0.724}, {"id": "breath", "name": "Your breath", "theme": "nature", "kind": "slow breathing", "norm": 1.047}, {"id": "woodpecker", "name": "Woodpecker", "theme": "animals", "kind": "drumming on bark", "norm": 1.514}, {"id": "hum", "name": "Reactor hum", "theme": "ship", "kind": "deep drone with sonar pings", "norm": 1.059}, {"id": "air", "name": "Air recycler", "theme": "ship", "kind": "machines and ventilation", "norm": 1.047}, {"id": "hull", "name": "Hull creaks", "theme": "ship", "kind": "long creaks", "norm": 1.035}, {"id": "telemetry", "name": "Telemetry", "theme": "ship", "kind": "lab equipment", "norm": 1.059}, {"id": "interference", "name": "Interference", "theme": "ship", "kind": "radio static and tones", "norm": 1.047}, {"id": "clicks", "name": "In the dark", "theme": "ship", "kind": "clusters of clicks", "norm": 1.758}, {"id": "coolant", "name": "Coolant", "theme": "ship", "kind": "bubbling", "norm": 1.059}, {"id": "shimmer", "name": "The shimmer", "theme": "zonex", "kind": "high insect drone", "norm": 1.047}, {"id": "birdsx", "name": "Refracted birds", "theme": "zonex", "kind": "birdsong bent out of shape", "norm": 1.059}, {"id": "crystal", "name": "Crystal trees", "theme": "zonex", "kind": "chimes ringing", "norm": 1.047}, {"id": "insectsx", "name": "Mutated insects", "theme": "zonex", "kind": "pulsing chorus", "norm": 1.047}, {"id": "cry", "name": "Distant cry", "theme": "zonex", "kind": "an owl, far away", "norm": 1.059}, {"id": "windx", "name": "Prismatic wind", "theme": "zonex", "kind": "phasing gusts", "norm": 1.059}, {"id": "framedrum", "name": "Frame drum", "theme": "ritual", "kind": "slow heartbeat rhythm", "norm": 1.059}, {"id": "logdrum", "name": "Log drum", "theme": "ritual", "kind": "hollow wooden calls", "norm": 1.059}, {"id": "handdrums", "name": "Hand drums", "theme": "ritual", "kind": "congas and bongos", "norm": 1.059}, {"id": "rattle", "name": "Rattle", "theme": "ritual", "kind": "shaken seeds", "norm": 1.479}, {"id": "claps", "name": "Claps", "theme": "ritual", "kind": "hands clapping", "norm": 1.365}, {"id": "didgeridoo", "name": "Didgeridoo", "theme": "ritual", "kind": "deep droning breath", "norm": 1.084}, {"id": "flute", "name": "Clay flute", "theme": "ritual", "kind": "slow ocarina calls", "norm": 1.059}, {"id": "balafon", "name": "Balafon", "theme": "ritual", "kind": "wooden xylophone patterns", "norm": 1.047}, {"id": "heavyrain", "name": "Heavy rain", "theme": "water", "kind": "downpour", "norm": 1.047}, {"id": "piano", "name": "Piano fragments", "theme": "colony", "kind": "sparse, dissonant notes", "norm": 1.047}, {"id": "voicefrag", "name": "Voice fragments", "theme": "colony", "kind": "a wordless voice, broken up", "norm": 1.059}, {"id": "dropship", "name": "Dropship", "theme": "colony", "kind": "passing overhead", "norm": 1.245}, {"id": "runner", "name": "Rival runner", "theme": "colony", "kind": "footsteps, then silence", "norm": 1.429}, {"id": "alarm", "name": "Facility alarm", "theme": "colony", "kind": "cycling far off", "norm": 1.047}, {"id": "horses", "name": "Wild horses", "theme": "animals", "kind": "a herd at a gallop", "norm": 1.047}, {"id": "shiftingsand", "name": "Shifting sand", "theme": "dune", "kind": "sand sliding down a dune", "norm": 1.047}, {"id": "thumper", "name": "Thumper", "theme": "dune", "kind": "a steady thud into the sand", "norm": 1.047}, {"id": "worm", "name": "Worm sign", "theme": "dune", "kind": "a deep rumble rising", "norm": 1.047}, {"id": "sandwalk", "name": "Sandwalk", "theme": "dune", "kind": "steps with no rhythm", "norm": 1.0}, {"id": "thopter", "name": "Ornithopter", "theme": "dune", "kind": "beating wings passing", "norm": 1.047}, {"id": "waterritual", "name": "Water ritual", "theme": "dune", "kind": "water poured with care", "norm": 1.059}, {"id": "castlebell", "name": "Castle bell", "theme": "dune", "kind": "tolling in the keep", "norm": 1.047}, {"id": "sandhull", "name": "Sand on the hull", "theme": "dune", "kind": "grains pelting metal", "norm": 1.905}];
-const THEMES=[["nature", "Nature"], ["water", "Water & rain"], ["animals", "Animals"], ["city", "City"], ["home", "Home"], ["places", "Places"], ["transport", "Transport"], ["unknown", "The Unknown"], ["ritual", "Ritual"], ["ship", "Spaceship"], ["zonex", "Zone X"], ["colony", "Lost colony"], ["dune", "Dune"]];
-const PRESETS=[{"id": "classic", "name": "Classic ATT", "level": "Easy", "desc": "The standard training mix: six clearly different everyday sounds spread all around you.", "s": {"clock": [-46, -34], "birds": [58, -62], "stream": [74, 30], "cafe": [-70, 22], "street": [-22, 88], "crickets": [20, -28]}}, {"id": "unknown", "name": "The Unknown — Beyond Reality", "level": "Medium", "desc": "An infinite extradimensional space: a monolithic drone ahead, a dormant mechanism behind, signals and beacons at the edges, particles drifting close by. Nine abstract sources, each in its own band and rhythm.", "s": {"monolith": [0, -90, 72], "beacon": [-42, -86, 68], "signal": [80, -48, 66], "resonance": [-62, -30, 70], "particles": [26, -22, 58], "threshold": [40, 40, 64], "astral": [-80, 45, 60], "gravity": [-8, 74, 70], "echo": [72, 70, 70]}}, {"id": "zen", "name": "Zen garden", "level": "Easy", "desc": "A temple far ahead, a singing bowl, footsteps on a gravel path, water and wind chimes. Calm, sparse and well separated.", "s": {"bowl": [45, -38, 76], "gravel": [-28, -24, 72], "temple": [0, -95, 84], "chimes": [72, -62, 69], "stream": [-66, 34, 76], "birds": [-78, -56, 64], "trees": [82, 40, 69]}}, {"id": "primitive", "name": "Primitive forest", "level": "Medium", "desc": "Dawn in an ancient forest, spear in hand. Something is moving ahead in the undergrowth. Keep your breath slow and track it by ear.", "s": {"trees": [0, -86, 72], "crows": [-82, -48, 72], "woodpecker": [74, -70, 72], "twigs": [52, -44, 86], "undergrowth": [-44, 22, 84], "stream": [80, 46, 69], "wolves": [-22, 94, 74], "breath": [0, -17, 62]}}, {"id": "firecircle", "name": "Fire circle", "level": "Easy", "desc": "Night around the fire. A slow drum to your left, a didgeridoo to your right, a clay flute calling behind you, crickets and wind beyond the light.", "s": {"campfire": [0, -32, 58], "framedrum": [-60, -42, 74], "didgeridoo": [62, -38, 72], "flute": [-34, 80, 72], "crickets": [80, 46, 58], "wind": [10, -94, 56]}}, {"id": "ritual", "name": "Ritual gathering", "level": "Medium", "desc": "The whole tribe around you: frame drum, hand drums, log drum, rattles and claps, a didgeridoo ahead, a balafon and a clay flute on either side.", "s": {"framedrum": [-55, -55, 74], "handdrums": [58, -48, 72], "logdrum": [-84, 8, 70], "rattle": [30, -24, 62], "claps": [-28, 34, 62], "didgeridoo": [0, -90, 74], "balafon": [80, 40, 70], "flute": [-58, 74, 72], "campfire": [12, 24, 56]}}, {"id": "hunt", "name": "The hunt", "level": "Hard", "desc": "Dusk on the open plain. A herd of wild horses breaks into a gallop ahead, wolves shadow it, and your band signals with a log drum and a flute. Stay low, breathe slow, follow the herd.", "s": {"horses": [10, -80, 74], "wolves": [-30, 90, 62], "logdrum": [-86, -20, 64], "flute": [84, -10, 62], "breath": [0, -17, 52], "twigs": [34, -26, 66], "trees": [-50, -62, 54], "crows": [60, -70, 52], "river": [-60, 50, 54]}}, {"id": "spaceship", "name": "Dark spaceship", "level": "Hard", "desc": "Deep space with the lights off. The hull ticks in the cold, the air recycler breathes, and somewhere outside something clicks that is not the ship.", "s": {"hum": [0, 72, 66], "air": [-62, -40, 64], "hull": [78, -18, 68], "telemetry": [30, -28, 60], "interference": [-82, 42, 62], "clicks": [44, -88, 70], "coolant": [-34, 30, 62], "projector": [70, 56, 60]}}, {"id": "zonex", "name": "Zone X", "level": "Hard", "desc": "Inside the shimmer, familiar sounds come back wrong: birdsong bent out of shape, insects pulsing at the wrong rhythm, trees that chime like glass, and frogs calling from the swamp ahead.", "s": {"frogs": [0, -92, 86], "waves": [-34, -82, 75], "shimmer": [-72, -22, 76], "birdsx": [66, -54, 86], "crystal": [40, 32, 84], "insectsx": [-50, 46, 80], "cry": [80, 80, 86], "windx": [-86, -56, 78]}}, {"id": "colony", "name": "Lost colony", "level": "Hard", "desc": "Inspired by Marathon’s Tau Ceti IV: an abandoned colony under a storm. Machinery still hums, a radio scans static, an alarm cycles somewhere, piano notes and a broken voice drift through the halls, and you are not alone.", "s": {"hum": [0, 74, 60], "heavyrain": [-20, -90, 56], "wind": [84, -30, 54], "interference": [-78, -30, 62], "alarm": [60, -86, 58], "piano": [-44, 32, 70], "voicefrag": [70, 52, 70], "dropship": [-70, 70, 62], "runner": [36, -26, 66]}}, {"id": "deepdesert", "name": "Deep desert", "level": "Medium", "desc": "Inspired by Dune. Open sand on Arrakis: a thumper beats far ahead, the dunes hiss and slide, a companion sandwalks beside you with no rhythm, an ornithopter passes, and behind you something vast is rising.", "s": {"thumper": [20, -92, 70], "shiftingsand": [-58, -34, 66], "wind": [84, -40, 56], "sandwalk": [30, -24, 64], "breath": [0, -17, 50], "thopter": [-80, 40, 62], "worm": [-30, 92, 76]}}, {"id": "sietch", "name": "Sietch", "level": "Easy", "desc": "Inspired by Dune. Inside a Fremen cave refuge: water drips and is poured with care, wind moans at the cave mouth, drums and a flute echo from the inner halls, a small fire burns.", "s": {"particles": [-40, -40, 82], "waterritual": [50, -30, 84], "astral": [0, -92, 74], "handdrums": [-72, 40, 78], "flute": [74, 50, 78], "campfire": [12, 26, 68]}}, {"id": "caladan", "name": "Caladan", "level": "Easy", "desc": "Inspired by Dune. A castle above the sea on the Atreides home world: surf below the cliffs, gulls, soft rain, a bell tolling in the keep and a fire in the hearth.", "s": {"waves": [0, -88, 82], "lightrain": [-62, -40, 74], "seagulls": [70, -60, 72], "castlebell": [-80, 30, 84], "campfire": [20, 26, 72], "trees": [62, 50, 68]}}, {"id": "harvester", "name": "Spice harvester", "level": "Hard", "desc": "Inspired by Dune. On the deck of a spice harvester: machinery grinds, sand pelts the hull, comms crackle, an ornithopter circles, the alarm sounds and the worm is coming.", "s": {"construction": [0, 60, 64], "hum": [-50, 70, 58], "sandhull": [60, -30, 64], "alarm": [-40, -80, 60], "thopter": [80, 40, 62], "interference": [-80, -10, 60], "worm": [10, -94, 76], "runner": [30, -22, 60]}}, {"id": "forest", "name": "Forest morning", "level": "Easy", "desc": "Birdsong in the canopy, a brook to the right, someone walking close by.", "s": {"birds": [-40, -72], "trees": [62, -52], "stream": [76, 34], "crows": [-84, 8], "gravel": [22, -26], "bees": [-32, 52]}}, {"id": "seaside", "name": "Seaside", "level": "Medium", "desc": "Surf ahead, gulls overhead, boats at the jetty and a promenade behind you.", "s": {"waves": [0, -86], "seagulls": [64, -58], "wind": [-82, -20], "sailboat": [72, 40], "crowd": [-56, 62], "rowing": [26, 30]}}, {"id": "rainycafe", "name": "Rainy café", "level": "Medium", "desc": "Inside a café on a wet afternoon: chatter, rain on the glass, a kettle, distant thunder.", "s": {"cafe": [-34, -34], "window": [72, -22], "clock": [-64, 12], "paper": [22, 26], "kettle": [-28, 62], "thunder": [10, -94]}}, {"id": "summernight", "name": "Summer night", "level": "Easy", "desc": "Crickets and frogs, a campfire at your feet, a village and wolves far away.", "s": {"crickets": [-30, -32], "frogs": [72, 20], "wolves": [-18, -95], "village": [-76, 40], "campfire": [22, 26], "trees": [52, -70]}}, {"id": "farm", "name": "Farm", "level": "Easy", "desc": "Animals in every direction: cows, sheep, hens and a dog in the yard.", "s": {"cows": [-72, -40], "sheep": [62, -60], "chickens": [30, 36], "dog": [-46, 56], "birds": [82, 10], "trees": [-10, -90]}}, {"id": "storm", "name": "Storm at home", "level": "Medium", "desc": "Rain and gusts outside, thunder rolling past, the fire and the clock indoors.", "s": {"rain": [0, -62], "thunder": [-60, -84], "wind": [82, -30], "window": [56, 26], "campfire": [-34, 30], "clock": [-76, 4]}}, {"id": "homeoffice", "name": "Home office", "level": "Medium", "desc": "Typing in front of you, a fan, the washing machine next door, rain outside.", "s": {"keyboard": [0, -26], "clock": [-62, -42], "fan": [-22, 18], "washer": [70, 62], "window": [80, -30], "paper": [36, 22]}}, {"id": "calm", "name": "Calm & resonant", "level": "Easy", "desc": "Soft, well-separated sounds for a gentle first session.", "s": {"bowl": [0, -72], "chimes": [70, -32], "stream": [-62, 30], "cat": [22, 26], "lightrain": [-72, -40], "temple": [40, 76]}}, {"id": "city", "name": "City walk", "level": "Hard", "desc": "A busy street, traffic, a crowd, the metro and roadworks. Lots of overlap.", "s": {"street": [-20, -72], "cars": [76, -20], "crowd": [-72, 10], "subway": [40, 76], "construction": [-52, -84], "dog": [30, 30]}}, {"id": "travel", "name": "On the move", "level": "Hard", "desc": "Terminal, cabin, platform and station voices. Similar textures, hard to separate.", "s": {"airport": [-60, -52], "plane": [50, -70], "trainpass": [76, 26], "subway": [20, 86], "crowd": [-72, 32], "cafe": [-20, -26]}}, {"id": "busy", "name": "Busy rooms", "level": "Hard", "desc": "Six rooms full of people. The hardest mix: the voices all compete.", "s": {"restaurant": [-40, -60], "bar": [66, -44], "market": [76, 38], "office": [-20, 30], "library": [-80, 10], "crowd": [10, -90]}}];
-const VO={"p0": [0.3, 3.464], "p1": [4.164, 4.346], "p2": [8.909, 4.973], "done": [14.282, 1.171], "birds": [15.853, 0.853], "forest": [17.106, 1.119], "wind": [18.625, 0.766], "trees": [19.791, 0.91], "crickets": [21.101, 0.898], "frogs": [22.399, 0.886], "crows": [23.685, 0.832], "bees": [24.916, 0.835], "wolves": [26.152, 0.864], "campfire": [27.416, 0.947], "gravel": [28.762, 0.99], "stream": [30.152, 0.834], "river": [31.386, 0.753], "waterfall": [32.539, 0.992], "waves": [33.931, 0.864], "rain": [35.195, 0.774], "lightrain": [36.37, 1.01], "window": [37.78, 1.31], "tent": [39.49, 1.257], "umbrella": [41.147, 0.877], "thunder": [42.424, 0.806], "drops": [43.63, 1.011], "cows": [45.041, 0.871], "sheep": [46.312, 0.787], "chickens": [47.499, 0.907], "seagulls": [48.806, 0.935], "cat": [50.141, 0.768], "dog": [51.309, 0.797], "whale": [52.506, 0.75], "street": [53.656, 0.896], "cars": [54.951, 0.872], "highway": [56.224, 0.817], "crowd": [57.441, 0.819], "subway": [58.659, 0.837], "construction": [59.896, 1.329], "village": [61.626, 0.847], "clock": [62.873, 0.763], "keyboard": [64.036, 0.887], "typewriter": [65.323, 0.984], "paper": [66.707, 0.813], "fan": [67.92, 0.799], "washer": [69.119, 1.236], "kettle": [70.755, 1.15], "vinyl": [72.305, 0.779], "projector": [73.484, 0.959], "chimes": [74.843, 1.13], "bowl": [76.373, 1.054], "cafe": [77.827, 0.828], "restaurant": [79.055, 0.927], "bar": [80.382, 0.785], "library": [81.567, 0.909], "office": [82.876, 0.886], "market": [84.161, 1.184], "airport": [85.745, 0.871], "church": [87.016, 0.809], "temple": [88.226, 0.81], "train": [89.436, 0.771], "trainpass": [90.607, 1.164], "plane": [92.171, 0.922], "sailboat": [93.493, 0.933], "rowing": [94.826, 0.828], "boat": [96.054, 0.789], "monolith": [97.243, 0.938], "astral": [98.581, 1.133], "signal": [100.113, 0.818], "resonance": [101.331, 0.954], "threshold": [102.685, 0.957], "beacon": [104.042, 0.863], "gravity": [105.305, 0.774], "particles": [106.479, 0.985], "echo": [107.864, 0.786], "twigs": [109.051, 1.361], "undergrowth": [110.812, 1.016], "breath": [112.228, 0.836], "woodpecker": [113.464, 0.958], "hum": [114.822, 0.913], "air": [116.136, 1.128], "hull": [117.664, 0.693], "telemetry": [118.757, 1.004], "interference": [120.161, 1.069], "clicks": [121.63, 0.811], "coolant": [122.841, 0.852], "shimmer": [124.093, 0.778], "birdsx": [125.271, 1.33], "crystal": [127.001, 1.208], "insectsx": [128.609, 0.96], "cry": [129.969, 0.737], "windx": [131.106, 1.22], "framedrum": [132.726, 1.081], "logdrum": [134.207, 1.014], "handdrums": [135.622, 1.107], "rattle": [137.129, 0.758], "claps": [138.286, 0.821], "didgeridoo": [139.507, 0.989], "flute": [140.896, 0.976], "balafon": [142.271, 0.917], "intro": [143.588, 2.808], "i_all": [146.796, 1.612], "i_birds": [148.808, 1.172], "i_forest": [150.38, 1.541], "i_wind": [152.321, 1.134], "i_trees": [153.855, 1.659], "i_crickets": [155.913, 1.32], "i_frogs": [157.633, 1.221], "i_crows": [159.254, 1.186], "i_bees": [160.84, 1.151], "i_wolves": [162.391, 1.226], "i_campfire": [164.017, 1.375], "i_gravel": [165.792, 1.829], "i_stream": [168.021, 1.193], "i_river": [169.614, 1.214], "i_waterfall": [171.228, 1.479], "i_waves": [173.107, 1.181], "i_rain": [174.688, 1.057], "i_lightrain": [176.145, 1.45], "i_window": [177.994, 1.795], "i_tent": [180.189, 1.684], "i_umbrella": [182.273, 1.907], "i_thunder": [184.58, 1.208], "i_drops": [186.189, 1.482], "i_cows": [188.07, 1.207], "i_sheep": [189.677, 1.099], "i_chickens": [191.177, 1.269], "i_seagulls": [192.846, 1.327], "i_cat": [194.573, 1.127], "i_dog": [196.099, 1.119], "i_whale": [197.619, 1.071], "i_street": [199.09, 1.209], "i_cars": [200.699, 1.56], "i_highway": [202.658, 1.183], "i_crowd": [204.242, 1.137], "i_subway": [205.778, 1.298], "i_construction": [207.477, 1.754], "i_village": [209.63, 1.273], "i_clock": [211.303, 1.118], "i_keyboard": [212.821, 1.316], "i_typewriter": [214.537, 1.421], "i_paper": [216.359, 1.236], "i_fan": [217.994, 1.079], "i_washer": [219.474, 1.724], "i_kettle": [221.597, 1.561], "i_vinyl": [223.558, 1.231], "i_projector": [225.189, 1.865], "i_chimes": [227.454, 1.47], "i_bowl": [229.323, 1.465], "i_cafe": [231.188, 1.234], "i_restaurant": [232.822, 1.367], "i_bar": [234.589, 1.059], "i_library": [236.048, 1.427], "i_office": [237.875, 1.3], "i_market": [239.574, 1.733], "i_airport": [241.707, 1.241], "i_church": [243.348, 1.183], "i_temple": [244.931, 1.295], "i_train": [246.625, 1.186], "i_trainpass": [248.212, 1.581], "i_plane": [250.193, 1.375], "i_sailboat": [251.968, 1.357], "i_rowing": [253.725, 1.551], "i_boat": [255.676, 1.094], "i_monolith": [257.17, 1.451], "i_astral": [259.021, 1.552], "i_signal": [260.973, 1.249], "i_resonance": [262.622, 1.446], "i_threshold": [264.468, 1.383], "i_beacon": [266.252, 1.272], "i_gravity": [267.924, 1.152], "i_particles": [269.476, 1.539], "i_echo": [271.415, 1.142], "i_twigs": [272.957, 1.836], "i_undergrowth": [275.193, 1.538], "i_breath": [277.131, 1.09], "i_woodpecker": [278.621, 1.423], "i_hum": [280.444, 1.512], "i_air": [282.356, 1.588], "i_hull": [284.344, 1.079], "i_telemetry": [285.823, 1.593], "i_interference": [287.816, 1.602], "i_clicks": [289.818, 1.898], "i_coolant": [292.117, 1.244], "i_shimmer": [293.761, 1.13], "i_birdsx": [295.29, 1.92], "i_crystal": [297.611, 1.623], "i_insectsx": [299.634, 1.314], "i_cry": [301.348, 1.42], "i_windx": [303.168, 1.687], "i_framedrum": [305.255, 1.45], "i_logdrum": [307.105, 1.38], "i_handdrums": [308.886, 1.428], "i_rattle": [310.714, 1.169], "i_claps": [312.283, 1.138], "i_didgeridoo": [313.821, 1.587], "i_flute": [315.807, 1.474], "i_balafon": [317.681, 1.327], "heavyrain": [319.508, 1.006], "i_heavyrain": [320.914, 1.617], "piano": [322.931, 0.871], "i_piano": [324.202, 1.296], "voicefrag": [325.898, 0.82], "i_voicefrag": [327.118, 1.601], "dropship": [329.119, 0.927], "i_dropship": [330.447, 1.348], "runner": [332.195, 0.753], "i_runner": [333.347, 1.655], "alarm": [335.403, 0.813], "i_alarm": [336.615, 1.838], "horses": [338.854, 0.946], "i_horses": [340.2, 1.685], "shiftingsand": [342.285, 1.164], "i_shiftingsand": [343.849, 1.521], "thumper": [345.77, 0.857], "i_thumper": [347.027, 1.248], "worm": [348.675, 0.767], "i_worm": [349.841, 1.377], "sandwalk": [351.618, 0.945], "i_sandwalk": [352.963, 1.294], "thopter": [354.657, 1.161], "i_thopter": [356.218, 1.643], "waterritual": [358.26, 0.803], "i_waterritual": [359.464, 1.716], "castlebell": [361.58, 1.006], "i_castlebell": [362.986, 1.515], "sandhull": [364.901, 1.165], "i_sandhull": [366.466, 1.558]};
+const CAT=[{"id": "birds", "name": "Birds", "theme": "nature", "kind": "morning birdsong", "norm": 0.813}, {"id": "forest", "name": "Rainforest", "theme": "nature", "kind": "dense, alive", "norm": 1.462}, {"id": "wind", "name": "Wind", "theme": "nature", "kind": "open gusts", "norm": 1.084}, {"id": "trees", "name": "Wind in trees", "theme": "nature", "kind": "rustling leaves", "norm": 1.259}, {"id": "crickets", "name": "Crickets", "theme": "nature", "kind": "summer night", "norm": 0.933}, {"id": "frogs", "name": "Frogs", "theme": "nature", "kind": "pond chorus", "norm": 2.018}, {"id": "crows", "name": "Crows", "theme": "nature", "kind": "calls overhead", "norm": 0.933}, {"id": "bees", "name": "Beehive", "theme": "nature", "kind": "steady hum", "norm": 0.955}, {"id": "wolves", "name": "Wolves", "theme": "nature", "kind": "distant howls", "norm": 0.933}, {"id": "campfire", "name": "Campfire", "theme": "nature", "kind": "crackling wood", "norm": 1.78}, {"id": "gravel", "name": "Footsteps", "theme": "nature", "kind": "walking on gravel", "norm": 1.023}, {"id": "stream", "name": "Stream", "theme": "water", "kind": "shallow brook", "norm": 1.148}, {"id": "river", "name": "River", "theme": "water", "kind": "wide, flowing", "norm": 0.989}, {"id": "waterfall", "name": "Waterfall", "theme": "water", "kind": "constant roar", "norm": 1.035}, {"id": "waves", "name": "Waves", "theme": "water", "kind": "sea shore", "norm": 0.989}, {"id": "rain", "name": "Rain", "theme": "water", "kind": "steady rainfall", "norm": 1.245}, {"id": "lightrain", "name": "Light rain", "theme": "water", "kind": "soft drizzle", "norm": 1.23}, {"id": "window", "name": "Rain on window", "theme": "water", "kind": "against the glass", "norm": 1.047}, {"id": "tent", "name": "Rain on tent", "theme": "water", "kind": "on canvas", "norm": 1.189}, {"id": "umbrella", "name": "Rain on umbrella", "theme": "water", "kind": "close patter", "norm": 1.175}, {"id": "thunder", "name": "Thunder", "theme": "water", "kind": "rolling storm", "norm": 0.989}, {"id": "drops", "name": "Droplets", "theme": "water", "kind": "single drips", "norm": 1.567}, {"id": "cows", "name": "Cows", "theme": "animals", "kind": "grazing herd", "norm": 0.944}, {"id": "sheep", "name": "Sheep", "theme": "animals", "kind": "field flock", "norm": 0.966}, {"id": "chickens", "name": "Chickens", "theme": "animals", "kind": "farmyard", "norm": 1.567}, {"id": "seagulls", "name": "Seagulls", "theme": "animals", "kind": "harbour calls", "norm": 0.944}, {"id": "cat", "name": "Cat purring", "theme": "animals", "kind": "close and soft", "norm": 0.933}, {"id": "dog", "name": "Dog", "theme": "animals", "kind": "barking nearby", "norm": 0.955}, {"id": "whale", "name": "Whale song", "theme": "animals", "kind": "deep, slow calls", "norm": 1.122}, {"id": "street", "name": "Street", "theme": "city", "kind": "busy street", "norm": 1.035}, {"id": "cars", "name": "Passing cars", "theme": "city", "kind": "road traffic", "norm": 1.0}, {"id": "highway", "name": "Highway", "theme": "city", "kind": "distant motorway", "norm": 0.977}, {"id": "crowd", "name": "Crowd", "theme": "city", "kind": "many voices outdoors", "norm": 0.944}, {"id": "subway", "name": "Subway station", "theme": "city", "kind": "trains and announcements", "norm": 1.047}, {"id": "construction", "name": "Construction", "theme": "city", "kind": "machines at work", "norm": 0.966}, {"id": "village", "name": "Night village", "theme": "city", "kind": "quiet evening", "norm": 1.514}, {"id": "clock", "name": "Clock", "theme": "home", "kind": "ticking", "norm": 1.25, "loop": 1}, {"id": "keyboard", "name": "Keyboard", "theme": "home", "kind": "typing", "norm": 1.084}, {"id": "typewriter", "name": "Typewriter", "theme": "home", "kind": "keys and carriage", "norm": 1.059}, {"id": "paper", "name": "Paper", "theme": "home", "kind": "pages turning", "norm": 1.072}, {"id": "fan", "name": "Ceiling fan", "theme": "home", "kind": "soft whirr", "norm": 0.933}, {"id": "washer", "name": "Washing machine", "theme": "home", "kind": "churning drum", "norm": 0.944}, {"id": "kettle", "name": "Boiling water", "theme": "home", "kind": "pot on the stove", "norm": 1.035}, {"id": "vinyl", "name": "Vinyl crackle", "theme": "home", "kind": "record surface", "norm": 1.496}, {"id": "projector", "name": "Slide projector", "theme": "home", "kind": "clicks and hum", "norm": 1.679}, {"id": "chimes", "name": "Wind chimes", "theme": "home", "kind": "gentle tones", "norm": 1.109}, {"id": "bowl", "name": "Singing bowl", "theme": "home", "kind": "long resonance", "norm": 0.944}, {"id": "cafe", "name": "Café", "theme": "places", "kind": "chatter and cups", "norm": 0.933}, {"id": "restaurant", "name": "Restaurant", "theme": "places", "kind": "dining room", "norm": 1.012}, {"id": "bar", "name": "Crowded bar", "theme": "places", "kind": "lively voices", "norm": 1.047}, {"id": "library", "name": "Library", "theme": "places", "kind": "hushed room", "norm": 1.023}, {"id": "office", "name": "Office", "theme": "places", "kind": "open-plan work", "norm": 1.202}, {"id": "market", "name": "Supermarket", "theme": "places", "kind": "aisles and tills", "norm": 1.047}, {"id": "airport", "name": "Airport", "theme": "places", "kind": "terminal hall", "norm": 1.047}, {"id": "church", "name": "Church", "theme": "places", "kind": "stone echo", "norm": 0.933}, {"id": "temple", "name": "Temple", "theme": "places", "kind": "bells and calm", "norm": 1.514}, {"id": "train", "name": "Train journey", "theme": "transport", "kind": "inside a carriage", "norm": 1.161}, {"id": "trainpass", "name": "Passing train", "theme": "transport", "kind": "on the tracks", "norm": 0.989}, {"id": "plane", "name": "Airplane cabin", "theme": "transport", "kind": "engine drone", "norm": 1.161}, {"id": "sailboat", "name": "Sailboat", "theme": "transport", "kind": "creaks and water", "norm": 1.161}, {"id": "rowing", "name": "Rowing boat", "theme": "transport", "kind": "oars in water", "norm": 1.047}, {"id": "boat", "name": "Boat", "theme": "transport", "kind": "moored hull", "norm": 0.933}, {"id": "monolith", "name": "Monolith", "theme": "unknown", "kind": "deep underwater rumble", "norm": 1.059}, {"id": "astral", "name": "Astral wind", "theme": "unknown", "kind": "howling wind", "norm": 1.318}, {"id": "signal", "name": "Signal", "theme": "unknown", "kind": "morse code, far off", "norm": 1.047}, {"id": "resonance", "name": "Resonance", "theme": "unknown", "kind": "singing bowl", "norm": 1.047}, {"id": "threshold", "name": "Threshold", "theme": "unknown", "kind": "rain drumming on a roof", "norm": 0.861}, {"id": "beacon", "name": "Beacon", "theme": "unknown", "kind": "a single bell, now and then", "norm": 1.047}, {"id": "gravity", "name": "Gravity", "theme": "unknown", "kind": "a tumbling drum", "norm": 1.059}, {"id": "particles", "name": "Particles", "theme": "unknown", "kind": "water dripping in a cave", "norm": 0.891}, {"id": "echo", "name": "Echo", "theme": "unknown", "kind": "whale song", "norm": 1.059}, {"id": "twigs", "name": "Steps in the leaves", "theme": "nature", "kind": "something walking", "norm": 1.189}, {"id": "undergrowth", "name": "Undergrowth", "theme": "nature", "kind": "leaves rustling", "norm": 0.724}, {"id": "breath", "name": "Your breath", "theme": "nature", "kind": "slow breathing", "norm": 1.047}, {"id": "woodpecker", "name": "Woodpecker", "theme": "animals", "kind": "drumming on bark", "norm": 1.514}, {"id": "hum", "name": "Reactor hum", "theme": "ship", "kind": "deep drone with sonar pings", "norm": 1.059}, {"id": "air", "name": "Air recycler", "theme": "ship", "kind": "machines and ventilation", "norm": 1.047}, {"id": "hull", "name": "Hull creaks", "theme": "ship", "kind": "long creaks", "norm": 1.035}, {"id": "telemetry", "name": "Telemetry", "theme": "ship", "kind": "lab equipment", "norm": 1.059}, {"id": "interference", "name": "Interference", "theme": "ship", "kind": "radio static and tones", "norm": 1.047}, {"id": "clicks", "name": "In the dark", "theme": "ship", "kind": "clusters of clicks", "norm": 1.758}, {"id": "coolant", "name": "Coolant", "theme": "ship", "kind": "bubbling", "norm": 1.059}, {"id": "shimmer", "name": "The shimmer", "theme": "zonex", "kind": "high insect drone", "norm": 1.047}, {"id": "birdsx", "name": "Refracted birds", "theme": "zonex", "kind": "birdsong bent out of shape", "norm": 1.059}, {"id": "crystal", "name": "Crystal trees", "theme": "zonex", "kind": "chimes ringing", "norm": 1.047}, {"id": "insectsx", "name": "Mutated insects", "theme": "zonex", "kind": "pulsing chorus", "norm": 1.047}, {"id": "cry", "name": "Distant cry", "theme": "zonex", "kind": "an owl, far away", "norm": 1.059}, {"id": "windx", "name": "Prismatic wind", "theme": "zonex", "kind": "phasing gusts", "norm": 1.059}, {"id": "framedrum", "name": "Frame drum", "theme": "ritual", "kind": "slow heartbeat rhythm", "norm": 1.059}, {"id": "logdrum", "name": "Log drum", "theme": "ritual", "kind": "hollow wooden calls", "norm": 1.059}, {"id": "handdrums", "name": "Hand drums", "theme": "ritual", "kind": "congas and bongos", "norm": 1.059}, {"id": "rattle", "name": "Rattle", "theme": "ritual", "kind": "shaken seeds", "norm": 1.479}, {"id": "claps", "name": "Claps", "theme": "ritual", "kind": "hands clapping", "norm": 1.365}, {"id": "didgeridoo", "name": "Didgeridoo", "theme": "ritual", "kind": "deep droning breath", "norm": 1.084}, {"id": "flute", "name": "Clay flute", "theme": "ritual", "kind": "slow ocarina calls", "norm": 1.059}, {"id": "balafon", "name": "Balafon", "theme": "ritual", "kind": "wooden xylophone patterns", "norm": 1.047}, {"id": "heavyrain", "name": "Heavy rain", "theme": "water", "kind": "downpour", "norm": 1.047}, {"id": "piano", "name": "Piano fragments", "theme": "colony", "kind": "sparse, dissonant notes", "norm": 1.047}, {"id": "voicefrag", "name": "Voice fragments", "theme": "colony", "kind": "a wordless voice, broken up", "norm": 1.059}, {"id": "dropship", "name": "Dropship", "theme": "colony", "kind": "passing overhead", "norm": 1.245}, {"id": "runner", "name": "Rival runner", "theme": "colony", "kind": "footsteps, then silence", "norm": 1.429}, {"id": "alarm", "name": "Facility alarm", "theme": "colony", "kind": "cycling far off", "norm": 1.047}, {"id": "horses", "name": "Wild horses", "theme": "animals", "kind": "a herd at a gallop", "norm": 1.047}, {"id": "shiftingsand", "name": "Shifting sand", "theme": "dune", "kind": "sand sliding down a dune", "norm": 1.047}, {"id": "thumper", "name": "Thumper", "theme": "dune", "kind": "a steady thud into the sand", "norm": 1.047}, {"id": "worm", "name": "Worm sign", "theme": "dune", "kind": "a deep rumble rising", "norm": 1.047}, {"id": "sandwalk", "name": "Sandwalk", "theme": "dune", "kind": "steps with no rhythm", "norm": 1.0}, {"id": "thopter", "name": "Ornithopter", "theme": "dune", "kind": "beating wings passing", "norm": 1.047}, {"id": "waterritual", "name": "Water ritual", "theme": "dune", "kind": "water poured with care", "norm": 1.059}, {"id": "castlebell", "name": "Castle bell", "theme": "dune", "kind": "tolling in the keep", "norm": 1.047}, {"id": "sandhull", "name": "Sand on the hull", "theme": "dune", "kind": "grains pelting metal", "norm": 1.905}, {"id": "gong", "name": "Great gong", "theme": "arcana", "kind": "struck far away, left to ring", "norm": 1.047}, {"id": "gongscrape", "name": "Gong scrape", "theme": "arcana", "kind": "metal dragged in the dark", "norm": 1.047}, {"id": "spirebells", "name": "Spire bells", "theme": "arcana", "kind": "glissandos from high towers", "norm": 1.059}, {"id": "handbells", "name": "Hand bells", "theme": "arcana", "kind": "small ritual bells", "norm": 1.047}, {"id": "organ", "name": "Organ", "theme": "arcana", "kind": "low notes of an unresolved chord", "norm": 1.047}, {"id": "strides", "name": "Strides", "theme": "arcana", "kind": "footfalls of something enormous", "norm": 1.274}];
+const THEMES=[["nature", "Nature"], ["water", "Water & rain"], ["animals", "Animals"], ["city", "City"], ["home", "Home"], ["places", "Places"], ["transport", "Transport"], ["unknown", "The Unknown"], ["ritual", "Ritual"], ["ship", "Spaceship"], ["zonex", "Zone X"], ["colony", "Lost colony"], ["dune", "Dune"], ["arcana", "Arcana"]];
+const PRESETS=[{"id": "classic", "name": "Classic ATT", "level": "Easy", "desc": "The standard training mix: six clearly different everyday sounds spread all around you.", "s": {"clock": [-46, -34], "birds": [58, -62], "stream": [74, 30], "cafe": [-70, 22], "street": [-22, 88], "crickets": [20, -28]}}, {"id": "unknown", "name": "The Unknown — Beyond Reality", "level": "Medium", "desc": "An infinite extradimensional space: a monolithic drone ahead, a dormant mechanism behind, signals and beacons at the edges, particles drifting close by. Nine abstract sources, each in its own band and rhythm.", "s": {"monolith": [0, -90, 72], "beacon": [-42, -86, 68], "signal": [80, -48, 66], "resonance": [-62, -30, 70], "particles": [26, -22, 58], "threshold": [40, 40, 64], "astral": [-80, 45, 60], "gravity": [-8, 74, 70], "echo": [72, 70, 70]}}, {"id": "brokenmoon", "name": "Beneath the broken moon", "level": "Medium", "desc": "Still water under a broken ring in the sky. A great gong sounds far ahead, small bells answer on either side, water laps at your feet, wind passes high above, and behind you something whispers.", "s": {"gong": [0, -94, 72], "handbells": [-60, -50, 66], "spirebells": [62, -60, 62], "stream": [-62, 30, 60], "astral": [80, -20, 54], "particles": [30, -24, 60], "voicefrag": [-20, 90, 66]}}, {"id": "walkingcity", "name": "The walking city", "level": "Hard", "desc": "A city on long legs wades through the shallows. Each stride falls like thunder, cables creak overhead, bells ring from its spires, birds circle it, and the wind up there is cold.", "s": {"strides": [0, -88, 76], "hull": [-50, -40, 64], "spirebells": [60, -62, 62], "handbells": [78, 10, 58], "astral": [-82, 10, 56], "river": [-40, 70, 56], "crows": [70, 60, 54]}}, {"id": "scriptorium", "name": "The scriptorium", "level": "Easy", "desc": "A library in a tower at the edge of the world. Pages turn beside you, a clock keeps time, rain runs down the glass, a fire crackles, and in the chapel below the organ breathes.", "s": {"paper": [24, -26, 72], "clock": [-50, -40, 64], "window": [80, -30, 62], "campfire": [-30, 30, 56], "organ": [0, 90, 70], "library": [-80, 20, 56]}}, {"id": "drownedtemple", "name": "The drowned temple", "level": "Hard", "desc": "A temple under black water. The organ still drones, a gong is scraped somewhere in the dark, water drips from the vaults, whale song moves through the deep, a slow drum beats like a heart, and a voice that is not quite a voice drifts past.", "s": {"monolith": [0, 70, 62], "organ": [-60, -50, 70], "gongscrape": [70, -40, 68], "particles": [-30, -22, 62], "echo": [40, -92, 66], "framedrum": [-80, 30, 60], "voicefrag": [60, 70, 64], "resonance": [-30, 92, 60]}}, {"id": "zen", "name": "Zen garden", "level": "Easy", "desc": "A temple far ahead, a singing bowl, footsteps on a gravel path, water and wind chimes. Calm, sparse and well separated.", "s": {"bowl": [45, -38, 76], "gravel": [-28, -24, 72], "temple": [0, -95, 84], "chimes": [72, -62, 69], "stream": [-66, 34, 76], "birds": [-78, -56, 64], "trees": [82, 40, 69]}}, {"id": "primitive", "name": "Primitive forest", "level": "Medium", "desc": "Dawn in an ancient forest, spear in hand. Something is moving ahead in the undergrowth. Keep your breath slow and track it by ear.", "s": {"trees": [0, -86, 72], "crows": [-82, -48, 72], "woodpecker": [74, -70, 72], "twigs": [52, -44, 86], "undergrowth": [-44, 22, 84], "stream": [80, 46, 69], "wolves": [-22, 94, 74], "breath": [0, -17, 62]}}, {"id": "firecircle", "name": "Fire circle", "level": "Easy", "desc": "Night around the fire. A slow drum to your left, a didgeridoo to your right, a clay flute calling behind you, crickets and wind beyond the light.", "s": {"campfire": [0, -32, 58], "framedrum": [-60, -42, 74], "didgeridoo": [62, -38, 72], "flute": [-34, 80, 72], "crickets": [80, 46, 58], "wind": [10, -94, 56]}}, {"id": "ritual", "name": "Ritual gathering", "level": "Medium", "desc": "The whole tribe around you: frame drum, hand drums, log drum, rattles and claps, a didgeridoo ahead, a balafon and a clay flute on either side.", "s": {"framedrum": [-55, -55, 74], "handdrums": [58, -48, 72], "logdrum": [-84, 8, 70], "rattle": [30, -24, 62], "claps": [-28, 34, 62], "didgeridoo": [0, -90, 74], "balafon": [80, 40, 70], "flute": [-58, 74, 72], "campfire": [12, 24, 56]}}, {"id": "hunt", "name": "The hunt", "level": "Hard", "desc": "Dusk on the open plain. A herd of wild horses breaks into a gallop ahead, wolves shadow it, and your band signals with a log drum and a flute. Stay low, breathe slow, follow the herd.", "s": {"horses": [10, -80, 74], "wolves": [-30, 90, 62], "logdrum": [-86, -20, 64], "flute": [84, -10, 62], "breath": [0, -17, 52], "twigs": [34, -26, 66], "trees": [-50, -62, 54], "crows": [60, -70, 52], "river": [-60, 50, 54]}}, {"id": "spaceship", "name": "Dark spaceship", "level": "Hard", "desc": "Deep space with the lights off. The hull ticks in the cold, the air recycler breathes, and somewhere outside something clicks that is not the ship.", "s": {"hum": [0, 72, 66], "air": [-62, -40, 64], "hull": [78, -18, 68], "telemetry": [30, -28, 60], "interference": [-82, 42, 62], "clicks": [44, -88, 70], "coolant": [-34, 30, 62], "projector": [70, 56, 60]}}, {"id": "zonex", "name": "Zone X", "level": "Hard", "desc": "Inside the shimmer, familiar sounds come back wrong: birdsong bent out of shape, insects pulsing at the wrong rhythm, trees that chime like glass, and frogs calling from the swamp ahead.", "s": {"frogs": [0, -92, 86], "waves": [-34, -82, 75], "shimmer": [-72, -22, 76], "birdsx": [66, -54, 86], "crystal": [40, 32, 84], "insectsx": [-50, 46, 80], "cry": [80, 80, 86], "windx": [-86, -56, 78]}}, {"id": "colony", "name": "Lost colony", "level": "Hard", "desc": "Inspired by Marathon’s Tau Ceti IV: an abandoned colony under a storm. Machinery still hums, a radio scans static, an alarm cycles somewhere, piano notes and a broken voice drift through the halls, and you are not alone.", "s": {"hum": [0, 74, 60], "heavyrain": [-20, -90, 56], "wind": [84, -30, 54], "interference": [-78, -30, 62], "alarm": [60, -86, 58], "piano": [-44, 32, 70], "voicefrag": [70, 52, 70], "dropship": [-70, 70, 62], "runner": [36, -26, 66]}}, {"id": "deepdesert", "name": "Deep desert", "level": "Medium", "desc": "Inspired by Dune. Open sand on Arrakis: a thumper beats far ahead, the dunes hiss and slide, a companion sandwalks beside you with no rhythm, an ornithopter passes, and behind you something vast is rising.", "s": {"thumper": [20, -92, 70], "shiftingsand": [-58, -34, 66], "wind": [84, -40, 56], "sandwalk": [30, -24, 64], "breath": [0, -17, 50], "thopter": [-80, 40, 62], "worm": [-30, 92, 76]}}, {"id": "sietch", "name": "Sietch", "level": "Easy", "desc": "Inspired by Dune. Inside a Fremen cave refuge: water drips and is poured with care, wind moans at the cave mouth, drums and a flute echo from the inner halls, a small fire burns.", "s": {"particles": [-40, -40, 82], "waterritual": [50, -30, 84], "astral": [0, -92, 74], "handdrums": [-72, 40, 78], "flute": [74, 50, 78], "campfire": [12, 26, 68]}}, {"id": "caladan", "name": "Caladan", "level": "Easy", "desc": "Inspired by Dune. A castle above the sea on the Atreides home world: surf below the cliffs, gulls, soft rain, a bell tolling in the keep and a fire in the hearth.", "s": {"waves": [0, -88, 82], "lightrain": [-62, -40, 74], "seagulls": [70, -60, 72], "castlebell": [-80, 30, 84], "campfire": [20, 26, 72], "trees": [62, 50, 68]}}, {"id": "harvester", "name": "Spice harvester", "level": "Hard", "desc": "Inspired by Dune. On the deck of a spice harvester: machinery grinds, sand pelts the hull, comms crackle, an ornithopter circles, the alarm sounds and the worm is coming.", "s": {"construction": [0, 60, 64], "hum": [-50, 70, 58], "sandhull": [60, -30, 64], "alarm": [-40, -80, 60], "thopter": [80, 40, 62], "interference": [-80, -10, 60], "worm": [10, -94, 76], "runner": [30, -22, 60]}}, {"id": "forest", "name": "Forest morning", "level": "Easy", "desc": "Birdsong in the canopy, a brook to the right, someone walking close by.", "s": {"birds": [-40, -72], "trees": [62, -52], "stream": [76, 34], "crows": [-84, 8], "gravel": [22, -26], "bees": [-32, 52]}}, {"id": "seaside", "name": "Seaside", "level": "Medium", "desc": "Surf ahead, gulls overhead, boats at the jetty and a promenade behind you.", "s": {"waves": [0, -86], "seagulls": [64, -58], "wind": [-82, -20], "sailboat": [72, 40], "crowd": [-56, 62], "rowing": [26, 30]}}, {"id": "rainycafe", "name": "Rainy café", "level": "Medium", "desc": "Inside a café on a wet afternoon: chatter, rain on the glass, a kettle, distant thunder.", "s": {"cafe": [-34, -34], "window": [72, -22], "clock": [-64, 12], "paper": [22, 26], "kettle": [-28, 62], "thunder": [10, -94]}}, {"id": "summernight", "name": "Summer night", "level": "Easy", "desc": "Crickets and frogs, a campfire at your feet, a village and wolves far away.", "s": {"crickets": [-30, -32], "frogs": [72, 20], "wolves": [-18, -95], "village": [-76, 40], "campfire": [22, 26], "trees": [52, -70]}}, {"id": "farm", "name": "Farm", "level": "Easy", "desc": "Animals in every direction: cows, sheep, hens and a dog in the yard.", "s": {"cows": [-72, -40], "sheep": [62, -60], "chickens": [30, 36], "dog": [-46, 56], "birds": [82, 10], "trees": [-10, -90]}}, {"id": "storm", "name": "Storm at home", "level": "Medium", "desc": "Rain and gusts outside, thunder rolling past, the fire and the clock indoors.", "s": {"rain": [0, -62], "thunder": [-60, -84], "wind": [82, -30], "window": [56, 26], "campfire": [-34, 30], "clock": [-76, 4]}}, {"id": "homeoffice", "name": "Home office", "level": "Medium", "desc": "Typing in front of you, a fan, the washing machine next door, rain outside.", "s": {"keyboard": [0, -26], "clock": [-62, -42], "fan": [-22, 18], "washer": [70, 62], "window": [80, -30], "paper": [36, 22]}}, {"id": "calm", "name": "Calm & resonant", "level": "Easy", "desc": "Soft, well-separated sounds for a gentle first session.", "s": {"bowl": [0, -72], "chimes": [70, -32], "stream": [-62, 30], "cat": [22, 26], "lightrain": [-72, -40], "temple": [40, 76]}}, {"id": "city", "name": "City walk", "level": "Hard", "desc": "A busy street, traffic, a crowd, the metro and roadworks. Lots of overlap.", "s": {"street": [-20, -72], "cars": [76, -20], "crowd": [-72, 10], "subway": [40, 76], "construction": [-52, -84], "dog": [30, 30]}}, {"id": "travel", "name": "On the move", "level": "Hard", "desc": "Terminal, cabin, platform and station voices. Similar textures, hard to separate.", "s": {"airport": [-60, -52], "plane": [50, -70], "trainpass": [76, 26], "subway": [20, 86], "crowd": [-72, 32], "cafe": [-20, -26]}}, {"id": "busy", "name": "Busy rooms", "level": "Hard", "desc": "Six rooms full of people. The hardest mix: the voices all compete.", "s": {"restaurant": [-40, -60], "bar": [66, -44], "market": [76, 38], "office": [-20, 30], "library": [-80, 10], "crowd": [10, -90]}}];
+const VO={"p0": [0.3, 3.464], "p1": [4.164, 4.346], "p2": [8.909, 4.973], "done": [14.282, 1.171], "birds": [15.853, 0.853], "forest": [17.106, 1.119], "wind": [18.625, 0.766], "trees": [19.791, 0.91], "crickets": [21.101, 0.898], "frogs": [22.399, 0.886], "crows": [23.685, 0.832], "bees": [24.916, 0.835], "wolves": [26.152, 0.864], "campfire": [27.416, 0.947], "gravel": [28.762, 0.99], "stream": [30.152, 0.834], "river": [31.386, 0.753], "waterfall": [32.539, 0.992], "waves": [33.931, 0.864], "rain": [35.195, 0.774], "lightrain": [36.37, 1.01], "window": [37.78, 1.31], "tent": [39.49, 1.257], "umbrella": [41.147, 0.877], "thunder": [42.424, 0.806], "drops": [43.63, 1.011], "cows": [45.041, 0.871], "sheep": [46.312, 0.787], "chickens": [47.499, 0.907], "seagulls": [48.806, 0.935], "cat": [50.141, 0.768], "dog": [51.309, 0.797], "whale": [52.506, 0.75], "street": [53.656, 0.896], "cars": [54.951, 0.872], "highway": [56.224, 0.817], "crowd": [57.441, 0.819], "subway": [58.659, 0.837], "construction": [59.896, 1.329], "village": [61.626, 0.847], "clock": [62.873, 0.763], "keyboard": [64.036, 0.887], "typewriter": [65.323, 0.984], "paper": [66.707, 0.813], "fan": [67.92, 0.799], "washer": [69.119, 1.236], "kettle": [70.755, 1.15], "vinyl": [72.305, 0.779], "projector": [73.484, 0.959], "chimes": [74.843, 1.13], "bowl": [76.373, 1.054], "cafe": [77.827, 0.828], "restaurant": [79.055, 0.927], "bar": [80.382, 0.785], "library": [81.567, 0.909], "office": [82.876, 0.886], "market": [84.161, 1.184], "airport": [85.745, 0.871], "church": [87.016, 0.809], "temple": [88.226, 0.81], "train": [89.436, 0.771], "trainpass": [90.607, 1.164], "plane": [92.171, 0.922], "sailboat": [93.493, 0.933], "rowing": [94.826, 0.828], "boat": [96.054, 0.789], "monolith": [97.243, 0.938], "astral": [98.581, 1.133], "signal": [100.113, 0.818], "resonance": [101.331, 0.954], "threshold": [102.685, 0.957], "beacon": [104.042, 0.863], "gravity": [105.305, 0.774], "particles": [106.479, 0.985], "echo": [107.864, 0.786], "twigs": [109.051, 1.361], "undergrowth": [110.812, 1.016], "breath": [112.228, 0.836], "woodpecker": [113.464, 0.958], "hum": [114.822, 0.913], "air": [116.136, 1.128], "hull": [117.664, 0.693], "telemetry": [118.757, 1.004], "interference": [120.161, 1.069], "clicks": [121.63, 0.811], "coolant": [122.841, 0.852], "shimmer": [124.093, 0.778], "birdsx": [125.271, 1.33], "crystal": [127.001, 1.208], "insectsx": [128.609, 0.96], "cry": [129.969, 0.737], "windx": [131.106, 1.22], "framedrum": [132.726, 1.081], "logdrum": [134.207, 1.014], "handdrums": [135.622, 1.107], "rattle": [137.129, 0.758], "claps": [138.286, 0.821], "didgeridoo": [139.507, 0.989], "flute": [140.896, 0.976], "balafon": [142.271, 0.917], "intro": [143.588, 2.808], "i_all": [146.796, 1.612], "i_birds": [148.808, 1.172], "i_forest": [150.38, 1.541], "i_wind": [152.321, 1.134], "i_trees": [153.855, 1.659], "i_crickets": [155.913, 1.32], "i_frogs": [157.633, 1.221], "i_crows": [159.254, 1.186], "i_bees": [160.84, 1.151], "i_wolves": [162.391, 1.226], "i_campfire": [164.017, 1.375], "i_gravel": [165.792, 1.829], "i_stream": [168.021, 1.193], "i_river": [169.614, 1.214], "i_waterfall": [171.228, 1.479], "i_waves": [173.107, 1.181], "i_rain": [174.688, 1.057], "i_lightrain": [176.145, 1.45], "i_window": [177.994, 1.795], "i_tent": [180.189, 1.684], "i_umbrella": [182.273, 1.907], "i_thunder": [184.58, 1.208], "i_drops": [186.189, 1.482], "i_cows": [188.07, 1.207], "i_sheep": [189.677, 1.099], "i_chickens": [191.177, 1.269], "i_seagulls": [192.846, 1.327], "i_cat": [194.573, 1.127], "i_dog": [196.099, 1.119], "i_whale": [197.619, 1.071], "i_street": [199.09, 1.209], "i_cars": [200.699, 1.56], "i_highway": [202.658, 1.183], "i_crowd": [204.242, 1.137], "i_subway": [205.778, 1.298], "i_construction": [207.477, 1.754], "i_village": [209.63, 1.273], "i_clock": [211.303, 1.118], "i_keyboard": [212.821, 1.316], "i_typewriter": [214.537, 1.421], "i_paper": [216.359, 1.236], "i_fan": [217.994, 1.079], "i_washer": [219.474, 1.724], "i_kettle": [221.597, 1.561], "i_vinyl": [223.558, 1.231], "i_projector": [225.189, 1.865], "i_chimes": [227.454, 1.47], "i_bowl": [229.323, 1.465], "i_cafe": [231.188, 1.234], "i_restaurant": [232.822, 1.367], "i_bar": [234.589, 1.059], "i_library": [236.048, 1.427], "i_office": [237.875, 1.3], "i_market": [239.574, 1.733], "i_airport": [241.707, 1.241], "i_church": [243.348, 1.183], "i_temple": [244.931, 1.295], "i_train": [246.625, 1.186], "i_trainpass": [248.212, 1.581], "i_plane": [250.193, 1.375], "i_sailboat": [251.968, 1.357], "i_rowing": [253.725, 1.551], "i_boat": [255.676, 1.094], "i_monolith": [257.17, 1.451], "i_astral": [259.021, 1.552], "i_signal": [260.973, 1.249], "i_resonance": [262.622, 1.446], "i_threshold": [264.468, 1.383], "i_beacon": [266.252, 1.272], "i_gravity": [267.924, 1.152], "i_particles": [269.476, 1.539], "i_echo": [271.415, 1.142], "i_twigs": [272.957, 1.836], "i_undergrowth": [275.193, 1.538], "i_breath": [277.131, 1.09], "i_woodpecker": [278.621, 1.423], "i_hum": [280.444, 1.512], "i_air": [282.356, 1.588], "i_hull": [284.344, 1.079], "i_telemetry": [285.823, 1.593], "i_interference": [287.816, 1.602], "i_clicks": [289.818, 1.898], "i_coolant": [292.117, 1.244], "i_shimmer": [293.761, 1.13], "i_birdsx": [295.29, 1.92], "i_crystal": [297.611, 1.623], "i_insectsx": [299.634, 1.314], "i_cry": [301.348, 1.42], "i_windx": [303.168, 1.687], "i_framedrum": [305.255, 1.45], "i_logdrum": [307.105, 1.38], "i_handdrums": [308.886, 1.428], "i_rattle": [310.714, 1.169], "i_claps": [312.283, 1.138], "i_didgeridoo": [313.821, 1.587], "i_flute": [315.807, 1.474], "i_balafon": [317.681, 1.327], "heavyrain": [319.508, 1.006], "i_heavyrain": [320.914, 1.617], "piano": [322.931, 0.871], "i_piano": [324.202, 1.296], "voicefrag": [325.898, 0.82], "i_voicefrag": [327.118, 1.601], "dropship": [329.119, 0.927], "i_dropship": [330.447, 1.348], "runner": [332.195, 0.753], "i_runner": [333.347, 1.655], "alarm": [335.403, 0.813], "i_alarm": [336.615, 1.838], "horses": [338.854, 0.946], "i_horses": [340.2, 1.685], "shiftingsand": [342.285, 1.164], "i_shiftingsand": [343.849, 1.521], "thumper": [345.77, 0.857], "i_thumper": [347.027, 1.248], "worm": [348.675, 0.767], "i_worm": [349.841, 1.377], "sandwalk": [351.618, 0.945], "i_sandwalk": [352.963, 1.294], "thopter": [354.657, 1.161], "i_thopter": [356.218, 1.643], "waterritual": [358.26, 0.803], "i_waterritual": [359.464, 1.716], "castlebell": [361.58, 1.006], "i_castlebell": [362.986, 1.515], "sandhull": [364.901, 1.165], "i_sandhull": [366.466, 1.558], "gong": [368.424, 0.773], "i_gong": [369.597, 1.451], "gongscrape": [371.448, 0.927], "i_gongscrape": [372.775, 1.412], "spirebells": [374.587, 1.115], "i_spirebells": [376.102, 1.455], "handbells": [377.957, 1.104], "i_handbells": [379.461, 1.406], "organ": [381.268, 0.797], "i_organ": [382.465, 1.287], "strides": [384.153, 0.927], "i_strides": [385.479, 1.25]};
 const MAXON=10;
 const BY={};CAT.forEach((s,i)=>{s.i=i;BY[s.id]=s;});
 const FILE=id=>'sounds/'+id+(BY[id]&&BY[id].loop?'.wav':'.mp3');
@@ -687,13 +795,13 @@ function renderDots(){
   st.on.forEach(id=>{const s=BY[id];
     const g=document.createElementNS(NS,'g');g.setAttribute('class','dotg');g.dataset.id=id;g.setAttribute('tabindex','0');g.setAttribute('role','button');
     g.setAttribute('aria-label',s.name+'. Use arrow keys to move.');
-    g.innerHTML='<circle r="15" fill="transparent"/><circle class="halo" r="11"/><rect class="core" x="-4.6" y="-4.6" width="9.2" height="9.2" transform="rotate(45)"/><text y="13"></text>';
+    g.innerHTML='<circle r="15" fill="transparent"/><circle class="halo" r="12"/><path class="core" transform="translate(-6.5 -9.1) scale(1.3)" d="'+sig(id).d+'"/><text y="15"></text>';
     g.querySelector('text').textContent=s.name;host.appendChild(g);placeDot(g);
   });
   renderTargets();
 }
 function placeDot(g){const [x,y]=st.s[g.dataset.id].pos;g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
-  g.querySelector('text').setAttribute('y',y>78?-9:13);}
+  g.querySelector('text').setAttribute('y',y>78?-12:15.5);}
 function clampPos(x,y){const r=Math.hypot(x,y)||1,k=Math.min(96,Math.max(17,r))/r;return [x*k,y*k];}
 function moveDot(g,x,y){const id=g.dataset.id;st.s[id].pos=clampPos(x,y);placeDot(g);if(ctx)applyPos(id);}
 function renderActive(){
@@ -703,7 +811,7 @@ function renderActive(){
   $('mixMeta').textContent=st.on.length+' of '+MAXON+' sounds';
   if(!st.on.length){ul.innerHTML='<li><p class="empty">No sounds yet. Add some from the library or pick a preset.</p></li>';return;}
   st.on.forEach(id=>{const s=BY[id],o=st.s[id],li=document.createElement('li');li.className='mixrow';
-    li.innerHTML='<label for="vol-'+id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+(failed[id]?'could not load':esc(s.kind))+'</span></label>'+
+    li.innerHTML=sigSvg(id)+'<label for="vol-'+id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+(failed[id]?'could not load':esc(s.kind))+'</span></label>'+
       '<input type="range" id="vol-'+id+'" min="0" max="100" step="1" value="'+o.vol+'" aria-label="'+esc(s.name)+' volume">'+
       '<button class="x" aria-label="Remove '+esc(s.name)+'">×</button>';
     li.querySelector('input').addEventListener('input',e=>{o.vol=+e.target.value;applyVol(id);save();});
@@ -729,7 +837,7 @@ function renderLibrary(){
     sec.innerHTML='<h3>'+esc(label)+'</h3>';const ul=document.createElement('ul');ul.className='rows';
     if(!list.length)ul.innerHTML='<li><p class="empty">Nothing here yet.</p></li>';
     list.forEach(s=>{const li=document.createElement('li'),on=isOn(s.id);li.className='librow'+(on?'':' off');
-      li.innerHTML='<input type="checkbox" class="sw" id="on-'+s.id+'" aria-label="'+esc(s.name)+'"'+(on?' checked':'')+'>'+
+      li.innerHTML='<input type="checkbox" class="sw" id="on-'+s.id+'" aria-label="'+esc(s.name)+'"'+(on?' checked':'')+'>'+sigSvg(s.id)+
         '<label for="on-'+s.id+'"><span class="sname">'+esc(s.name)+'</span><span class="skind">'+esc(s.kind)+'</span></label>'+
         '<button class="icon pv" data-id="'+s.id+'" aria-label="Preview '+esc(s.name)+'">'+PLAY+'</button>';
       li.querySelector('.sw').addEventListener('change',e=>{if(!setOn(s.id,e.target.checked))e.target.checked=false;});
@@ -742,13 +850,13 @@ function renderLibrary(){
 function renderPreview(){document.querySelectorAll('.pv').forEach(b=>{const on=b.dataset.id===prevId;b.classList.toggle('playing',on);b.innerHTML=on?STOP:PLAY;
   b.setAttribute('aria-label',(on?'Stop preview of ':'Preview ')+BY[b.dataset.id].name);});}
 function mini(map){
-  let d='';for(const id in map){const p=Array.isArray(map[id])?map[id]:map[id].pos;d+='<rect class="mini-dot" x="-8" y="-8" width="16" height="16" transform="translate('+p[0].toFixed(0)+' '+p[1].toFixed(0)+') rotate(45)"/>';}
-  return '<svg viewBox="-112 -112 224 224" aria-hidden="true"><circle class="mini-rim" r="106"/><circle class="mini-ring" r="92"/><circle class="mini-ring" r="46"/><circle class="mini-head" r="9"/>'+d+'</svg>';
+  let d='';for(const id in map){if(!BY[id])continue;const p=Array.isArray(map[id])?map[id]:map[id].pos;d+='<path class="mini-dot" transform="translate('+(p[0]-11).toFixed(0)+' '+(p[1]-15).toFixed(0)+') scale(2.2)" d="'+sig(id).d+'"/>';}
+  return '<svg class="mini" viewBox="-120 -120 240 240" aria-hidden="true"><path class="mini-gate" d="'+MINIGATE+'"/><circle class="mini-ring" r="52"/><circle class="mini-head" r="8"/>'+d+'</svg>';
 }
 function card(p,mine){
   const ids=Object.keys(p.s).filter(id=>BY[id]),inuse=sameSet(st.on,ids),el=document.createElement('article');
   el.className='card'+(inuse?' inuse':'');
-  el.innerHTML=mini(p.s)+'<span class="lvl '+(mine?'Yours':p.level)+'">'+(mine?'Your mix':p.level)+'</span><h4>'+esc(p.name)+'</h4>'+
+  el.innerHTML=mini(p.s)+'<span class="lvl '+(mine?'Yours':p.level)+'">'+(mine?'':marks(p.level))+(mine?'Your mix':p.level)+'</span><h4>'+esc(p.name)+'</h4>'+
     (p.desc?'<p>'+esc(p.desc)+'</p>':'<p>'+ids.length+' sounds</p>')+
     '<p class="names">'+ids.map(id=>esc(BY[id].name)).join(' · ')+'</p>'+
     '<div class="acts">'+(inuse?'<span class="state">In use</span><button class="btn quiet small use">Reapply positions</button>':'<button class="btn primary small use">Use this mix</button>')+
@@ -823,13 +931,33 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.
   const d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!d)return;e.preventDefault();
   const p=st.s[g.dataset.id].pos;moveDot(g,p[0]+d[0],p[1]+d[1]);save();});
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&wake===null&&running()){try{wake=await navigator.wakeLock.request('screen');}catch(e){}}});
-(function(){const g=$('dial');let h='';const R=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
-  for(let i=0;i<72;i++){const a=i*5*Math.PI/180,m=i%6===0,r1=100,r2=m?93:96.5,sx=Math.sin(a),cy=-Math.cos(a);
-    h+='<line class="tick'+(m?' major':'')+'" x1="'+(sx*r1).toFixed(2)+'" y1="'+(cy*r1).toFixed(2)+'" x2="'+(sx*r2).toFixed(2)+'" y2="'+(cy*r2).toFixed(2)+'"/>';}
-  for(let i=0;i<12;i++){if(i%3===0)continue;const a=i*30*Math.PI/180;h+='<text class="numeral" x="'+(Math.sin(a)*82).toFixed(2)+'" y="'+(-Math.cos(a)*82).toFixed(2)+'">'+R[i]+'</text>';}
-  g.innerHTML=h;})();
+(function(){
+  const g=$('dial');let h='';
+  for(let i=0;i<36;i++){const a=i*10*Math.PI/180,m=i%3===0,sx=Math.sin(a),cy=-Math.cos(a),r1=m?92.5:94.5,r2=97.5;
+    h+='<path d="'+Glyph.stroke([[sx*r1,cy*r1],[sx*r2,cy*r2]],m?1.25:.8,Glyph.rng(i+7))+'"/>';}
+  for(let i=0;i<12;i++){if(i%3===0)continue;const a=i*30,gl=Glyph.glyph('dial'+i);
+    h+='<path class="ins" transform="rotate('+a+') translate(-3.4 -88) scale(.68)" d="'+gl.d+'"/>';}
+  g.innerHTML=h;$('gate').setAttribute('d',Glyph.brokenRing(101,{seed:'gate',gapAt:2.3,gap:.6,cresAt:-1.95,cresLen:2.35,heavy:8.5}));
+})();
+let ornW=0;
+function drawOrnament(){
+  const svg=$('orn'),W=Math.round(svg.getBoundingClientRect().width);if(!W||W===ornW)return;ornW=W;
+  const H=svg.getBoundingClientRect().height||58,y0=9,R=Glyph.rng(Glyph.hash('orn'));svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  let d=Glyph.stroke([[0,y0+1.2],[W*.3,y0+.2],[W*.62,y0+.9],[W,y0]],2.2,R,'even'),fd='';
+  const spires=[.04,.13,.31,.47,.71,.86,.97].map(t=>t*W),tops=[];
+  spires.forEach((x,i)=>{const hgt=6+R()*(i%3===1?12:7);tops.push([x,y0-hgt]);d+=Glyph.stroke([[x,y0],[x+.3,y0-hgt]],1.2,R,'even');
+    if(R()<.7){const s=1.5+R();d+=Glyph.stroke(Glyph.arcPts(x+.3,y0-hgt-s,s,s,-1.2,4.4,9),.8,R,'even');}});
+  for(let i=0;i<tops.length-1;i++){if(R()<.45)continue;const [x1,yA]=tops[i],[x2,yB]=tops[i+1];const pts=[];for(let k=0;k<=12;k++){const t=k/12;pts.push([x1+(x2-x1)*t,yA+(yB-yA)*t+Math.sin(Math.PI*t)*(5+R()*4)]);}fd+=Glyph.stroke(pts,.45,R,'even');}
+  [.08,.22,.39,.56,.78,.92].forEach((t,i)=>{const c=Glyph.column('orncol'+i,1+((i*7)%3),{w:1.5});const sc=(H-y0-4)/Math.max(c.h,36);
+    fd+='';d+='';const x=t*W;svg.dataset.ok='1';
+    const tf='translate('+(x-5*sc).toFixed(1)+' '+(y0+2.5)+') scale('+sc.toFixed(3)+')';
+    (i%2?colsF:colsS).push('<path transform="'+tf+'" d="'+c.d+'"/>');});
+  svg.innerHTML='<path d="'+d+'"/><path class="faint" d="'+fd+'"/><g>'+colsS.join('')+'</g><g class="faint">'+colsF.join('')+'</g>';colsS.length=0;colsF.length=0;
+}
+const colsS=[],colsF=[];
+window.addEventListener('resize',()=>{clearTimeout(drawOrnament.t);drawOrnament.t=setTimeout(drawOrnament,150);});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-renderDots();renderActive();renderLibrary();renderCards();renderSettings();showTab(st.tab);renderAll();
+renderDots();renderActive();renderLibrary();renderCards();renderSettings();showTab(st.tab);renderAll();drawOrnament();
 st.on.forEach(id=>loadSound(id).catch(()=>{}));loadSound('voice').catch(()=>{});
 </script>
 </body>
