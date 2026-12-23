@@ -1,0 +1,41 @@
+{
+  "name": "attention-training",
+  "productName": "Attention Training",
+  "version": "1.0.0",
+  "description": "Attention Training: spatial sounds and guided sessions",
+  "author": "nonalphanumeric",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.nonalphanumeric.attentiontraining",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Attention-Training-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

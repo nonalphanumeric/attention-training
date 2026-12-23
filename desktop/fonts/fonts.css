@@ -1,0 +1,8 @@
+@font-face{font-family:"IM Fell English";src:url(IMFeENrm28P.ttf);font-style:normal;font-weight:400}
+@font-face{font-family:"IM Fell English";src:url(IMFeENit28P.ttf);font-style:italic;font-weight:400}
+@font-face{font-family:"IM Fell English SC";src:url(IMFeENsc28P.ttf);font-style:normal;font-weight:400}
+@font-face{font-family:"Spectral";src:url(Spectral-Light.ttf);font-style:normal;font-weight:300}
+@font-face{font-family:"Spectral";src:url(Spectral-LightItalic.ttf);font-style:italic;font-weight:300}
+@font-face{font-family:"Spectral";src:url(Spectral-Regular.ttf);font-style:normal;font-weight:400}
+@font-face{font-family:"Spectral";src:url(Spectral-Medium.ttf);font-style:normal;font-weight:500}
+html{scrollbar-color:var(--rule-2) var(--paper);scrollbar-width:thin}
